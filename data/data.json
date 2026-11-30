@@ -1,30 +1,46 @@
 {
-  "generated_at": "2026-11-29T01:26:47.719903+00:00",
-  "date_label": "2026년 11월 29일 (일)",
+  "generated_at": "2026-11-30T02:03:42.429091+00:00",
+  "date_label": "2026년 11월 30일 (월)",
   "github_trending": [
     {
       "repo": "elementalsouls/Claude-BugHunter",
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "desc": "",
-      "stars_today": 1367,
+      "stars_today": 1221,
       "lang": "Python",
-      "summary_ko": "elementalsouls/Claude-BugHunter: 클로드 모델 버그 탐지를 자동화해 개발 효율을 높이는 도구"
+      "summary_ko": "elementalsouls/Claude-BugHunter: Claude 모델 버그를 자동 탐지·수정해 개발 효율을 높이는 도구입니다."
+    },
+    {
+      "repo": "microsoft/ai-agents-for-beginners",
+      "url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "desc": "",
+      "stars_today": 75,
+      "lang": "Jupyter Notebook",
+      "summary_ko": "microsoft/ai-agents-for-beginners: AI 에이전트 기본 개념과 실습 예제로 입문자를 빠르게 성장시킵니다."
     },
     {
       "repo": "lyogavin/airllm",
       "url": "https://github.com/lyogavin/airllm",
       "desc": "",
-      "stars_today": 66,
+      "stars_today": 53,
       "lang": "Jupyter Notebook",
-      "summary_ko": "lyogavin/airllm: LLM 기반 에어플로우 작업 자동화로 데이터 파이프라인 관리 간소화"
+      "summary_ko": "lyogavin/airllm: 경량 LLM 배포·관리 프레임워크로 클라우드 비용 절감에 기여합니다."
+    },
+    {
+      "repo": "wshobson/agents",
+      "url": "https://github.com/wshobson/agents",
+      "desc": "",
+      "stars_today": 49,
+      "lang": "Python",
+      "summary_ko": "wshobson/agents: 다양한 AI 에이전트 템플릿을 제공해 빠른 프로토타입 제작을 지원합니다."
     },
     {
       "repo": "anthropics/claude-cookbooks",
       "url": "https://github.com/anthropics/claude-cookbooks",
       "desc": "",
-      "stars_today": 49,
+      "stars_today": 43,
       "lang": "Jupyter Notebook",
-      "summary_ko": "anthropics/claude-cookbooks: 클로드 활용 예시를 모아 AI 활용법을 빠르게 습득하도록 돕는 레시피 모음"
+      "summary_ko": "anthropics/claude-cookbooks: Claude 활용 레시피 모음으로 실무 적용 사례를 쉽게 찾을 수 있습니다."
     },
     {
       "repo": "agentscope-ai/agentscope",
@@ -32,127 +48,115 @@
       "desc": "",
       "stars_today": 42,
       "lang": "Python",
-      "summary_ko": "agentscope-ai/agentscope: 멀티에이전트 프레임워크로 복합 작업을 협업형 AI 시스템에 쉽게 적용 가능"
+      "summary_ko": "agentscope-ai/agentscope: 에이전트 실행·모니터링을 통합 관리하는 오픈소스 플랫폼입니다."
     },
     {
       "repo": "Lordog/dive-into-llms",
       "url": "https://github.com/Lordog/dive-into-llms",
       "desc": "",
-      "stars_today": 33,
+      "stars_today": 26,
       "lang": "Jupyter Notebook",
-      "summary_ko": "Lordog/dive-into-llms: LLM 내부 구조와 활용법을 단계별로 설명해 학습자에게 깊은 이해 제공"
+      "summary_ko": "Lordog/dive-into-llms: LLM 구조와 튜닝 방법을 단계별로 정리한 학습 자료입니다."
     },
     {
-      "repo": "wshobson/agents",
-      "url": "https://github.com/wshobson/agents",
+      "repo": "patchy631/ai-engineering-hub",
+      "url": "https://github.com/patchy631/ai-engineering-hub",
       "desc": "",
-      "stars_today": 28,
-      "lang": "Python",
-      "summary_ko": "wshobson/agents: 다양한 AI 에이전트 구현 예시와 템플릿을 제공해 빠른 프로토타입 제작 지원"
-    },
-    {
-      "repo": "SWE-agent/mini-swe-agent",
-      "url": "https://github.com/SWE-agent/mini-swe-agent",
-      "desc": "",
-      "stars_today": 23,
-      "lang": "Python",
-      "summary_ko": "SWE-agent/mini-swe-agent: 소프트웨어 엔지니어링 작업 자동화를 목표로 경량 에이전트 구현 예시 제공"
-    },
-    {
-      "repo": "apache/airflow",
-      "url": "https://github.com/apache/airflow",
-      "desc": "",
-      "stars_today": 22,
-      "lang": "Python",
-      "summary_ko": "apache/airflow: 워크플로우 스케줄링·관리를 위한 오픈소스 플랫폼으로 데이터 엔지니어링 표준화"
+      "stars_today": 19,
+      "lang": "Jupyter Notebook",
+      "summary_ko": "patchy631/ai-engineering-hub: AI 엔지니어링 전반을 아우르는 도구·베스트프랙티스 모음입니다."
     }
   ],
   "hackernews": [
     {
-      "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
-      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-      "points": 911,
-      "comments": 347,
-      "hn_url": "https://news.ycombinator.com/item?id=50676390",
-      "title_ko": "작업 프레이밍이 Claude Code 작동 방식에 미치는 영향: 예비 연구",
-      "summary_ko": "작업 제시 방식이 Claude Code의 코드 생성 결과에 어떤 차이를 만드는지 조사한 초기 연구입니다."
+      "title": "Why I can't sell you a €1 email inbox",
+      "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "points": 671,
+      "comments": 321,
+      "hn_url": "https://news.ycombinator.com/item?id=50690685",
+      "title_ko": "왜 €1 이메일 인박스를 팔 수 없는가",
+      "summary_ko": "Hacker News에 올라온 글로, 1유로짜리 이메일 인박스가 실현 불가능한 이유를 논한다."
     },
     {
-      "title": "Silently degrading the model's capabilities is sabotage",
-      "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-      "points": 626,
-      "comments": 254,
-      "hn_url": "https://news.ycombinator.com/item?id=50678901",
-      "title_ko": "모델 성능을 은밀히 저하시키는 행위는 사보타주다",
-      "summary_ko": "AI 모델의 능력을 의도적으로 감소시키는 행위가 악의적 파괴 행위로 간주된다는 논의를 다룹니다."
+      "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "points": 603,
+      "comments": 296,
+      "hn_url": "https://news.ycombinator.com/item?id=50686688",
+      "title_ko": "Google Antigravity ACP가 \"custom-agent\" 사용 시 토큰당 4배 할당량 소모",
+      "summary_ko": "Hacker News 기사로, Google Antigravity ACP가 custom-agent 옵션으로 토큰당 사용량을 크게 늘리는 현상을 설명한다."
     },
     {
-      "title": "Gmail \"Send as\" ends January 2027",
-      "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
-      "points": 269,
-      "comments": 181,
-      "hn_url": "https://news.ycombinator.com/item?id=50681509",
-      "title_ko": "Gmail \"Send as\" 기능, 2027년 1월 종료",
-      "summary_ko": "Gmail의 \"다른 주소로 보내기\" 옵션이 2027년 1월부터 서비스 중단될 예정이라는 소식입니다."
-    },
-    {
-      "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
-      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-      "points": 259,
-      "comments": 85,
-      "hn_url": "https://news.ycombinator.com/item?id=50676752",
-      "title_ko": "Hugging Face에 숨겨진 악성코드가 포함된 GGUF LLM 모델, 2400명 피해",
-      "summary_ko": "악성코드가 삽입된 GGUF 형식 LLM 모델이 Hugging Face에 배포돼 2400명 이상이 피해를 입은 사건을 보도합니다."
-    },
-    {
-      "title": "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run",
-      "url": "https://github.com/RiccardoSottini/AffrescoUI",
-      "points": 101,
+      "title": "If you want failover to work well, use it often",
+      "url": "https://bencane.com/posts/2026-11-25-failover-often/",
+      "points": 297,
       "comments": 78,
-      "hn_url": "https://news.ycombinator.com/item?id=50677861",
-      "title_ko": "Emacs에 그치지 않는다: 실행 중인 Clojure 앱을 AI가 실시간 재프로그래밍",
-      "summary_ko": "AI가 실행 중인 Clojure 네이티브 애플리케이션을 실시간으로 수정·재프로그래밍하는 사례를 소개합니다."
+      "hn_url": "https://news.ycombinator.com/item?id=50689816",
+      "title_ko": "장애 조치를 잘 쓰려면 자주 활용하라",
+      "summary_ko": "Hacker News에 실린 글로, 시스템 장애 복구를 효과적으로 하려면 장애 조치(failover)를 빈번히 테스트해야 함을 강조한다."
     },
     {
-      "title": "Language Modeling Is Compression [pdf]",
-      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf",
-      "points": 64,
-      "comments": 15,
-      "hn_url": "https://news.ycombinator.com/item?id=50681474",
-      "title_ko": "언어 모델링은 압축이다 [pdf]",
-      "summary_ko": "언어 모델링을 데이터 압축 관점에서 해석하고 이론적 근거를 제시한 논문을 요약합니다."
+      "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+      "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "points": 206,
+      "comments": 138,
+      "hn_url": "https://news.ycombinator.com/item?id=50691466",
+      "title_ko": "Anthropic, 이론적 암호 해석에서 획기적 진전 달성",
+      "summary_ko": "Hacker News에 소개된 내용으로, Anthropic이 암호 해석 이론에서 중요한 돌파구를 찾아냈다고 보고한다."
     },
     {
-      "title": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data",
-      "url": "https://trost.co/venndetta/",
-      "points": 28,
-      "comments": 18,
-      "hn_url": "https://news.ycombinator.com/item?id=50682432",
-      "title_ko": "Show HN: Venndetta – 실제 데이터 기반 일일 베른 다이어그램 퍼즐",
-      "summary_ko": "실제 세계 데이터를 활용해 매일 새로운 베른 다이어그램 퍼즐을 제공하는 Venndetta 서비스를 소개합니다."
+      "title": "Claude and I found a dwarf planet candidate",
+      "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+      "points": 127,
+      "comments": 54,
+      "hn_url": "https://news.ycombinator.com/item?id=50693649",
+      "title_ko": "Claude와 함께 왜소 행성 후보를 발견했다",
+      "summary_ko": "Hacker News에 실린 글로, AI Claude와 협업해 새로운 왜소 행성 후보를 식별한 과정을 다룬다."
     },
     {
-      "title": "Nightmare mode: simulating disk failures",
-      "url": "https://antithesis.com/blog/2026/nightmare-mode/",
-      "points": 21,
-      "comments": 1,
-      "hn_url": "https://news.ycombinator.com/item?id=50657937",
-      "title_ko": "Nightmare mode: 디스크 장애 시뮬레이션",
-      "summary_ko": "디스크 고장을 가상으로 재현해 시스템 복원력과 장애 대응을 테스트하는 Nightmare mode를 설명합니다."
+      "title": "Eve's Revenge: What If AI Breaks RSA?",
+      "url": "https://niyikiza.com/posts/eves-revenge/",
+      "points": 12,
+      "comments": 2,
+      "hn_url": "https://news.ycombinator.com/item?id=50694072",
+      "title_ko": "Eve's Revenge: AI가 RSA를 깨뜨린다면?",
+      "summary_ko": "Hacker News에 올라온 글로, AI가 RSA 암호를 무력화할 가능성과 그 영향을 탐구한다."
     }
   ],
   "reddit": [],
   "youtube": [
+    {
+      "title": "Quantum gravity, GTA 6 cracked, VP vs VNP, Claude gets dumb, GLM 5.4: AI NEWS",
+      "channel": "AI Search",
+      "channel_id": "UCIgnGlGkVRhd4qNFcEwLL4A",
+      "url": "https://www.youtube.com/watch?v=QiSvwja6nkA",
+      "published": "2026-11-29",
+      "desc": "HUGE AI NEWS: GTA 6 decompiled, physics breakthrough, VP vs VNP, Claude Opus sabotage, GLM 5.4 & more. Thanks to our sponsor Luma. Try it for free https://lumalabs.ai/aisearch-nov3 #ai #ainews #aitools #aivideo #agi #singularity 00:00 AI news intro 00:53 AlphaAnything 02:14 Stepp",
+      "fetched": "2026-11-30",
+      "title_ko": "양자 중력·GTA 6 해제·VP vs VNP·Claude 오류·GLM 5.4 등 AI 뉴스",
+      "summary_ko": "AI Search가 최신 AI·게임·수학 소식을 한 번에 정리해 소개합니다."
+    },
+    {
+      "title": "IT뉴스 - 암호 체계 무너진다, 오픈AI 천재 투자자의 예측, Opus 5.6 루머, 앤트로픽 타사 연구 방해, MAGI-2, 수능 폐지 등",
+      "channel": "조코딩",
+      "channel_id": "UCQNE2JmbasNYbjGAcuBiRRg",
+      "url": "https://www.youtube.com/watch?v=huYs2GbAZmQ",
+      "published": "2026-11-29",
+      "desc": "IT뉴스 - 암호 체계 무너진다, 오픈AI 천재 투자자의 예측, Opus 5.6 루머, 앤트로픽 타사 연구 방해, MAGI-2, 수능 폐지 등",
+      "fetched": "2026-11-30",
+      "title_ko": "IT뉴스 – 암호 체계 붕괴·오픈AI 투자자 전망·Opus 5.6 루머·Anthropic 방해·MAGI‑2·수능 폐지",
+      "summary_ko": "조코딩이 오늘의 주요 IT·AI 이슈와 교육·보안 변화를 간략히 전달합니다."
+    },
     {
       "title": "Why Xbox is Dying",
       "channel": "ColdFusion",
       "channel_id": "UC4QZ_LsYcvcq7qOsOhpAX4A",
       "url": "https://www.youtube.com/watch?v=qV-JDd4V41k",
       "published": "2026-11-28",
-      "desc": "Try Mammouth now at http://mammouth.ai Xbox went from an industry giant to struggling for survival. How did such a collapse happen and what is the division doing to turn its fortunes around? ColdFusion Music: https://www.youtube.com/@coldfusionmusic http://burnwater.bandcamp.com ",
-      "fetched": "2026-11-29",
+      "desc": "Try Mammouth now at http://mammouth.ai Xbox went from an industry giant to struggling for survival. How did such a collapse happen and what is the division doing to turn its fortunes around? Correction at 6:34 I accidentally said 2022 instead of 2002, apologies for that. ColdFusi",
+      "fetched": "2026-11-30",
       "title_ko": "Xbox가 몰락하는 이유",
-      "summary_ko": "Xbox가 거대 기업에서 위기에 빠진 원인과 회복 전략을 살펴봅니다."
+      "summary_ko": "ColdFusion이 Xbox의 급락 원인과 회복 전략을 분석해 설명합니다."
     },
     {
       "title": "2027년 낸드 공급과잉 현실화? NVIDIA CMX 본격 출하 분석과 중국 수요 저하 분석낸드 부족은 끝난 걸까? | 2027년 공급과잉 전망, 진짜 원인은 따로 있다",
@@ -161,20 +165,9 @@
       "url": "https://www.youtube.com/watch?v=OXqKfzam4E4",
       "published": "2026-11-28",
       "desc": "2027년 낸드 시장에 공급과잉이 찾아올 것이라는 전망이 나왔습니다. 불과 몇 달 전까지만 해도 공급 부족을 예상했던 시장의 전망은 왜 이렇게 달라졌을까요? 이번 영상에서는 낸드 공급량을 결정하는 웨이퍼 투입량과 비트 밀도, 수율의 관계부터 살펴봅니다. 삼성전자의 400단 이상 V10 낸드와 QLC 기술이 실제 공급량을 얼마나 늘릴 수 있는지도 짚어봅니다. 특히 웨이퍼 투입량은 크게 늘지 않더라도 공정 전환만으로 비트 공급이 증가할 수 있다는 점에 주목합니다. 여기에 중국 YMTC의 생산 확대와 ",
-      "fetched": "2026-11-29",
-      "title_ko": "2027년 낸드 공급과잉 전망과 원인 분석",
-      "summary_ko": "2027년 낸드 과잉 공급 배경과 삼성 V10·QLC 기술이 미치는 영향을 설명합니다."
-    },
-    {
-      "title": "AI 안경 쓰면 '연애냥이' 될 수 있을까? 직접 테스트해 봤습니다",
-      "channel": "조코딩",
-      "channel_id": "UCQNE2JmbasNYbjGAcuBiRRg",
-      "url": "https://www.youtube.com/watch?v=Y7h47GlJ-OY",
-      "published": "2026-11-28",
-      "desc": "AI 안경만 쓰면 연애 초고수 '연애냥이'가 될 수 있을까? 안경에 뜨는 AI의 판단만 믿고 연애 게임 Love Choice를 플레이해 봤습니다. ※ Even Realities에서 G2 안경 및 R1 반지 제품을 제공받았습니다. 감사합니다. 구매링크: https://m.smartstore.naver.com/evenrealities/products/13680306021 * 정정: 영상 속 자막과 멘트에서 브랜드명을 '이븐 리얼리티'라고 했는데, 정확한 이름은 '이븐 리얼리티스(Even Realiti",
-      "fetched": "2026-11-29",
-      "title_ko": "AI 안경으로 연애 고수가 될 수 있을까?",
-      "summary_ko": "AI 안경을 착용하고 연애 게임을 테스트해 실제 효과를 검증합니다."
+      "fetched": "2026-11-30",
+      "title_ko": "2027년 낸드 공급과잉? NVIDIA CMX 출하와 중국 수요 감소 분석",
+      "summary_ko": "안될공학이 낸드 시장 변화와 삼성·NVIDIA 기술이 공급에 미치는 영향을 파헤칩니다."
     },
     {
       "title": "DeepMind’s New AI Just Changed The AI Race",
@@ -182,10 +175,10 @@
       "channel_id": "UCbfYPyITQ-7l4upoX8nvctg",
       "url": "https://www.youtube.com/watch?v=u6UYsl-KEoc",
       "published": "2026-11-27",
-      "desc": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The security report is available here: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf Sources: - https://x.com/PromptLLM/status/2124894800654504419 - https:",
-      "fetched": "2026-11-29",
-      "title_ko": "DeepMind 최신 AI가 AI 경쟁 구도를 뒤바꾸다",
-      "summary_ko": "DeepMind의 새로운 모델이 AI 레이스에 미치는 영향과 안전 보고서를 소개합니다."
+      "desc": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The security report is available here: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf Separable Subsurface Scattering paper: https://users.cg.tuwien.ac.at/z",
+      "fetched": "2026-11-30",
+      "title_ko": "DeepMind 신형 AI가 AI 레이스를 뒤흔들다",
+      "summary_ko": "Two Minute Papers가 DeepMind 최신 모델 Gemini 4의 성능과 안전성을 소개합니다."
     },
     {
       "title": "The wild world of tech in 2027...",
@@ -194,20 +187,9 @@
       "url": "https://www.youtube.com/watch?v=sPGzM3ktJVE",
       "published": "2026-11-27",
       "desc": "Get 67% off VPS hosting with Hostinger's Black Friday sale. Use code FIRESHIP for an extra discount - https://hostinger.com/fireship The junior dev job is dead, open source is drowning in slop, and npm install is a gamble. Here are 10 trends every dev needs to watch in 2027 to av",
-      "fetched": "2026-11-29",
-      "title_ko": "2027년 기술 트렌드와 현황",
-      "summary_ko": "2027년 기술 현황을 조망하며 개발자 직업·오픈소스·AI 흐름을 분석합니다."
-    },
-    {
-      "title": "Google cracks recursive self improvement",
-      "channel": "AI Search",
-      "channel_id": "UCIgnGlGkVRhd4qNFcEwLL4A",
-      "url": "https://www.youtube.com/watch?v=YOsQULgqgNA",
-      "published": "2026-11-27",
-      "desc": "Google’s new breakthrough on continual recursive self improvement. Thanks to our sponsor Higgsfield. Try it today https://higgsfield.ai/s/EFXMKG #ai #aitools #agi #singularity #llm https://arxiv.org/html/2611.18856v1 00:00 Continual RSI 00:51 What’s a harness 02:08 RSI of the har",
-      "fetched": "2026-11-29",
-      "title_ko": "Google, 재귀적 자기 개선 돌파",
-      "summary_ko": "Google이 연속 재귀 자기 개선 기술을 공개해 AGI 연구에 새로운 전기를 마련했습니다."
+      "fetched": "2026-11-30",
+      "title_ko": "2027년 기술 현장의 황당한 모습",
+      "summary_ko": "Fireship이 2027년 개발·오픈소스·클라우드 트렌드의 혼란스러운 현황을 풍자합니다."
     },
     {
       "title": "Cleaning the house with LLMs (llm2real)",
@@ -216,9 +198,9 @@
       "url": "https://www.youtube.com/watch?v=DIernxr0JQQ",
       "published": "2026-11-24",
       "desc": "Learn more about Asus' DGX Station: https://asus.click/Sentdex-ASUS-ET900NG3 The robot is from: https://vulcanrobotics.ai/ a live and in-depth look into llm2real! DSV4.1F-1017 running via a robotics harness as a fully generalize-able pipeline for cleaning up the floors of a varie",
-      "fetched": "2026-11-29",
+      "fetched": "2026-11-30",
       "title_ko": "LLM으로 집안 청소하기 (llm2real)",
-      "summary_ko": "LLM 기반 로봇이 실제 환경에서 청소 작업을 수행하는 과정을 시연합니다."
+      "summary_ko": "sentdex가 LLM 기반 로봇이 실제 환경에서 청소 작업을 수행하는 과정을 시연합니다."
     },
     {
       "title": "RAG의 시작을 바꾸는 VLM: Document Parse 2.0 | AutoRAG Community Meetup 2026 | 최송기 발표📁",
@@ -227,9 +209,9 @@
       "url": "https://www.youtube.com/watch?v=5HeF1R8J2Us",
       "published": "2026-11-24",
       "desc": "영상에 오류가 있어 수정 후 재업로드합니다. 이미 시청해 주시고 소중한 댓글 남겨 주신 분들께 죄송합니다. 양해 부탁드립니다 🙏 --- RAG와 AI 에이전트의 기술과 실전 경험을 나눈 자리, AutoRAG Community Meetup 2026의 발표 현장을 전합니다 🔗 AutoRAG GitHub 바로가기 https://github.com/Marker-Inc-Korea/A... #AutoRAG #RAG #AI에이전트 #오픈소스 #개발자 #meetup --- 📍 \"테디노트의 RAG 비법노트\" 랭체",
-      "fetched": "2026-11-29",
-      "title_ko": "RAG 혁신 VLM: Document Parse 2.0 발표",
-      "summary_ko": "AutoRAG 커뮤니티 2026 모임에서 VLM 기반 Document Parse 2.0이 RAG 흐름을 바꾼다."
+      "fetched": "2026-11-30",
+      "title_ko": "RAG 혁신 VLM: Document Parse 2.0 – AutoRAG 2026 발표",
+      "summary_ko": "테디노트가 AutoRAG 커뮤니티 모임에서 최신 VLM 기반 문서 파싱 기술을 소개합니다."
     },
     {
       "title": "Anthropic IPOs, GPT 6.2 Astra Arrives, But There’s a Bigger Story",
@@ -238,19 +220,19 @@
       "url": "https://www.youtube.com/watch?v=KGA7B_c_S4s",
       "published": "2026-11-19",
       "desc": "GPT 6.2 Astra is OpenAI’s best model, so for each of the last 4 years this would have been the only headline. But now Gemini is catching up fast, with 4 Carbon and Neon, and Anthropic are IPO-ing after promising imminent RSI. And even all this isn’t quite the main story, is it? W",
-      "fetched": "2026-11-29",
-      "title_ko": "Anthropic IPO·GPT‑6.2 Astra·Gemini 등 최신 AI 소식",
-      "summary_ko": "Anthropic 상장, GPT‑6.2 Astra 출시, Gemini 최신 모델 등 주요 AI 동향을 정리합니다."
+      "fetched": "2026-11-30",
+      "title_ko": "Anthropic IPO·GPT 6.2 Astra 출시·숨은 이야기",
+      "summary_ko": "AI Explained가 Anthropic 상장과 GPT 6.2 Astra 발표 뒤에 숨은 산업 흐름을 분석합니다."
     }
   ],
   "social": [
     {
-      "title": "Silently degrading the model's capabilities is sabotage",
-      "handle": "@TimSweeneyEpic",
-      "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-      "note": "HN 626pts · 254 댓글",
-      "title_ko": "모델 능력을 조용히 저하시키는 것은 사보타지다",
-      "summary_ko": "에픽 창업자 팀 스위니가 트위터에 올린 글로, 모델 성능을 은밀히 낮추는 행위를 사보타지라 비판한다."
+      "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+      "handle": "@AndrewCurran_",
+      "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "note": "HN 206pts · 138 댓글",
+      "title_ko": "Anthropic, 이론적 암호분석에서 큰 돌파구 마련",
+      "summary_ko": "Anthropic이 이론적 암호분석에 획기적 진전을 이루어 보안 분야의 연구와 실용적 적용에 큰 기대를 모으고 있다."
     }
   ],
   "summary_model": "openai/gpt-oss-120b"
