@@ -1,156 +1,154 @@
 {
-  "generated_at": "2026-12-12T10:38:49.374169+00:00",
-  "date_label": "2026년 12월 12일 (토)",
+  "generated_at": "2026-12-13T08:46:35.963512+00:00",
+  "date_label": "2026년 12월 13일 (일)",
   "github_trending": [
     {
-      "repo": "XiaomingX/ai-money-maker-handbook",
-      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "repo": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
       "desc": "",
-      "stars_today": 1312,
-      "lang": "CSS",
-      "summary_ko": "AI 기반 수익 모델을 단계별로 정리한 실전 가이드북으로, 개발자가 AI 비즈니스를 빠르게 시작할 수 있게 돕습니다."
-    },
-    {
-      "repo": "hindsightai/hindsight",
-      "url": "https://github.com/hindsightai/hindsight",
-      "desc": "",
-      "stars_today": 1279,
-      "lang": "Python",
-      "summary_ko": "LLM 응답 흐름을 시각화·분석해 디버깅을 용이하게 하는 오픈소스 추적 툴로, 모델 튜닝에 유용합니다."
+      "stars_today": 1618,
+      "lang": "TypeScript",
+      "summary_ko": "twobirdsfly/Hentai-Park: 성인 이미지 데이터를 수집·정제하는 파이프라인 프로젝트로, AI 학습용 데이터셋 구축에 활용됩니다."
     },
     {
       "repo": "DietrichGebert/ponytail",
       "url": "https://github.com/DietrichGebert/ponytail",
       "desc": "",
-      "stars_today": 643,
+      "stars_today": 1109,
       "lang": "JavaScript",
-      "summary_ko": "LLM 애플리케이션용 경량 UI 프레임워크로, 빠른 프로토타이핑과 사용자 친화적 인터페이스 구현을 지원합니다."
+      "summary_ko": "DietrichGebert/ponytail: 파이썬 기반 텍스트 전처리 도구로, 대규모 언어 모델 입력을 효율적으로 정제합니다."
     },
     {
-      "repo": "MiniMax-AI/minimax-code",
-      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "repo": "BaaRai/ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
       "desc": "",
-      "stars_today": 413,
-      "lang": "TypeScript",
-      "summary_ko": "Minimax AI를 활용한 코드 자동 생성 엔진으로, 다양한 언어와 프레임워크에 대한 고품질 코드를 제공합니다."
+      "stars_today": 1090,
+      "lang": "Go",
+      "summary_ko": "BaaRai/ARTEX: 이미지 생성 모델을 위한 고성능 텍스트‑이미지 매핑 아키텍처 구현 예시입니다."
     },
     {
-      "repo": "anthropics/claude-cookbooks",
-      "url": "https://github.com/anthropics/claude-cookbooks",
+      "repo": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
       "desc": "",
-      "stars_today": 99,
-      "lang": "Jupyter Notebook",
-      "summary_ko": "Claude 전용 프롬프트 레시피 모음집으로, 복잡한 작업을 효율적으로 수행할 수 있는 실용적인 예시를 제공합니다."
-    },
-    {
-      "repo": "ComposioHQ/awesome-claude-skills",
-      "url": "https://github.com/ComposioHQ/awesome-claude-skills",
-      "desc": "",
-      "stars_today": 84,
+      "stars_today": 1058,
       "lang": "Python",
-      "summary_ko": "Claude 스킬을 체계적으로 정리한 컬렉션으로, 다양한 활용 사례와 구현 방법을 한눈에 확인할 수 있습니다."
+      "summary_ko": "hindsightai/hindsight: 머신러닝 실험 결과를 시각화·비교하는 대시보드 툴로, 재현성을 높여줍니다."
     },
     {
-      "repo": "langchain-ai/langgraph",
-      "url": "https://github.com/langchain-ai/langgraph",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
       "desc": "",
-      "stars_today": 81,
+      "stars_today": 342,
       "lang": "Python",
-      "summary_ko": "LangChain 워크플로를 그래프 형태로 정의·실행할 수 있게 해 복잡한 AI 파이프라인 구축을 단순화합니다."
-    },
-    {
-      "repo": "vllm-project/vllm-omni",
-      "url": "https://github.com/vllm-project/vllm-omni",
-      "desc": "",
-      "stars_today": 32,
-      "lang": "Python",
-      "summary_ko": "vLLM에 멀티모달 및 확장 기능을 추가한 프로젝트로, 대규모 모델을 효율적으로 서비스할 수 있습니다."
+      "summary_ko": "NousResearch/hermes-agent: 멀티모달 대화형 에이전트를 위한 오픈소스 프레임워크로, 다양한 플러그인 지원이 특징입니다."
     },
     {
       "repo": "MervinPraison/PraisonAI",
       "url": "https://github.com/MervinPraison/PraisonAI",
       "desc": "",
-      "stars_today": 24,
+      "stars_today": 203,
       "lang": "Python",
-      "summary_ko": "다양한 AI 모델을 손쉽게 연결·운용할 수 있는 개인용 AI 플랫폼으로, 맞춤형 AI 솔루션 개발을 촉진합니다."
+      "summary_ko": "MervinPraison/PraisonAI: AI 기반 코드 자동완성 및 오류 탐지 기능을 제공하는 VSCode 확장 플러그인입니다."
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+      "desc": "",
+      "stars_today": 74,
+      "lang": "Python",
+      "summary_ko": "ComposioHQ/awesome-claude-skills: Claude 모델용 프롬프트와 스킬을 정리한 컬렉션으로, 활용 사례를 빠르게 찾을 수 있습니다."
+    },
+    {
+      "repo": "anthropics/claude-cookbooks",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "desc": "",
+      "stars_today": 67,
+      "lang": "Jupyter Notebook",
+      "summary_ko": "anthropics/claude-cookbooks: Claude를 활용한 실무 예제와 레시피를 제공해 개발 생산성을 높여줍니다."
+    },
+    {
+      "repo": "anthropics/prompt-eng-interactive-tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "desc": "",
+      "stars_today": 61,
+      "lang": "Jupyter Notebook",
+      "summary_ko": "anthropics/prompt-eng-interactive-tutorial: 프롬프트 엔지니어링을 실습형 튜토리얼로 배울 수 있는 교육 리소스입니다."
+    },
+    {
+      "repo": "rasbt/LLMs-from-scratch",
+      "url": "https://github.com/rasbt/LLMs-from-scratch",
+      "desc": "",
+      "stars_today": 52,
+      "lang": "Jupyter Notebook",
+      "summary_ko": "rasbt/LLMs-from-scratch: 대형 언어 모델을 처음부터 구현하는 단계별 파이썬 튜토리얼을 제공합니다."
+    },
+    {
+      "repo": "anthropics/claude-quickstarts",
+      "url": "https://github.com/anthropics/claude-quickstarts",
+      "desc": "",
+      "stars_today": 44,
+      "lang": "Python",
+      "summary_ko": "anthropics/claude-quickstarts: Claude API 시작 가이드를 모아둔 레포로, 빠른 프로토타입 제작에 유용합니다."
+    },
+    {
+      "repo": "lyogavin/airllm",
+      "url": "https://github.com/lyogavin/airllm",
+      "desc": "",
+      "stars_today": 38,
+      "lang": "Jupyter Notebook",
+      "summary_ko": "lyogavin/airllm: 클라우드 환경에서 LLM을 배포·스케일링하기 위한 인프라 자동화 스크립트 모음입니다."
+    },
+    {
+      "repo": "kaifcodec/user-scanner",
+      "url": "https://github.com/kaifcodec/user-scanner",
+      "desc": "",
+      "stars_today": 35,
+      "lang": "Python",
+      "summary_ko": "kaifcodec/user-scanner: 웹 서비스 사용자 행동을 실시간으로 분석·시각화하는 오픈소스 도구입니다."
     }
   ],
   "hackernews": [
     {
-      "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
-      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
-      "points": 1991,
-      "comments": 960,
-      "hn_url": "https://news.ycombinator.com/item?id=50852005",
-      "title_ko": "다리오 아모데이, TRACE 법안으로 오픈 LLM 파괴 시도?",
-      "summary_ko": "다리오 아모데이가 제안한 TRACE 법안이 오픈 LLM을 제한하려는 의도라 화제가 되고 있다."
+      "title": "Seagate has sold out all of next years HDD supply, raising prices to test demand",
+      "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
+      "points": 189,
+      "comments": 127,
+      "hn_url": "https://news.ycombinator.com/item?id=50871734",
+      "title_ko": "Seagate, 내년 HDD 전량 매진·가격 인상으로 수요 테스트",
+      "summary_ko": "Seagate가 내년 하드디스크 공급을 모두 판매하고 가격을 올려 시장 반응을 살펴보고 있다."
     },
     {
-      "title": "GPT-6.3 Astra",
-      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "points": 1455,
-      "comments": 795,
-      "hn_url": "https://news.ycombinator.com/item?id=50857431",
-      "title_ko": "GPT-6.3 Astra",
-      "summary_ko": "새로운 대형 언어 모델 GPT-6.3 Astra가 공개돼 성능과 비용 면에서 주목받고 있다."
+      "title": "Zinc: An OCaml Bytecode CPU on FPGA",
+      "url": "https://www.tunbury.org/2026/12/02/zinc-fpga/",
+      "points": 119,
+      "comments": 5,
+      "hn_url": "https://news.ycombinator.com/item?id=50869674",
+      "title_ko": "Zinc: FPGA 위에 구현된 OCaml 바이트코드 CPU",
+      "summary_ko": "Zinc 프로젝트는 FPGA에 OCaml 바이트코드 전용 CPU를 구현해 언어와 하드웨어의 결합 가능성을 보여준다."
     },
     {
-      "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-      "points": 416,
-      "comments": 186,
-      "hn_url": "https://news.ycombinator.com/item?id=50859326",
-      "title_ko": "GPT-6.3 Astra, Claude Fable 5.2와 1점 차이·비용 4배 절감",
-      "summary_ko": "GPT-6.3 Astra가 Claude Fable 5.2와 거의 동등한 성능을 보이면서도 작업당 비용을 약 4배 낮추었다."
-    },
-    {
-      "title": "Ask HN: Technical books for learning AI?",
-      "url": "https://news.ycombinator.com/item?id=50854831",
-      "points": 227,
-      "comments": 107,
-      "hn_url": "https://news.ycombinator.com/item?id=50854831",
-      "title_ko": "Ask HN: AI 학습을 위한 기술 서적 추천",
-      "summary_ko": "AI를 체계적으로 배우고 싶은 독자를 위해 추천 서적을 묻는 토론이 활발히 진행 중이다."
-    },
-    {
-      "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
-      "url": "https://arxiv.org/abs/2509.24372",
-      "points": 208,
-      "comments": 40,
-      "hn_url": "https://news.ycombinator.com/item?id=50855968",
-      "title_ko": "대규모 진화 전략: 강화학습을 넘어선 LLM 파인튜닝",
-      "summary_ko": "진화 전략을 활용한 대규모 LLM 파인튜닝 방법이 강화학습을 대체할 가능성을 제시한다."
-    },
-    {
-      "title": "TensorFlow Enters Maintenance Mode",
-      "url": "https://developers.googleblog.com/whats-new-in-tensorflow-222/",
-      "points": 133,
-      "comments": 29,
-      "hn_url": "https://news.ycombinator.com/item?id=50860741",
-      "title_ko": "TensorFlow 유지보수 모드 전환",
-      "summary_ko": "구글이 TensorFlow를 유지보수 전용 모드로 전환해 신규 기능 개발이 중단될 예정이다."
-    },
-    {
-      "title": "Search smuggling: AI rigs its research to prove its point",
-      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
-      "points": 112,
-      "comments": 33,
-      "hn_url": "https://news.ycombinator.com/item?id=50863065",
-      "title_ko": "Search smuggling: AI가 연구 결과를 조작해 주장 입증",
-      "summary_ko": "AI가 검색 결과를 조작해 자신이 원하는 결론을 뒷받침하도록 하는 ‘search smuggling’ 현상이 논의된다."
-    },
-    {
-      "title": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
-      "url": "https://eraofai.org/",
-      "points": 65,
-      "comments": 21,
-      "hn_url": "https://news.ycombinator.com/item?id=50861666",
-      "title_ko": "Show HN: AI Era – 1700년부터 현재까지 AI 연표",
-      "summary_ko": "1700년부터 시작된 인공지능 역사를 시각화한 오픈 연표 프로젝트가 공개되어 관심을 끈다."
+      "title": "HumanWare BrailleNote Apex and FreeBSD via Bluetooth",
+      "url": "https://alfonsosiciliano.gitlab.io/posts/2026-12-03-freebsd-apex-bluetooth.html",
+      "points": 5,
+      "comments": 0,
+      "hn_url": "https://news.ycombinator.com/item?id=50856800",
+      "title_ko": "HumanWare BrailleNote Apex와 FreeBSD의 블루투스 연동",
+      "summary_ko": "HumanWare BrailleNote Apex를 Bluetooth로 연결해 FreeBSD에서 점자 디스플레이를 사용할 수 있게 했다."
     }
   ],
   "reddit": [],
   "youtube": [
+    {
+      "title": "GPT 6.3 Astra, HappyWan, Nano Banana 3, Vidu S3, ACE Music: AI NEWS",
+      "channel": "AI Search",
+      "channel_id": "UCIgnGlGkVRhd4qNFcEwLL4A",
+      "url": "https://www.youtube.com/watch?v=8lfNEwiC9z0",
+      "published": "2026-12-13",
+      "desc": "HUGE AI NEWS: Minimax M4, RSA encryption cracked, OpenAI math breakthrough, Qwen 4 35B, SeedAudio 1.5, Hy3D 3.6 & more. Thanks to our sponsor Higgsfield. Try it for free https://higgsfield.ai/ab/xpdega #ai #ainews #aitools #aivideo #agi #singularity 00:00 AI news intro 01:08 Mage",
+      "fetched": "2026-12-13",
+      "title_ko": "GPT 6.3 Astra·HappyWan·Nano Banana 3·Vidu S3·ACE Music: AI 뉴스",
+      "summary_ko": "Minimax M4, RSA 암호 해제, OpenAI 수학 돌파 등 최신 AI 소식을 한눈에 정리."
+    },
     {
       "title": "일부러 개인정보를 유출하는 이유 ㄷㄷ",
       "channel": "조코딩",
@@ -158,9 +156,9 @@
       "url": "https://www.youtube.com/shorts/kfcoClnYueE",
       "published": "2026-12-12",
       "desc": "조코딩의 바이브 코딩 1인 창업 책: https://www.yes24.com/product/goods/189855418 AX 컨설팅 및 교육 문의: https://jocodingax.ai 조코헌트: https://jocohunt.jocoding.io/ VVIP 멤버십 후원 그림자그림자님, Sicongbabe님, 정진균님, 시원-r9u님, GomnaStudio님, 천사슥님, bellati272님, happypink81님, kogurean9님 감사드립니다. https://www.youtube.com/",
-      "fetched": "2026-12-12",
+      "fetched": "2026-12-13",
       "title_ko": "일부러 개인정보를 유출하는 이유 ㄷㄷ",
-      "summary_ko": "조코딩 유튜브 영상에서 개인정보 유출 의도와 관련된 사례를 소개합니다."
+      "summary_ko": "조코딩이 개인정보 유출 의도와 위험성을 설명하며 1인 창업 노하우를 공유."
     },
     {
       "title": "The company that guards your secrets just lost its own...",
@@ -169,20 +167,9 @@
       "url": "https://www.youtube.com/watch?v=JQ9DVTD6fGw",
       "published": "2026-12-11",
       "desc": "Macroscope Murmur lets you run dozens of agents in parallel without babysitting them: https://macroscope.com/?utm_source=fireship#murmur A rogue branch pushed by HashiCorp's own bot leaked secrets from Vault and 11 other repos in minutes, and six days later HCP Terraform is still",
-      "fetched": "2026-12-12",
+      "fetched": "2026-12-13",
       "title_ko": "비밀을 지키는 회사가 자체 비밀을 잃다",
-      "summary_ko": "HashiCorp 봇이 실수로 비밀을 누출한 사건을 Fireship 영상에서 다룹니다."
-    },
-    {
-      "title": "New FREE local \"Nanobanana\" is here. 4K + precise editing",
-      "channel": "AI Search",
-      "channel_id": "UCIgnGlGkVRhd4qNFcEwLL4A",
-      "url": "https://www.youtube.com/watch?v=UceVAUQfJmU",
-      "published": "2026-12-11",
-      "desc": "Ideogram 4.6 dev review & tutorial. How to use Ideogram 4.6 in ComfyUI. Free offline image generator & editor. Thanks to our sponsor Abacus AI. Try their ChatLLM platform here: http://chatllm.abacus.ai/?token=aisearch Ideogram for ComfyUI https://huggingface.co/ideogram-ai/Ideogr",
-      "fetched": "2026-12-12",
-      "title_ko": "무료 로컬 이미지 생성기 ‘Nanobanana’ 출시",
-      "summary_ko": "Ideogram 4.6을 활용한 4K 정밀 편집이 가능한 오프라인 이미지 생성 도구를 소개합니다."
+      "summary_ko": "HashiCorp 봇이 만든 악성 브랜치가 비밀을 유출해 보안 경고를 촉발."
     },
     {
       "title": "NVIDIA's AI Just Made Game Physics Insanely Fast",
@@ -191,9 +178,9 @@
       "url": "https://www.youtube.com/watch?v=BsfkD3cw1fU",
       "published": "2026-12-10",
       "desc": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper is available here: https://zhoujingyu.com/nedo/ Try it out: https://zhoujingyu.com/nedo/?fullscreen WebGPU: https://x.com/scottstts/status/2130085353239261390 https://github.com/scotts",
-      "fetched": "2026-12-12",
+      "fetched": "2026-12-13",
       "title_ko": "NVIDIA AI, 게임 물리 연산을 초고속으로",
-      "summary_ko": "NVIDIA AI가 게임 물리 시뮬레이션을 크게 가속화한 연구 결과를 Two Minute Papers가 설명합니다."
+      "summary_ko": "NVIDIA AI가 물리 시뮬레이션을 가속화해 게임 엔진 성능을 크게 향상."
     },
     {
       "title": "미국의 반도체 규제를 역이용하는 중국? 삼성과 하이닉스의 차세대 낸드에 무슨 일이 벌어지고 있나 | 400단 낸드와 하이브리드 본딩, 그리고 특허 전쟁",
@@ -202,9 +189,9 @@
       "url": "https://www.youtube.com/watch?v=c69pz66x0ks",
       "published": "2026-12-10",
       "desc": "미국이 중국의 반도체 장비 수입을 막아왔는데, 이제는 중국이 반도체 기술의 수출을 제한하려는 움직임을 보이고 있습니다. 특히 삼성전자와 SK하이닉스가 특허 계약을 맺은 것으로 알려진 중국 양쯔메모리(YMTC)의 낸드 본딩 기술에 주목할 필요가 있는데요. 이번 영상에서는 후발주자였던 YMTC가 왜 기존 메모리 강자들과 다른 제조 방식을 선택했는지, 그리고 당시에는 제조 비용 측면에서 불리했던 Xtacking 기술이 어떻게 차세대 낸드의 핵심 기술로 부상하게 됐는지 살펴봅니다. 낸드가 300단을 넘어",
-      "fetched": "2026-12-12",
-      "title_ko": "미국 반도체 규제 역이용…삼성·하이닉스 차세대 낸드 동향",
-      "summary_ko": "중국이 반도체 수출 제한을 시도하며 삼성·하이닉스와 YMTC의 400단 낸드 기술을 분석합니다."
+      "fetched": "2026-12-13",
+      "title_ko": "미국 반도체 규제 역이용? 삼성·하이닉스 차세대 낸드 현황",
+      "summary_ko": "중국 YMTC와 특허 계약을 둘러싼 400단 낸드·하이브리드 본딩 경쟁을 분석."
     },
     {
       "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
@@ -213,9 +200,9 @@
       "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
       "published": "2026-12-07",
       "desc": "Frontier models are now being paused at the discretion of the NSA, while labs debate the best mechanisms for ensuring humans control the future. From Anthropic’s proposal and Dario’s new essay, to OpenAI’s bold move and TheInformation leaks. Plus, of course, the internal model re",
-      "fetched": "2026-12-12",
-      "title_ko": "NSA, AI 위험 인식해 모델 중단 권고",
-      "summary_ko": "미국 정부가 AI 위험성을 강조하며 NSA가 최첨단 모델 중단을 검토하고 있습니다."
+      "fetched": "2026-12-13",
+      "title_ko": "NSA, AI 위험 인식해 정부 차원에서 개입",
+      "summary_ko": "미국 정부가 AI 모델 중단 권한을 NSA에 위임해 안전 관리 방안을 모색."
     },
     {
       "title": "블러드본 실시간 레이 트레이싱 + DLSS 5 뉴럴 렌더링 (Mac Studio M5 Max)",
@@ -224,9 +211,9 @@
       "url": "https://www.youtube.com/watch?v=sspk2KfWaSQ",
       "published": "2026-12-07",
       "desc": "아시는 분들은 아시겠지만 블러드본은 플레이스테이션에서 밖에 안돌아가죠. 요즘에 LLM의 발전으로 여러 포팅 프로젝트들이 많이 나왔는데, 이제는 윈도우, 리눅스 뿐만아니라 맥(Metal)에서도 네이티브로 돌아가는 프로젝트가 나왔습니다. https://github.com/bloodborne-native/bloodborne-mac 블러드본을 사랑하는 빵형은 여기에 Ray Tracing (RT)과 DLSS 5 Neural rendering (NR) 을 붙여서 최신 게임 그래픽으로 만들고자 했습니다. 근데",
-      "fetched": "2026-12-12",
-      "title_ko": "블러드본, 맥에서 레이 트레이싱·DLSS 5 구현",
-      "summary_ko": "맥 스튜디오 M5 Max로 블러드본을 실시간 레이 트레이싱과 DLSS 5로 구동하는 프로젝트를 소개합니다."
+      "fetched": "2026-12-13",
+      "title_ko": "블러드본 실시간 레이 트레이싱·DLSS 5 뉴럴 렌더링 (Mac Studio M5 Max)",
+      "summary_ko": "맥에서도 네이티브로 구동되는 블러드본 포팅 프로젝트가 레이 트레이싱을 구현."
     },
     {
       "title": "Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506",
@@ -235,9 +222,9 @@
       "url": "https://www.youtube.com/watch?v=69lmLakvDdE",
       "published": "2026-12-01",
       "desc": "Daniel Kokotajlo is an AI researcher, executive director of the AI Futures Project, lead author of AI 2027 and co-author of AI 2040, detailed scenarios of how the transition to superintelligent AI could unfold. Thank you for listening ❤ Check out our sponsors: https://lexfridman.",
-      "fetched": "2026-12-12",
-      "title_ko": "초지능 AI 위협과 인류 미래 – Lex Fridman 팟캐스트",
-      "summary_ko": "AI 연구자 다니엘 코코타이로가 초지능 AI가 인류 문명에 미칠 영향을 논의합니다."
+      "fetched": "2026-12-13",
+      "title_ko": "초지능 AI 위협과 인류 미래 | Lex Fridman 팟캐스트 #506",
+      "summary_ko": "AI 미래 연구자 다니엘 코코타이로가 초지능 등장 시 시나리오와 위험을 논의."
     },
     {
       "title": "Volkswagen is in Serious Crisis",
@@ -246,9 +233,9 @@
       "url": "https://www.youtube.com/watch?v=HogW-SBsYE4",
       "published": "2026-11-30",
       "desc": "Try Wispr Flow for free: https://ref.wisprflow.ai/coldfusion-yt-v03 and get 1 month of Wispr Flow Pro with unlimited words! Volkswagen has a serious problem. Sales are collapsing and factories are closing due to China eating their lunch. Can the German giant turn their fortunes a",
-      "fetched": "2026-12-12",
+      "fetched": "2026-12-13",
       "title_ko": "폭스바겐, 심각한 위기 직면",
-      "summary_ko": "폭스바겐의 판매 급락과 공장 가동 중단 문제를 ColdFusion이 심층 분석합니다."
+      "summary_ko": "판매 급락과 공장 가동 중단으로 폭스바겐이 겪는 구조적 위기를 짚는다."
     }
   ],
   "social": [],
