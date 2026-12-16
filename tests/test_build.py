@@ -37,17 +37,17 @@ def base(**over):
 class RenderTest(unittest.TestCase):
     def test_carried_video_keeps_label_and_real_date(self):
         out = build.render(base())
-        self.assertIn("· 이전 수집분", out)
+        self.assertIn('<span class="carried" title="', out)
         self.assertIn('datetime="2026-12-02"', out)
-        self.assertEqual(out.count("· 이전 수집분"), 1)          # 새 영상에는 붙지 않는다
-        self.assertIn("이전 수집분 1건 포함", out)                # 수집 현황 비고
+        self.assertEqual(out.count('<span class="carried" title="'), 1)   # 새 영상에는 붙지 않는다
+        self.assertIn("이전 수집분 1건 포함", out)                # 유튜브 절 안내
 
     def test_empty_sources_render_intentional_empty_state(self):
         out = build.render(base())
         for sid in ("reddit", "social"):
             m = re.search(r'<section class="sec is-empty" id="%s"[^>]*data-empty' % sid, out)
             self.assertIsNotNone(m, sid)
-        self.assertIn("금일 수집 건 없음", out)
+        self.assertIn("오늘 수집된 글이 없습니다", out)
         # 빈 소스는 필터 칩을 만들지 않는다
         self.assertNotIn('data-src="reddit"', out)
         self.assertIn('data-src="youtube"', out)
@@ -56,7 +56,7 @@ class RenderTest(unittest.TestCase):
         out = build.render(base(github_trending=[], hackernews=[], youtube=[], summary_model=None))
         self.assertEqual(out.count("data-empty aria-labelledby"), 5)
         self.assertIn("없음(원문 표시)", out)
-        self.assertIn('class="seal off"', out)                     # 요약 단계 생략 표시
+        self.assertIn('data-summary="off"', out)                   # 요약 단계 생략 표시
 
     def test_repo_name_prefix_is_stripped_from_summary(self):
         out = build.render(base())
@@ -78,8 +78,9 @@ class RenderTest(unittest.TestCase):
 
     def test_issued_time_is_kst(self):
         out = build.render(base())
-        self.assertIn("2026. 12. 16. 06:05", out)
-        self.assertIn("AIDT-20261216", out)
+        self.assertIn('datetime="2026-12-16T06:05+09:00"', out)
+        self.assertIn("12월 16일 06:05", out)
+        self.assertIn("12월 16일 수요일", out)
 
 
 if __name__ == "__main__":

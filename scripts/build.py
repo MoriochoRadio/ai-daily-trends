@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""data/data.json 을 읽어 '일일 동향 보고서' 양식의 index.html 을 생성한다.
+"""data/data.json 을 읽어 그날의 AI 소식 피드(index.html)를 생성한다.
 
-페이지는 매일 아침 봇이 써서 올리는 보고서처럼 짜여 있다: 문서 머리(문서번호·시행일·결재란),
-Ⅰ. 수집 현황(목차 겸 표) · 주요 사항, Ⅱ~Ⅵ 소스별 항목(개조식 □ ○ -), 마지막 '끝.'.
-각 항목에는 summarize.py 가 붙인 한국어 제목(title_ko)·요약(summary_ko)이 있으면 함께 보여준다.
-콘텐츠는 전부 빌드 타임에 렌더링되고, 런타임 JS 는 점진적 향상(검색·소스 필터·테마·맨 위로)만 맡는다.
-JS 가 없어도 모든 콘텐츠가 보인다. 디자인 규칙: design-system/ai-daily-trends/MASTER.md
+화면은 피드 리더 구조다: 왼쪽(모바일은 위쪽 탭)에 소스 목록과 건수, 오른쪽에 날짜 · 먼저 볼 만한 것 3건 ·
+소스별 목록(GitHub 저장소 순위 + 오늘 받은 별 막대, HN · Reddit 글, 유튜브 썸네일, X 글).
+각 항목에는 summarize.py 가 붙인 한국어 제목(title_ko)·요약(summary_ko)이 있으면 함께 보여 주고,
+원문 제목은 그 아래 작게 적는다. 콘텐츠는 전부 빌드 타임에 렌더링되고, 런타임 JS 는
+점진적 향상(검색 · 소스 골라 보기 · 테마 · 맨 위로)만 맡는다. 디자인 규칙: design-system/ai-daily-trends/MASTER.md
 """
 import datetime
 import html
@@ -18,20 +18,20 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE_URL = "https://moriochoradio.github.io/ai-daily-trends/"
 REPO_URL = "https://github.com/MoriochoRadio/ai-daily-trends"
 
-# 소스 정의: (id, 섹션 제목, 칩 라벨, 설명, 빈 날 문구)
+# 소스 정의: (id, 섹션 제목, 탭 라벨, 설명, 빈 날 제목, 빈 날 이유)
 SOURCES = [
-    ("github", "GitHub 트렌딩", "GitHub", "오늘 ★를 가장 많이 받은 AI·ML 저장소 (일간 Trending)",
-     "금일 수집 건 없음. GitHub Trending 페이지를 읽지 못했거나 AI 관련 저장소가 없었습니다."),
+    ("github", "GitHub 트렌딩", "GitHub", "GitHub 일간 Trending에 오른 AI·ML 저장소, 오늘 받은 별과 함께",
+     "오늘 수집된 저장소가 없습니다", "GitHub Trending 페이지를 읽지 못했거나 AI 관련 저장소가 없었습니다."),
     ("hn", "Hacker News", "HN", "프론트페이지에 오른 AI 관련 글과 토론",
-     "금일 수집 건 없음. 프론트페이지에 AI 관련 글이 없었습니다."),
-    ("reddit", "Reddit", "Reddit", "r/LocalLLaMA · r/MachineLearning 화제 글",
-     "금일 수집 건 없음. Reddit은 자동 수집 접근을 자주 막아 비는 날이 있습니다."),
+     "오늘 수집된 글이 없습니다", "프론트페이지에 AI 관련 글이 없었습니다."),
+    ("reddit", "Reddit", "Reddit", "r/LocalLLaMA, r/MachineLearning 화제 글",
+     "오늘 수집된 글이 없습니다", "Reddit은 자동 수집 접근을 자주 막아 비는 날이 있습니다."),
     ("youtube", "AI 유튜브", "YouTube", "AI·테크 채널의 최신 영상",
-     "금일 새 영상 없음. 모든 채널의 피드를 받지 못했고 이월할 이전 영상도 없습니다."),
-    ("social", "SNS", "SNS", "Hacker News에서 화제가 된 X(트위터) 글",
-     "금일 화제 글 없음. Hacker News에 공유된 X 글이 없었습니다."),
+     "오늘 새 영상이 없습니다", "모든 채널의 피드를 받지 못했고 이월할 이전 영상도 없습니다."),
+    ("social", "X(트위터)", "X", "Hacker News에서 화제가 된 X 글",
+     "오늘 화제가 된 글이 없습니다", "Hacker News에 공유된 X 글이 없었습니다."),
 ]
-ROMAN = ["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ", "Ⅶ"]
+WEEKDAY = ["월", "화", "수", "목", "금", "토", "일"]
 
 # 공개 포트폴리오 페이지라, 키워드 필터를 통과해 들어온 성인물 저장소·글은 화면에서만 뺀다(데이터는 그대로).
 NSFW_RE = re.compile(r"hentai|porn|\bnsfw\b|onlyfans|\bxxx\b|\bnud(e|ify)\b|\bsex\b", re.I)
@@ -39,6 +39,9 @@ NSFW_RE = re.compile(r"hentai|porn|\bnsfw\b|onlyfans|\bxxx\b|\bnud(e|ify)\b|\bse
 LANG_COLOR = {"Python": "#3776AB", "TypeScript": "#3178C6", "JavaScript": "#D4B400",
               "Shell": "#4EAA25", "Go": "#00ADD8", "Rust": "#B7410E", "Swift": "#F05138",
               "C": "#555555", "C++": "#F34B7D", "Jupyter Notebook": "#DA5B0B"}
+
+YT_ID_RE = re.compile(r"(?:[?&]v=|youtu\.be/|/shorts/|/embed/)([\w-]{11})")
+OWNER_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
 
 
 def esc(s):
@@ -95,33 +98,68 @@ def repo_summary(r):
     return s
 
 
-def svg(path_d, cls="", extra=""):
+def yt_id(url):
+    m = YT_ID_RE.search(url or "")
+    return m.group(1) if m else ""
+
+
+def kdate(iso):
+    """'2026-12-15' → '12월 15일' (형식이 다르면 그대로)."""
+    m = re.match(r"^\d{4}-(\d{2})-(\d{2})", str(iso))
+    return "%d월 %d일" % (int(m.group(1)), int(m.group(2))) if m else str(iso)
+
+
+def link(url, inner, cls=""):
     c = (' class="%s"' % cls) if cls else ""
-    return ('<svg%s aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%s>%s</svg>' % (c, extra, path_d))
+    return '<a%s href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (c, esc(url), inner)
+
+
+# ---------- 아이콘 (Lucide, 24 격자 · 선 1.75) ----------
+def svg(path_d, cls="i"):
+    return ('<svg class="%s" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % (cls, path_d))
 
 
 ICON_SEARCH = svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')
-ICON_SUN = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4'
-               'M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4"/>', "sun")
-ICON_MOON = svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', "moon")
-ICON_UP = svg('<path d="M12 19V5M5 12l7-7 7 7"/>')
-ICON_EXT = svg('<path d="M7 17 17 7M9 7h8v8"/>', "ext")
-BRAND_MARK = ('<svg class="mark" aria-hidden="true" focusable="false" viewBox="0 0 32 32">'
-              '<rect x="5" y="3" width="20" height="26" rx="1.5" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>'
-              '<path d="M9 9h12M9 13h12M9 17h7" stroke="currentColor" stroke-width="2"/>'
-              '<circle cx="22" cy="23" r="6" fill="none" stroke="var(--seal)" stroke-width="2.2"/></svg>')
-FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-           "%3Crect x='4' y='2' width='22' height='28' rx='2' fill='%23fff' stroke='%2316181C' stroke-width='2'/%3E"
-           "%3Cpath d='M8 9h14M8 13h14M8 17h8' stroke='%2316181C' stroke-width='2'/%3E"
-           "%3Ccircle cx='22' cy='23' r='6' fill='%23fff' stroke='%23C62D21' stroke-width='2.4'/%3E%3C/svg%3E")
+ICON_SUN = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41'
+               'M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>', "i sun")
+ICON_MOON = svg('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', "i moon")
+ICON_UP = svg('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>')
+ICON_EXT = svg('<path d="M7 7h10v10"/><path d="M7 17 17 7"/>', "i ext")
+ICON_STAR = svg('<path d="M11.52 2.3a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.75a.53.53 0 0 1 .3.91'
+                'l-3.74 3.64a2.12 2.12 0 0 0-.61 1.87l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0'
+                'L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.91'
+                'l5.16-.75a2.12 2.12 0 0 0 1.6-1.16z"/>', "i star")
+ICON_POINTS = svg('<path d="m18 15-6-6-6 6"/>')
+ICON_COMMENT = svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')
+ICON_CLOCK = svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
+SRC_ICON = {
+    "all": svg('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
+    "github": svg('<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5'
+                  ' 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5'
+                  ' 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>'),
+    "hn": svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 7 4 6 4-6M12 13v4"/>'),
+    "reddit": svg('<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/>'
+                  '<path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>'),
+    "youtube": svg('<path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7'
+                   'a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>'),
+    "social": svg('<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>'),
+}
+BRAND_MARK = ('<svg class="mark" aria-hidden="true" focusable="false" viewBox="0 0 24 24">'
+              '<rect width="24" height="24" rx="6" fill="var(--accent)"/>'
+              '<path d="M7 8h10M7 12h10M7 16h6" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/></svg>')
+# data URI 안에는 '<' 를 그대로 두지 않는다(속성이 끊기지 않게).
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E"
+           "%3Crect width='24' height='24' rx='6' fill='%232F5BD3'/%3E"
+           "%3Cpath d='M7 8h10M7 12h10M7 16h6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
 
 
-def orig_line(r):
-    """원문 제목을 작게 보여주는 줄 (한국어 제목이 따로 있을 때만). 원문은 영어가 많아 lang=en."""
+# ---------- 항목 조각 ----------
+def orig_line(r, cls="orig"):
+    """원문 제목(한국어 제목이 따로 있을 때만). 원문은 영어가 많아 lang=en."""
     tko = r.get("title_ko")
     if tko and tko != r.get("title"):
-        return '<p class="orig" lang="en">%s</p>' % esc(r.get("title", ""))
+        return '<p class="%s" lang="en">%s</p>' % (cls, esc(r.get("title", "")))
     return ""
 
 
@@ -129,62 +167,82 @@ def summary_line(summ):
     return ('<p class="sum">%s</p>' % esc(summ)) if summ else ""
 
 
-def item_title(r, url):
-    return ('<h3 class="it-title"><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></h3>'
-            % (esc(url), esc(r.get("title_ko") or r.get("title", ""))))
+def title_text(r):
+    return r.get("title_ko") or r.get("title", "")
 
 
-# ---------- 소스별 행 렌더링 ----------
+def meta(parts):
+    return '<div class="meta">%s</div>' % "".join(parts) if parts else ""
+
+
+def m_icon(icon, text, label=""):
+    sr = ('<span class="sr-only">%s </span>' % esc(label)) if label else ""
+    return '<span class="m">%s%s%s</span>' % (icon, sr, text)
+
+
+# ---------- 소스별 목록 ----------
 def gh_rows(items):
+    stars = [to_int(r.get("stars_today", "")) or 0 for r in items]
+    top = max(stars) if stars else 0
     out = []
     for i, r in enumerate(items, 1):
         desc = repo_summary(r)
+        name = r.get("repo", "")
+        owner, _, repo = name.partition("/")
         lang = r.get("lang", "")
-        lang_html = ('<span class="lang"><span class="dot" style="background:%s"></span>%s</span>'
-                     % (LANG_COLOR.get(lang, "#8A939F"), esc(lang))) if lang else '<span class="lang none">미상</span>'
-        stars = to_int(r.get("stars_today", ""))
+        n = to_int(r.get("stars_today", ""))
+        pct = max(2, round(100 * n / top)) if (n and top) else 0
+        avatar = ('<img class="av" src="https://github.com/%s.png?size=72" alt="" width="36" height="36" '
+                  'loading="lazy" decoding="async">' % esc(owner)) if OWNER_RE.match(owner) else '<span class="av"></span>'
+        name_html = (('<span class="own">%s /</span> <span class="nm">%s</span>' % (esc(owner), esc(repo)))
+                     if repo else '<span class="nm">%s</span>' % esc(name))
+        lang_html = ('<span class="m lang"><span class="dot" style="background:%s"></span>%s</span>'
+                     % (LANG_COLOR.get(lang, "#8A8A93"), esc(lang))) if lang else ""
+        star_txt = ("+{:,}".format(n)) if n is not None else esc(r.get("stars_today", "-"))
         out.append(
-            '<tr data-item data-search="%s">'
-            '<td class="c-rank">%d</td>'
-            '<td class="c-repo"><a class="repo" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
-            '<p class="sum">%s</p></td>'
-            '<td class="c-lang">%s</td>'
-            '<td class="c-star"><span class="sr-only">오늘 받은 별 </span>%s</td></tr>'
-            % (srch(r.get("repo", ""), desc, lang), i, esc(r.get("url")),
-               esc(r.get("repo", "")).replace("/", "/<wbr>"),
-               esc(desc) if desc else '<span class="none">설명 없음</span>',
-               lang_html, ("+" + "{:,}".format(stars)) if stars is not None else esc(r.get("stars_today", "-"))))
+            '<li class="repo%s" data-item data-search="%s">'
+            '<span class="rank" aria-hidden="true">%d</span>%s'
+            '<div class="body"><h3 class="repo-name">%s</h3>%s</div>%s'
+            '<div class="stars"><span class="sn">%s<span class="sr-only">오늘 받은 별 </span>%s</span>'
+            '<span class="sbar" aria-hidden="true"><i style="width:%d%%"></i></span></div></li>'
+            % (" is-top" if (n and n == top) else "", srch(name, desc, lang), i, avatar,
+               link(r.get("url"), name_html),
+               ('<p class="sum">%s</p>' % esc(desc)) if desc else '<p class="sum none">설명 없음</p>',
+               meta([lang_html] if lang_html else []), ICON_STAR, star_txt, pct))
     return out
+
+
+def post_row(r, url, meta_parts, extra_search=""):
+    h = host(url)
+    host_html = ('<span class="host">%s</span>' % esc(h)) if h and h not in ("news.ycombinator.com",) else ""
+    return ('<li class="post" data-item data-search="%s"><h3 class="it-title">%s%s</h3>%s%s%s</li>'
+            % (srch(r.get("title", ""), r.get("title_ko", ""), r.get("summary_ko", ""), h, extra_search),
+               link(url, esc(title_text(r))), host_html, orig_line(r), summary_line(r.get("summary_ko", "")),
+               meta(meta_parts)))
 
 
 def hn_rows(items):
     out = []
     for r in items:
-        url, summ, hn_url = r["url"], r.get("summary_ko", ""), r.get("hn_url", "")
-        meta = ['<span>%s점</span>' % num(r.get("points", 0)), '<span>댓글 %s</span>' % num(r.get("comments", 0))]
-        if host(url) and host(url) != "news.ycombinator.com":
-            meta.append('<span class="host">%s</span>' % esc(host(url)))
+        url, hn_url = r["url"], r.get("hn_url", "")
+        parts = [m_icon(ICON_POINTS, "%s점" % num(r.get("points", 0))),
+                 m_icon(ICON_COMMENT, num(r.get("comments", 0)), "댓글")]
         if hn_url and hn_url != url:
-            meta.append('<a class="meta-link" href="%s" target="_blank" rel="noopener noreferrer">HN 토론 보기</a>'
-                        % esc(hn_url))
-        out.append('<li class="it" data-item data-search="%s">%s%s%s<p class="meta">%s</p></li>'
-                   % (srch(r.get("title", ""), r.get("title_ko", ""), summ, host(url)),
-                      item_title(r, url), orig_line(r), summary_line(summ), "".join(meta)))
+            parts.append(link(hn_url, "HN 토론", "m-link"))
+        out.append(post_row(r, url, parts))
     return out
 
 
 def reddit_rows(items):
     out = []
     for r in items:
-        summ = r.get("summary_ko", "")
-        meta = ['<span class="src">r/%s</span>' % esc(r.get("sub", ""))]
+        parts = ['<span class="m who">r/%s</span>' % esc(r.get("sub", ""))]
         if "score" in r:
-            meta += ['<span>%s점</span>' % num(r.get("score", 0)), '<span>댓글 %s</span>' % num(r.get("comments", 0))]
+            parts += [m_icon(ICON_POINTS, "%s점" % num(r.get("score", 0))),
+                      m_icon(ICON_COMMENT, num(r.get("comments", 0)), "댓글")]
         elif r.get("author"):
-            meta.append('<span>u/%s</span>' % esc(r["author"]))
-        out.append('<li class="it" data-item data-search="%s">%s%s%s<p class="meta">%s</p></li>'
-                   % (srch(r.get("title", ""), r.get("title_ko", ""), summ, r.get("sub", "")),
-                      item_title(r, r["url"]), orig_line(r), summary_line(summ), "".join(meta)))
+            parts.append('<span class="m">u/%s</span>' % esc(r["author"]))
+        out.append(post_row(r, r["url"], parts, r.get("sub", "")))
     return out
 
 
@@ -194,44 +252,46 @@ CARRIED_TIP = "오늘 이 채널의 피드를 받지 못해, 이전에 수집한
 def yt_rows(items):
     out = []
     for r in items:
-        summ = r.get("summary_ko", "")
-        meta = ['<span class="src">%s</span>' % esc(r.get("channel", ""))]
+        url, vid, carried = r["url"], yt_id(r["url"]), r.get("carried")
+        thumb = ('<img src="https://i.ytimg.com/vi/%s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" '
+                 'decoding="async">' % esc(vid)) if vid else SRC_ICON["youtube"]
+        parts = ['<span class="m who">%s</span>' % esc(r.get("channel", ""))]
         if r.get("published"):
-            meta.append('<span><time datetime="%s">%s</time> 게시</span>'
-                        % (esc(r["published"]), esc(r["published"])))
+            parts.append('<span class="m"><time datetime="%s">%s</time></span>'
+                         % (esc(r["published"]), esc(kdate(r["published"]))))
         # 오늘 RSS 를 못 받아 이전에 받아 둔 영상을 이월한 경우 — 날짜는 실제 게시일 그대로
-        carried = r.get("carried")
         if carried:
-            meta.append('<span class="carried" title="%s">· 이전 수집분</span>' % esc(CARRIED_TIP))
-        out.append('<li class="it%s" data-item data-search="%s">%s%s%s<p class="meta">%s</p></li>'
-                   % (" is-carried" if carried else "",
-                      srch(r.get("title", ""), r.get("title_ko", ""), summ, r.get("channel", "")),
-                      item_title(r, r["url"]), orig_line(r), summary_line(summ), "".join(meta)))
+            parts.append('<span class="carried" title="%s">이전 수집분</span>' % esc(CARRIED_TIP))
+        out.append(
+            '<li class="video%s" data-item data-search="%s">'
+            '<a class="thumb" href="%s" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">%s</a>'
+            '<div class="v-body"><h3 class="it-title">%s</h3>%s%s%s</div></li>'
+            % (" is-carried" if carried else "",
+               srch(r.get("title", ""), r.get("title_ko", ""), r.get("summary_ko", ""), r.get("channel", "")),
+               esc(url), thumb, link(url, esc(title_text(r))), orig_line(r), meta(parts),
+               summary_line(r.get("summary_ko", ""))))
     return out
 
 
 def social_rows(items):
     out = []
     for r in items:
-        summ = r.get("summary_ko", "")
-        meta = ['<span class="src">%s</span>' % esc(r.get("handle", ""))]
+        parts = ['<span class="m who">%s</span>' % esc(r.get("handle", ""))]
         if r.get("note"):
-            meta.append('<span>%s</span>' % esc(r["note"]))
-        out.append('<li class="it" data-item data-search="%s">%s%s%s<p class="meta">%s</p></li>'
-                   % (srch(r.get("title", ""), r.get("title_ko", ""), summ, r.get("handle", "")),
-                      item_title(r, r["url"]), orig_line(r), summary_line(summ), "".join(meta)))
+            parts.append('<span class="m">%s</span>' % esc(r["note"]))
+        out.append(post_row(r, r["url"], parts, r.get("handle", "")))
     return out
 
 
-def section(idx, sid, title, desc, empty_text, rows, body_html, note=""):
+def section(sid, title, desc, empty_title, empty_reason, rows, body_html, note=""):
     n = len(rows)
-    head = ('<header class="sec-head"><h2 id="%s-h"><span class="num" aria-hidden="true">%s</span>'
-            '<span class="sec-title">%s</span></h2><span class="cnt"><span data-count>%d</span>건</span></header>'
-            '<p class="sec-desc">%s</p>%s' % (sid, ROMAN[idx], esc(title), n, esc(desc), note))
+    head = ('<header class="sec-head"><h2 id="%s-h">%s<span>%s</span></h2>'
+            '<span class="cnt"><span data-count>%d</span>건</span></header>'
+            '<p class="sec-desc">%s</p>%s' % (sid, SRC_ICON[sid], esc(title), n, esc(desc), note))
     if not rows:
         return ('<section class="sec is-empty" id="%s" data-source="%s" data-empty aria-labelledby="%s-h">%s'
-                '<p class="empty"><span class="ref" aria-hidden="true">※</span> %s</p></section>'
-                % (sid, sid, sid, head, esc(empty_text)))
+                '<div class="empty"><p class="empty-t">%s</p><p>%s</p></div></section>'
+                % (sid, sid, sid, head, esc(empty_title), esc(empty_reason)))
     return ('<section class="sec" id="%s" data-source="%s" aria-labelledby="%s-h">%s%s</section>'
             % (sid, sid, sid, head, body_html))
 
@@ -251,320 +311,303 @@ def render(data):
     rows = {"github": gh_rows(gh), "hn": hn_rows(hn), "reddit": reddit_rows(rd),
             "youtube": yt_rows(yt), "social": social_rows(so)}
     bodies = {
-        "github": ('<div class="tbl-wrap"><table class="t-repo"><caption class="sr-only">GitHub 트렌딩 저장소</caption>'
-                   '<thead><tr><th scope="col" class="c-rank">순위</th><th scope="col">저장소 · 요약</th>'
-                   '<th scope="col" class="c-lang">언어</th><th scope="col" class="c-star">★/일</th></tr></thead>'
-                   '<tbody>%s</tbody></table></div>' % "".join(rows["github"])),
-        "hn": '<ol class="items">%s</ol>' % "".join(rows["hn"]),
-        "reddit": '<ol class="items">%s</ol>' % "".join(rows["reddit"]),
-        "youtube": '<ol class="items cols">%s</ol>' % "".join(rows["youtube"]),
-        "social": '<ol class="items">%s</ol>' % "".join(rows["social"]),
+        "github": '<ol class="list repos">%s</ol>' % "".join(rows["github"]),
+        "hn": '<ul class="list">%s</ul>' % "".join(rows["hn"]),
+        "reddit": '<ul class="list">%s</ul>' % "".join(rows["reddit"]),
+        "youtube": '<ul class="videos">%s</ul>' % "".join(rows["youtube"]),
+        "social": '<ul class="list">%s</ul>' % "".join(rows["social"]),
     }
     n_carried = sum(1 for r in yt if r.get("carried"))
-    notes = {"youtube": ('<p class="sec-note"><span class="ref" aria-hidden="true">※</span> '
-                         '<strong>이전 수집분</strong> %d건: %s</p>' % (n_carried, esc(CARRIED_TIP)))
-             if n_carried else ""}
+    notes = {"youtube": ('<p class="sec-note"><span class="carried">이전 수집분 %d건 포함</span> %s</p>'
+                         % (n_carried, esc(CARRIED_TIP))) if n_carried else ""}
 
     sections = "".join(
-        section(i + 1, sid, title, desc, empty, rows[sid], bodies[sid], notes.get(sid, ""))
-        for i, (sid, title, _chip, desc, empty) in enumerate(SOURCES))
-
-    # Ⅰ. 수집 현황 표 (목차 겸용)
-    status_rows = []
-    for i, (sid, title, _chip, _desc, _empty) in enumerate(SOURCES):
-        n = len(rows[sid])
-        if sid == "youtube" and n_carried:
-            remark = "이전 수집분 %d건 포함" % n_carried
-        elif n == 0:
-            remark = "수집 건 없음"
-        else:
-            remark = {"github": "AI·ML 저장소", "hn": "프론트페이지", "reddit": "커뮤니티 화제 글",
-                      "youtube": "새 영상", "social": "X 글"}[sid]
-        status_rows.append(
-            '<tr%s><th scope="row"><a href="#%s"><span class="num-s" aria-hidden="true">%s</span>%s</a></th>'
-            '<td class="n">%d</td><td class="rm">%s</td></tr>'
-            % (' class="zero"' if n == 0 else "", sid, ROMAN[i + 1], esc(title), n, esc(remark)))
+        section(sid, title, desc, et, er, rows[sid], bodies[sid], notes.get(sid, ""))
+        for sid, title, _tab, desc, et, er in SOURCES)
     total = sum(len(v) for v in rows.values())
 
-    # 주요 사항
-    key_points = []
+    # 소스 목록(넓은 화면은 왼쪽 세로 목록, 좁은 화면은 위쪽 탭) — 건수 있는 소스만 골라 보기 버튼
+    nav = ['<li><button type="button" class="src" data-src="all" aria-pressed="true">%s<span class="src-l">전체</span>'
+           '<span class="src-n">%d</span></button></li>' % (SRC_ICON["all"], total)]
+    for sid, title, tab, _d, _et, _er in SOURCES:
+        n = len(rows[sid])
+        label = '<span class="src-l"><span class="wide">%s</span><span class="narrow">%s</span></span>' % (esc(title), esc(tab))
+        if n:
+            nav.append('<li><button type="button" class="src" data-src="%s" aria-pressed="false">%s%s'
+                       '<span class="src-n">%d</span></button></li>' % (sid, SRC_ICON[sid], label, n))
+        else:
+            nav.append('<li><a class="src is-zero" href="#%s" title="오늘 수집된 항목 없음">%s%s<span class="src-n">0</span></a></li>'
+                       % (sid, SRC_ICON[sid], label))
+
+    # 먼저 볼 만한 것 — 별 최다 저장소 · HN 최고 점수 · 가장 최근 영상
+    picks = []
     if gh:
         top = max(gh, key=lambda r: to_int(r.get("stars_today", "")) or 0)
-        key_points.append(
-            '<li><span class="kp-label">최다 ★ 저장소</span><a href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
-            ' <span class="kp-num">하루 +%s</span><p class="sum">%s</p></li>'
-            % (esc(top["url"]), esc(top.get("repo", "")), num(top.get("stars_today", 0)), esc(repo_summary(top))))
+        picks.append(("github", "GitHub", top["url"], top.get("repo", ""), repo_summary(top),
+                      '%s+%s' % (ICON_STAR, num(top.get("stars_today", 0))), "오늘 받은 별 "))
     if hn:
         top = max(hn, key=lambda r: to_int(r.get("points", 0)) or 0)
-        key_points.append(
-            '<li><span class="kp-label">HN 최고 화제</span><a href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
-            ' <span class="kp-num">%s점 · 댓글 %s</span>%s</li>'
-            % (esc(top["url"]), esc(top.get("title_ko") or top.get("title", "")), num(top.get("points", 0)),
-               num(top.get("comments", 0)), summary_line(top.get("summary_ko", ""))))
+        picks.append(("hn", "Hacker News", top["url"], title_text(top), top.get("summary_ko", ""),
+                      "%s점" % num(top.get("points", 0)), ""))
     fresh = [r for r in yt if not r.get("carried")]
     if fresh:
         top = max(fresh, key=lambda r: r.get("published", ""))
-        key_points.append(
-            '<li><span class="kp-label">최신 영상</span><a href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
-            ' <span class="kp-num">%s</span>%s</li>'
-            % (esc(top["url"]), esc(top.get("title_ko") or top.get("title", "")), esc(top.get("channel", "")),
-               summary_line(top.get("summary_ko", ""))))
-    key_html = ('<h3 class="sub-h">주요 사항</h3><ul class="keys">%s</ul>' % "".join(key_points)) if key_points else ""
+        picks.append(("youtube", "YouTube", top["url"], title_text(top), top.get("summary_ko", ""),
+                      esc(top.get("channel", "")), ""))
+    brief = ""
+    if picks:
+        brief = ('<section class="brief" id="brief" aria-labelledby="brief-h"><h2 id="brief-h">먼저 볼 만한 것</h2><ol>%s</ol></section>'
+                 % "".join('<li><span class="b-src">%s%s</span><div class="b-main">%s%s</div>'
+                           '<span class="b-fig"><span class="sr-only">%s</span>%s</span></li>'
+                           % (SRC_ICON[sid], esc(lbl), link(url, esc(t)), ('<p>%s</p>' % esc(s)) if s else "", sr, fig)
+                           for sid, lbl, url, t, s, fig, sr in picks))
 
-    # 소스 필터 칩 (내용이 있는 소스만)
-    chips = ['<button type="button" class="chip" data-src="all" aria-pressed="true">전체 <span>%d</span></button>' % total]
-    for sid, _t, chip, _d, _e in SOURCES:
-        if rows[sid]:
-            chips.append('<button type="button" class="chip" data-src="%s" aria-pressed="false">%s <span>%d</span></button>'
-                         % (sid, esc(chip), len(rows[sid])))
-
-    # 문서 머리: 시행 시각 · 결재란
     kst = kst_stamp(data.get("generated_at", ""))
-    doc_no = "AIDT-%s" % (kst.strftime("%Y%m%d") if kst else "")
-    issued = ("%d. %d. %d. %02d:%02d" % (kst.year, kst.month, kst.day, kst.hour, kst.minute)) if kst else ""
-    md = ("%d.%d" % (kst.month, kst.day)) if kst else ""
-    model = data.get("summary_model") or ""
-    seal_rows = [("수집", "수집봇", md, True, "5개 소스 자동 수집"),
-                 ("요약", "요약봇" if model else "생략", md if model else "", bool(model),
-                  ("한국어 요약: Groq %s" % model) if model else "요약 단계를 건너뛰어 원문으로 표시"),
-                 ("발행", "빌드봇", md, True, "index.html 생성·배포")]
-    approval = ('<table class="approval"><caption class="sr-only">결재 (자동 처리 단계)</caption><tr>%s</tr><tr>%s</tr></table>'
-                % ("".join('<th scope="col">%s</th>' % a for a, *_ in seal_rows),
-                   "".join('<td title="%s"><span class="seal%s">%s</span><span class="seal-d">%s</span></td>'
-                           % (esc(tip), "" if ok else " off", esc(name), esc(d))
-                           for _a, name, d, ok, tip in seal_rows)))
-    summary_label = ("Groq %s" % model) if model else "없음(원문 표시)"
     date_label = data.get("date_label", "")
+    if kst:
+        day_title = "%d월 %d일 %s요일" % (kst.month, kst.day, WEEKDAY[kst.weekday()])
+        updated = '<time datetime="%s">%s %02d:%02d</time> 업데이트' % (
+            kst.strftime("%Y-%m-%dT%H:%M+09:00"), "%d월 %d일" % (kst.month, kst.day), kst.hour, kst.minute)
+    else:
+        day_title, updated = (date_label or "오늘의 AI 소식"), ""
+    model = data.get("summary_model") or ""
+    summary_label = ("Groq %s" % model) if model else "없음(원문 표시)"
+    n_src = sum(1 for v in rows.values() if v)
 
     out = HTML
     for k, v in [("__CSS__", CSS), ("__JS__", JS), ("__HEADJS__", HEAD_JS), ("__DATE__", esc(date_label)),
                  ("__FAVICON__", FAVICON), ("__SITE__", SITE_URL), ("__REPO__", REPO_URL),
-                 ("__DOCNO__", esc(doc_no)), ("__ISSUED__", esc(issued)), ("__APPROVAL__", approval),
-                 ("__STATUS__", "".join(status_rows)), ("__TOTAL__", str(total)), ("__KEYS__", key_html),
-                 ("__CHIPS__", "".join(chips)), ("__SECTIONS__", sections), ("__SUMMARY__", esc(summary_label)),
+                 ("__DAYTITLE__", esc(day_title)), ("__UPDATED__", updated),
+                 ("__COUNTS__", ("소스 %d곳에서 %d건" % (n_src, total)) if total else "오늘 수집된 항목 없음"),
+                 ("__SUMSTATE__", "on" if model else "off"),
+                 ("__NAV__", "".join(nav)), ("__BRIEF__", brief), ("__SECTIONS__", sections),
+                 ("__SUMMARY__", esc(summary_label)), ("__I_CLOCK__", ICON_CLOCK),
                  ("__I_SEARCH__", ICON_SEARCH), ("__I_SUN__", ICON_SUN), ("__I_MOON__", ICON_MOON),
                  ("__I_UP__", ICON_UP), ("__MARK__", BRAND_MARK), ("__I_EXT__", ICON_EXT)]:
         out = out.replace(k, v)
     return out
 
 
-LIGHT = ("--desk:#E3E6EA;--paper:#FFFFFF;--ink:#16181C;--ink-2:#4B525C;--rule:#16181C;--hair:#D3D8DE;"
-         "--fill:#F0F2F5;--navy:#1E3E7B;--navy-ink:#FFFFFF;--seal:#C62D21;--seal-off:#8A929C;"
-         "--sel:rgba(30,62,123,.18);--shadow:0 1px 2px rgba(22,24,28,.06),0 12px 32px -12px rgba(22,24,28,.22)")
-DARK = ("--desk:#0C0E11;--paper:#171A1F;--ink:#E8EAED;--ink-2:#A9B0BA;--rule:#C9CED5;--hair:#2D333B;"
-        "--fill:#1F2329;--navy:#9DB9F2;--navy-ink:#0C0E11;--seal:#FF7B6E;--seal-off:#6B737D;"
-        "--sel:rgba(157,185,242,.25);--shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7)")
+# 무채색(아주 옅은 청회색 기운) + 코발트 하나. 보조 글자는 바탕 위 4.5:1 이상.
+LIGHT = ("--bg:#FFFFFF;--bg-2:#F6F7F9;--raised:#ECEEF2;--line:rgba(20,22,28,.09);--line-2:rgba(20,22,28,.16);"
+         "--text:#16181D;--text-2:#4A4F5A;--text-3:#636975;--accent:#2F5BD3;--accent-ink:#FFFFFF;"
+         "--accent-soft:rgba(47,91,211,.09);--bar:rgba(20,22,28,.22);--track:rgba(20,22,28,.07);"
+         "--thumb:#E6E8EC;--shadow:0 1px 2px rgba(20,22,28,.06),0 8px 24px rgba(20,22,28,.08)")
+DARK = ("--bg:#121316;--bg-2:#18191D;--raised:#222429;--line:rgba(236,238,243,.08);--line-2:rgba(236,238,243,.15);"
+        "--text:#ECEEF3;--text-2:#AEB3BD;--text-3:#8F95A0;--accent:#8EAAF5;--accent-ink:#0E1013;"
+        "--accent-soft:rgba(142,170,245,.13);--bar:rgba(236,238,243,.30);--track:rgba(236,238,243,.08);"
+        "--thumb:#202227;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45)")
 
 CSS = """
 :root{__LIGHT__;color-scheme:light;
---serif:'Nanum Myeongjo','Noto Serif KR',AppleMyungjo,'Batang',serif;
---sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
---s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
+--font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+--ease:cubic-bezier(.22,1,.36,1);--bar-h:56px}
 :root[data-theme="dark"]{__DARK__;color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){__DARK__;color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;caret-color:var(--navy)}
-::selection{background:var(--sel);color:inherit}
-a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:2px}
+html{scroll-padding-top:calc(var(--bar-h) + 16px);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+::selection{background:var(--accent-soft)}
+a{color:inherit;text-decoration:none}
+ol,ul{list-style:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .hidden{display:none!important}
-.skip{position:fixed;left:12px;top:12px;z-index:60;background:var(--navy);color:var(--navy-ink);padding:12px 16px;font-weight:700}
+.skip{position:fixed;left:12px;top:8px;z-index:60;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600}
 .skip:not(:focus){opacity:0;pointer-events:none;clip-path:inset(50%)}
-svg{flex:none}
+.i{width:16px;height:16px;flex:none}
 
 /* 상단 막대 */
-.bar{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--hair)}
-.bar-in{max-width:1000px;margin:0 auto;padding:0 var(--s5);height:60px;display:flex;align-items:center;gap:var(--s4)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;min-height:44px;min-width:44px}
-.brand .mark{width:26px;height:26px;color:var(--ink)}
-.tools{margin-left:auto;display:flex;align-items:center;gap:var(--s2);flex:1;justify-content:flex-end;min-width:0}
-.search{display:flex;align-items:center;gap:var(--s2);height:44px;padding:0 12px;border:1px solid var(--hair);background:var(--fill);
-  max-width:340px;flex:1;min-width:0;transition:border-color .15s}
-.search:focus-within{border-color:var(--navy)}
-.search svg{width:17px;height:17px;color:var(--ink-2)}
-.search input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-size:15px}
-.search input::placeholder{color:var(--ink-2);opacity:1}
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1200px;margin:0 auto;padding:0 32px;height:var(--bar-h);display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:44px;font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;min-height:44px}
+.brand .mark{width:24px;height:24px;flex:none}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end;min-width:0}
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 12px;border-radius:10px;background:var(--bg-2);
+  border:1px solid var(--line);width:100%;max-width:320px;min-width:0;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.search:focus-within{border-color:var(--accent);background:var(--bg)}
+.search .i{color:var(--text-3)}
+.search input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--text);font:inherit;font-size:15px}
+.search input::placeholder{color:var(--text-3);opacity:1}
 .search input::-webkit-search-cancel-button{display:none}
-.search kbd{font:600 12px/1 var(--sans);color:var(--ink-2);border:1px solid var(--hair);background:var(--paper);padding:3px 7px}
-.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--hair);background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .15s,color .15s}
-.icon-btn:hover{border-color:var(--navy);color:var(--navy)}
-.icon-btn svg{width:19px;height:19px}
+.search kbd{font:500 12px/1 var(--font);color:var(--text-3);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:3px 7px;background:var(--bg)}
+.icon-btn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text-2);cursor:pointer;
+  transition:background-color .15s var(--ease),color .15s var(--ease)}
+.icon-btn:hover{background:var(--bg-2);color:var(--text)}
+.icon-btn .i{width:18px;height:18px}
 .icon-btn .moon{display:none}
 :root[data-theme="dark"] .icon-btn .sun{display:none}
 :root[data-theme="dark"] .icon-btn .moon{display:block}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .icon-btn .sun{display:none}:root:not([data-theme="light"]) .icon-btn .moon{display:block}}
 
-/* 보고서 용지 */
-.desk{padding:var(--s6) var(--s5) var(--s8)}
-.sheet{max-width:1000px;margin:0 auto;background:var(--paper);box-shadow:var(--shadow);padding:var(--s7) 56px var(--s8)}
-.doc-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s4);font-size:13px;color:var(--ink-2);
-  padding-bottom:var(--s2);border-bottom:1px solid var(--hair)}
-.doc-head{display:grid;grid-template-columns:1fr auto;gap:var(--s5);align-items:center;margin:var(--s5) 0 var(--s5)}
-.title-box{border-top:3px solid var(--rule);border-bottom:3px double var(--rule);padding:var(--s4) 0 var(--s3)}
-.doc-title{font-family:var(--serif);font-weight:800;font-size:clamp(1.9rem,4.4vw,2.75rem);line-height:1.2;letter-spacing:-.02em}
-.doc-sub{margin-top:var(--s2);font-size:15px;color:var(--ink-2)}
-.approval{border-collapse:collapse;text-align:center;font-size:12px}
-.approval th,.approval td{border:1px solid var(--rule);width:78px}
-.approval th{background:var(--fill);font-weight:500;padding:3px 0;letter-spacing:.3em;text-indent:.3em}
-.approval td{height:88px;vertical-align:middle;padding:var(--s1) 0}
-.seal{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid var(--seal);color:var(--seal);
-  font-family:var(--serif);font-weight:800;font-size:14px;letter-spacing:-.06em;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px var(--seal);
-  transform:rotate(-8deg)}
-.approval td:nth-child(2) .seal{transform:rotate(5deg)}
-.approval td:nth-child(3) .seal{transform:rotate(-3deg)}
-.seal.off{border-style:dashed;color:var(--seal-off);border-color:var(--seal-off);box-shadow:none;transform:none;font-family:var(--sans);font-weight:500}
-.seal-d{display:block;font-size:11px;color:var(--ink-2);margin-top:2px;min-height:1em}
-@media(prefers-reduced-motion:no-preference){
-  .seal:not(.off){animation:stamp .5s cubic-bezier(.16,1,.3,1) both}
-  .approval td:nth-child(2) .seal{animation-delay:.12s}
-  .approval td:nth-child(3) .seal{animation-delay:.24s}
-}
-@keyframes stamp{from{opacity:0;scale:1.35}to{opacity:1;scale:1}}
-.fields{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:14.5px}
-.fields dt,.fields dd{padding:var(--s2) var(--s3);border-bottom:1px solid var(--hair)}
-.fields dt{background:var(--fill);font-weight:500;letter-spacing:.5em;text-indent:.5em;white-space:nowrap;text-align:center}
-.fields dt:nth-last-of-type(1),.fields dd:last-of-type{border-bottom:0}
+/* 뼈대: 소스 목록 + 피드 */
+.shell{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px}
+.side{position:sticky;top:var(--bar-h);align-self:start;padding-top:40px}
+.src-list{display:grid;gap:2px}
+.src{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border:0;border-radius:8px;background:none;
+  color:var(--text-2);font:inherit;font-size:15px;text-align:left;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.src .i{color:var(--text-3)}
+.src:hover{background:var(--bg-2);color:var(--text)}
+.src[aria-pressed="true"]{background:var(--raised);color:var(--text);font-weight:600}
+.src[aria-pressed="true"] .i{color:var(--accent)}
+.src-l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src-l .narrow{display:none}
+.src-n{font-size:13px;color:var(--text-3);font-weight:500}
+.src.is-zero{color:var(--text-3)}
+.side-note{margin-top:24px;padding:16px 10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--text-3)}
 
-/* 절 머리 */
-.sec,.overview{margin-top:var(--s8)}
-.overview{margin-top:var(--s7)}
-.sec-head{display:flex;align-items:flex-end;gap:var(--s3);border-bottom:2px solid var(--rule);padding-bottom:var(--s2)}
-.sec-head h2{display:flex;align-items:center;gap:var(--s3);font-family:var(--serif);font-weight:800;font-size:1.6rem;line-height:1.25;letter-spacing:-.01em}
-.num{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 6px;background:var(--navy);color:var(--navy-ink);
-  font-family:var(--serif);font-weight:800;font-size:1.15rem}
-.cnt{margin-left:auto;font-size:14px;color:var(--ink-2);white-space:nowrap;padding-bottom:4px}
-.cnt [data-count]{font-weight:700;color:var(--ink)}
-.sec-desc{font-size:14px;color:var(--ink-2);margin-top:var(--s2)}
-.sec-note{font-size:14px;margin-top:var(--s3);padding:var(--s2) var(--s3);background:var(--fill);color:var(--ink)}
-.ref{font-family:var(--serif);font-weight:800;margin-right:2px}
-.sub-h{font-family:var(--serif);font-weight:800;font-size:1.15rem;margin:var(--s6) 0 var(--s2)}
-.sub-h::before{content:"□";font-family:var(--sans);font-weight:400;margin-right:8px}
+.feed{min-width:0;padding:40px 0 80px}
+.day h1{font-size:30px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.day-meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:14px;color:var(--text-3)}
+.day-meta span{display:inline-flex;align-items:center;gap:6px}
+.day-meta time{color:var(--text-2)}
 
-/* Ⅰ. 수집 현황 */
-.status{width:100%;border-collapse:collapse;margin-top:var(--s4);font-size:15px}
-.status th,.status td{border-bottom:1px solid var(--hair);padding:var(--s2) var(--s3);text-align:left}
-.status thead th{background:var(--fill);font-weight:500;font-size:13px;color:var(--ink-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.status tbody th{font-weight:500}
-.status tbody th a{display:flex;align-items:center;gap:10px;min-height:40px;text-decoration:none}
-.status tbody th a:hover{color:var(--navy);text-decoration:underline}
-.num-s{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--navy);color:var(--navy);font-family:var(--serif);font-weight:800;font-size:12px}
-.status .n{text-align:right;font-weight:700;width:5em}
-.status .rm{color:var(--ink-2);font-size:14px;width:46%}
-.status tr.zero .n,.status tr.zero th{color:var(--ink-2)}
-.status tfoot th,.status tfoot td{border-top:1px solid var(--rule);border-bottom:2px solid var(--rule);font-weight:700;background:var(--fill)}
-.status tfoot th{letter-spacing:.5em}
-.status .c-n{text-align:right}
-.keys{list-style:none;display:grid;gap:var(--s4)}
-.keys li{padding-left:22px;position:relative}
-.keys li::before{content:"○";position:absolute;left:0;top:0;color:var(--ink-2)}
-.keys a{font-weight:700;text-decoration:underline;text-decoration-color:var(--hair)}
-.keys a:hover{color:var(--navy);text-decoration-color:currentColor}
-.kp-label{display:inline-block;font-size:13px;font-weight:500;color:var(--navy);margin-right:var(--s2)}
-.kp-num{font-size:14px;color:var(--ink-2);white-space:nowrap}
-.keys .sum{margin-top:2px}
+/* 먼저 볼 만한 것 */
+.brief{margin-top:28px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+.brief h2{font-size:14px;font-weight:600;color:var(--text-2);padding:14px 0 6px}
+.brief li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.brief li:first-child{border-top:0}
+.b-src{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-3);align-self:start;padding-top:2px}
+.b-main a{font-size:16px;font-weight:600;line-height:1.45}
+.b-main a:hover{color:var(--accent)}
+.b-main p{margin-top:2px;font-size:14px;line-height:1.55;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.b-fig{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:var(--text-2);white-space:nowrap}
+.b-fig .star{width:14px;height:14px;color:var(--text-3)}
 
-/* 필터 */
-.filter{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s7);padding:var(--s3) 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.filter-l{font-size:13px;color:var(--ink-2);white-space:nowrap}
-.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.chip{font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 14px;border:1px solid var(--hair);background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap;transition:border-color .15s,background-color .15s,color .15s}
-.chip span{color:var(--ink-2);font-weight:400;margin-left:2px}
-.chip:hover{border-color:var(--navy)}
-.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
-.chip[aria-pressed="true"] span{color:inherit;opacity:.8}
+/* 소스 절 */
+.sec{margin-top:56px}
+.sec-head{display:flex;align-items:center;gap:12px}
+.sec-head h2{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.sec-head h2 .i{width:20px;height:20px;color:var(--text-3)}
+.cnt{font-size:14px;color:var(--text-3)}
+.sec-desc{margin-top:4px;font-size:14px;color:var(--text-3)}
+.sec-note{margin-top:12px;font-size:13px;line-height:1.55;color:var(--text-2)}
+.sec-note .carried{margin-right:6px}
+.list{margin-top:12px;border-top:1px solid var(--line)}
 
-/* 항목 (개조식) */
-.items{list-style:none;margin-top:var(--s2)}
-.it{position:relative;padding:var(--s4) 0 var(--s4) 26px;border-bottom:1px solid var(--hair)}
-.it::before{content:"○";position:absolute;left:0;top:var(--s4);color:var(--ink-2);line-height:1.65}
-.it-title{font-size:17px;font-weight:700;line-height:1.5}
-.it-title a{text-decoration:none}
-.it-title a:hover{color:var(--navy);text-decoration:underline}
-.orig{font-size:13px;color:var(--ink-2);line-height:1.45;margin-top:2px}
-.sum{font-size:15px;line-height:1.65;margin-top:var(--s2);padding-left:14px;position:relative;max-width:68ch}
-.sum::before{content:"-";position:absolute;left:0;color:var(--ink-2)}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) 14px;margin-top:var(--s2);font-size:13px;color:var(--ink-2)}
-.meta .src{color:var(--ink);font-weight:500}
-.meta .host{overflow-wrap:anywhere}
-.meta-link{display:inline-flex;align-items:center;min-height:32px;color:var(--navy);font-weight:500;text-decoration:underline}
-.meta-link:hover{text-decoration-thickness:2px}
-.carried{color:var(--ink);font-weight:500;cursor:help;text-decoration:underline dotted var(--ink-2);text-underline-offset:3px}
-.is-carried .it-title{color:var(--ink-2)}
-@media(min-width:900px){.items.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s6)}}
+/* 글(HN · Reddit · X) */
+.post{padding:16px 0;border-bottom:1px solid var(--line)}
+.it-title{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:-.005em}
+.it-title a:hover{color:var(--accent)}
+.host{margin-left:8px;font-size:13px;font-weight:400;color:var(--text-3);white-space:nowrap}
+.orig{margin-top:2px;font-size:13px;line-height:1.45;color:var(--text-3)}
+.sum{margin-top:6px;font-size:15px;line-height:1.6;color:var(--text-2);max-width:68ch}
+.none{color:var(--text-3)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--text-3)}
+.m{display:inline-flex;align-items:center;gap:4px}
+.m .i{width:14px;height:14px}
+.m.who{color:var(--text-2);font-weight:500}
+.m-link{display:inline-flex;align-items:center;min-height:28px;color:var(--text-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.m-link:hover{color:var(--accent);text-decoration-color:currentColor}
+.carried{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:5px;background:var(--raised);color:var(--text-2);font-size:12px;font-weight:500;cursor:help}
 
-/* GitHub 표 */
-.tbl-wrap{margin-top:var(--s3)}
-.t-repo{width:100%;border-collapse:collapse}
-.t-repo thead th{background:var(--fill);font-size:13px;font-weight:500;color:var(--ink-2);text-align:left;padding:var(--s2) var(--s3);border-bottom:1px solid var(--rule)}
-.t-repo td{padding:var(--s3);border-bottom:1px solid var(--hair);vertical-align:top}
-.t-repo .c-rank{width:3.2em;text-align:center;font-weight:700}
-.t-repo td.c-rank{font-family:var(--serif);font-weight:800;font-size:17px;padding-top:13px}
-.t-repo .c-lang{width:10.5em;font-size:13px;white-space:nowrap}
-.t-repo .c-star{width:6.5em;text-align:right;font-weight:700;white-space:nowrap}
-.t-repo td.c-lang,.t-repo td.c-star{padding-top:15px}
-.repo{font-weight:700;font-size:16px;text-decoration:none;overflow-wrap:anywhere}
-.repo:hover{color:var(--navy);text-decoration:underline}
-.t-repo .sum{margin-top:2px;padding-left:0;font-size:14.5px}
-.t-repo .sum::before{content:none}
-.lang{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
-.lang .dot{width:9px;height:9px;flex:none}
-.none{color:var(--ink-2)}
-@media(max-width:640px){
-  .t-repo thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-  .t-repo,.t-repo tbody{display:block}
-  .t-repo tr{display:grid;grid-template-columns:2.2em 1fr auto;column-gap:var(--s2);padding:var(--s3) 0;border-bottom:1px solid var(--hair)}
-  .t-repo td{border:0;padding:0}
-  .t-repo td.c-rank{grid-row:1 / span 2;text-align:left;width:auto;padding-top:0;font-size:16px}
-  .t-repo td.c-repo{grid-column:2 / 4}
-  .t-repo td.c-lang{grid-column:2;width:auto;padding-top:6px}
-  .t-repo td.c-star{grid-column:3;width:auto;padding-top:6px;font-size:14px}
-}
+/* GitHub 저장소 순위 */
+.repo{display:grid;grid-template-columns:20px 36px minmax(0,1fr) 128px;grid-template-areas:"rank av body stars" "rank av meta stars";gap:0 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rank{grid-area:rank;font-size:14px;font-weight:500;color:var(--text-3);text-align:right;line-height:24px}
+.av{grid-area:av;width:36px;height:36px;border-radius:9px;background:var(--raised);box-shadow:0 0 0 1px var(--line)}
+.repo .body{grid-area:body;min-width:0}
+.repo-name{font-size:16px;line-height:1.5;font-weight:400}
+.repo-name a:hover .nm{color:var(--accent)}
+.own{color:var(--text-2)}
+.nm{font-weight:600}
+.repo .sum{margin-top:2px;font-size:15px}
+.repo .meta{grid-area:meta;margin-top:6px}
+.lang .dot{width:8px;height:8px;border-radius:50%}
+.stars{grid-area:stars;display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-top:2px}
+.sn{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:600;line-height:20px}
+.sn .star{width:14px;height:14px;color:var(--text-3)}
+.stars .sbar{width:100%;height:4px;border-radius:2px;background:var(--track);overflow:hidden;position:static;border:0}
+.stars .sbar i{display:block;height:100%;border-radius:2px;background:var(--bar)}
+.repo.is-top .stars .sbar i{background:var(--accent)}
+.repo.is-top .sn .star{color:var(--accent)}
 
-/* 빈 상태 · 맺음 */
-.empty{margin-top:var(--s3);padding:var(--s4);border:1px dashed var(--hair);color:var(--ink-2);font-size:15px}
-.empty .ref{color:var(--ink)}
-.no-results{margin-top:var(--s7);text-align:center}
-.linkish{font:inherit;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
-.end{margin-top:var(--s7);text-align:right;font-family:var(--serif);font-weight:800;font-size:1.15rem}
-.colophon{max-width:1000px;margin:var(--s5) auto 0;font-size:13px;color:var(--ink-2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s5)}
-.colophon a{color:var(--ink);font-weight:500}
-.ext{width:12px;height:12px;vertical-align:-1px;margin-left:2px}
+/* 유튜브 */
+.videos{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 20px}
+.thumb{display:grid;place-items:center;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--thumb);color:var(--text-3);box-shadow:0 0 0 1px var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .i{width:28px;height:28px}
+.v-body{margin-top:10px;min-width:0}
+.video .it-title{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.video .orig{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.video .meta{margin-top:6px;gap:4px 10px}
+.video .sum{margin-top:6px;font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.video.is-carried .thumb img{opacity:.6}
 
-.to-top{position:fixed;right:20px;bottom:20px;z-index:45;width:48px;height:48px;display:grid;place-items:center;background:var(--paper);color:var(--ink);
-  border:1px solid var(--rule);box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;transform:translateY(8px)}
+/* 빈 상태 */
+.empty{margin-top:12px;padding:20px;border-radius:12px;background:var(--bg-2);font-size:14px;color:var(--text-2)}
+.empty-t{font-size:15px;font-weight:600;color:var(--text);margin-bottom:2px}
+.sec.is-empty .sec-desc{display:none}
+.no-results{margin-top:40px}
+.linkish{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* 꼬리말 */
+.foot{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--text-3);display:grid;gap:8px}
+.foot p{max-width:68ch}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+.foot a{display:inline-flex;align-items:center;gap:2px;color:var(--text-2);font-weight:500;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.foot a:hover{color:var(--accent)}
+.ext{width:13px;height:13px}
+
+.to-top{position:fixed;right:24px;bottom:24px;z-index:45;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--bg);color:var(--text);
+  border:1px solid var(--line-2);box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
-.to-top:hover{color:var(--navy);border-color:var(--navy)}
-.to-top svg{width:20px;height:20px}
+.to-top .i{width:18px;height:18px}
 
-::-webkit-scrollbar{width:12px;height:12px}
-::-webkit-scrollbar-track{background:var(--desk)}
-::-webkit-scrollbar-thumb{background:var(--hair);border:3px solid var(--desk)}
-
-@media(max-width:760px){
-  .bar-in{padding:0 var(--s4);gap:var(--s3)}
-  .brand .name{display:none}
-  .search kbd{display:none}
-  .desk{padding:0 0 var(--s7)}
-  .sheet{box-shadow:none;padding:var(--s5) var(--s4) var(--s7)}
-  .doc-head{grid-template-columns:1fr;gap:var(--s4)}
-  .approval{justify-self:end}
-  .approval th,.approval td{width:68px}
-  .approval td{height:76px}
-  .seal{width:48px;height:48px;font-size:12px}
-  .sec-head h2{font-size:1.35rem}
-  .num{min-width:32px;height:32px;font-size:1rem}
-  .sec,.overview{margin-top:var(--s7)}
-  .fields{font-size:14px}
-  .fields dt{letter-spacing:.2em;text-indent:.2em}
-  .filter{align-items:flex-start;flex-direction:column;gap:var(--s2)}
-  .colophon{padding:0 var(--s4)}
-  .status .rm{display:none}
+/* 태블릿 이하: 소스 목록이 위쪽 탭으로 */
+@media(max-width:899px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+  .side{position:sticky;top:var(--bar-h);z-index:30;margin:0;padding:0;background:var(--bg);border-bottom:1px solid var(--line)}
+  .src-list{display:flex;gap:4px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+  .src-list::-webkit-scrollbar{display:none}
+  .src{width:auto;height:44px;padding:0 8px;border-radius:0;gap:6px;white-space:nowrap;position:relative}
+  .src .i{display:none}
+  .src:hover{background:none}
+  .src[aria-pressed="true"]{background:none}
+  .src[aria-pressed="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:2px;border-radius:2px;background:var(--text)}
+  .src-l .wide{display:none}
+  .src-l .narrow{display:inline}
+  .side-note{display:none}
+  .src.is-zero{display:none}
+  .feed{max-width:none;padding:24px 20px 64px}
+  html{scroll-padding-top:calc(var(--bar-h) + 60px)}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.bar,.filter,.to-top{display:none}.desk{padding:0}.sheet{box-shadow:none}}
+@media(max-width:640px){
+  .bar-in{padding:0 16px;gap:12px}
+  .brand .name{display:none}
+  .search{height:44px;max-width:none}
+  .search kbd{display:none}
+  .icon-btn{width:44px;height:44px}
+  .feed{padding:20px 16px 56px}
+  .day h1{font-size:24px}
+  .brief{padding:0 16px;margin-top:20px}
+  .brief li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"src fig" "main main";gap:6px 12px}
+  .b-src{grid-area:src}.b-fig{grid-area:fig}.b-main{grid-area:main}
+  .b-main p{-webkit-line-clamp:2}
+  .sec{margin-top:44px}
+  .sec-head h2{font-size:19px}
+  .it-title{font-size:16px}
+  .sum{font-size:15px}
+  .m-link{min-height:44px}
+  .it-title a,.repo-name a,.b-main a{padding:12px 0;margin:-12px 0}
+  .foot a{min-height:44px}
+  .repo{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"av body body" "av meta stars";gap:0 12px}
+  .rank{display:none}
+  .stars{flex-direction:row;align-items:center;gap:8px;margin-top:6px;padding-top:0}
+  .stars .sbar{width:56px}
+  .videos{grid-template-columns:minmax(0,1fr);gap:0;margin-top:12px;border-top:1px solid var(--line)}
+  .video{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .thumb{border-radius:8px;align-self:start}
+  .v-body{margin-top:0}
+  .video .orig{display:none}
+  .video .sum{-webkit-line-clamp:2;font-size:13.5px}
+  .to-top{right:16px;bottom:16px}
+}
+@media(max-width:380px){.video{grid-template-columns:112px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media print{.bar,.side,.to-top{display:none}.shell{display:block}}
 """.replace("__LIGHT__", LIGHT).replace("__DARK__", DARK)
 
 HEAD_JS = ("(function(){try{var t=localStorage.getItem('aidt-theme');"
@@ -589,13 +632,16 @@ JS = """
 
   var q=document.getElementById('q');
   var secs=Array.prototype.slice.call(document.querySelectorAll('.sec'));
-  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var btns=Array.prototype.slice.call(document.querySelectorAll('button.src'));
   var noRes=document.getElementById('noResults');
+  var brief=document.getElementById('brief');
+  var feed=document.getElementById('main');
   var activeSrc='all';
   function apply(){
     var term=(q&&q.value?q.value:'').trim().toLowerCase();
     var filtering=!!term||activeSrc!=='all';
     var any=false;
+    if(brief){ brief.classList.toggle('hidden',filtering); }
     secs.forEach(function(sec){
       var srcOk=activeSrc==='all'||sec.getAttribute('data-source')===activeSrc;
       if(sec.hasAttribute('data-empty')){ sec.classList.toggle('hidden',filtering); return; }
@@ -609,27 +655,35 @@ JS = """
       if(srcOk&&vis>0)any=true;
     });
     if(noRes)noRes.classList.toggle('hidden',any||!filtering);
+    var nt=document.getElementById('noResTerm'); if(nt){ nt.textContent=term?'\u2018'+term+'\u2019에 맞는 항목이 없습니다':'찾는 항목이 없습니다'; }
   }
   if(q){
     q.addEventListener('input',apply);
     q.addEventListener('keydown',function(e){ if(e.key==='Escape'){q.value='';apply();q.blur();} });
   }
   function pick(c){
-    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
     activeSrc=c.getAttribute('data-src')||'all'; apply();
   }
-  chips.forEach(function(c){ c.addEventListener('click',function(){ pick(c); }); });
+  btns.forEach(function(c){ c.addEventListener('click',function(){
+    pick(c);
+    // 아래로 내려가 있었다면 고른 목록의 첫머리로
+    if(feed){ var top=feed.getBoundingClientRect().top+window.scrollY-60; if(window.scrollY>top){ window.scrollTo(0,top); } }
+  }); });
+  Array.prototype.forEach.call(document.querySelectorAll('a.src.is-zero'),function(a){
+    a.addEventListener('click',function(){ if(activeSrc!=='all'&&btns[0]){ pick(btns[0]); } });
+  });
   var clr=document.getElementById('clearSearch');
-  if(clr){ clr.addEventListener('click',function(){ if(q){q.value='';} if(chips[0]){pick(chips[0]);} else {apply();} if(q){q.focus();} }); }
+  if(clr){ clr.addEventListener('click',function(){ if(q){q.value='';} if(btns[0]){pick(btns[0]);} else {apply();} if(q){q.focus();} }); }
   document.addEventListener('keydown',function(e){
     var t=e.target, typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
     if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ e.preventDefault(); if(q){q.focus();} }
   });
-  var top=document.getElementById('toTop');
-  if(top){
-    var onScroll=function(){ top.classList.toggle('show',window.scrollY>900); };
+  var up=document.getElementById('toTop');
+  if(up){
+    var onScroll=function(){ up.classList.toggle('show',window.scrollY>900); };
     window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
-    top.addEventListener('click',function(){
+    up.addEventListener('click',function(){
       var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
       var b=document.querySelector('.brand'); if(b){b.focus({preventScroll:true});}
@@ -644,24 +698,23 @@ HTML = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 데일리 트렌드 · __DATE__</title>
-<meta name="description" content="매일 자동으로 쓰는 AI 동향 보고서 — GitHub Trending, Hacker News, Reddit, AI 유튜브, 화제의 SNS를 한국어 요약과 함께 한 장에.">
+<meta name="description" content="GitHub Trending, Hacker News, Reddit, AI 유튜브, X에서 그날의 AI 소식을 모아 한국어 제목과 한 줄 요약으로 매일 아침 정리합니다.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171A1F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="__SITE__">
 <link rel="icon" href="__FAVICON__">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI 데일리 트렌드">
-<meta property="og:title" content="AI 데일리 트렌드 — 오늘의 AI 동향 보고">
-<meta property="og:description" content="GitHub·Hacker News·Reddit·AI 유튜브·SNS의 AI 핵심 이슈를 매일 자동 수집·한국어 요약해 한 장에.">
+<meta property="og:title" content="AI 데일리 트렌드 · 오늘의 AI 소식">
+<meta property="og:description" content="GitHub·Hacker News·Reddit·AI 유튜브·X의 AI 소식을 매일 아침 한국어 요약과 함께.">
 <meta property="og:url" content="__SITE__">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AI 데일리 트렌드">
-<meta name="twitter:description" content="GitHub·HN·Reddit·AI 유튜브·SNS의 AI 핵심 이슈를 매일 한국어 요약과 함께.">
+<meta name="twitter:description" content="GitHub·HN·Reddit·AI 유튜브·X의 AI 소식을 매일 한국어 요약과 함께.">
 <script>__HEADJS__</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>__CSS__</style>
 </head>
 <body>
@@ -674,47 +727,27 @@ HTML = """<!DOCTYPE html>
     <button id="theme" class="icon-btn" type="button" aria-label="화면 밝기 전환">__I_SUN____I_MOON__</button>
   </div>
 </div></header>
-<main id="main" class="desk">
-<article class="sheet" aria-labelledby="doc-title">
-  <div class="doc-meta"><span>문서번호 __DOCNO__</span><span>시행 <time>__ISSUED__</time> (KST)</span></div>
-  <div class="doc-head">
-    <div class="title-box">
-      <h1 class="doc-title" id="doc-title">AI 동향 일일 보고</h1>
-      <p class="doc-sub">__DATE__ · GitHub · Hacker News · Reddit · YouTube · SNS</p>
-    </div>
-    __APPROVAL__
-  </div>
-  <dl class="fields">
-    <dt>수신</dt><dd>오늘의 AI 소식을 챙기는 개발자</dd>
-    <dt>내용</dt><dd>다섯 곳에서 AI 관련 글만 골라 모으고, 제목을 한국어로 옮겨 한 줄 요약을 붙였습니다. 원문 제목은 작게 함께 적었습니다.</dd>
-    <dt>주기</dt><dd>매일 1회 자동 수집 · 요약 · 발행 (사람 손을 거치지 않음)</dd>
-  </dl>
-
-  <section class="overview" id="overview" aria-labelledby="overview-h">
-    <header class="sec-head"><h2 id="overview-h"><span class="num" aria-hidden="true">Ⅰ</span><span class="sec-title">수집 현황</span></h2>
-      <span class="cnt"><span>__TOTAL__</span>건</span></header>
-    <table class="status">
-      <caption class="sr-only">소스별 수집 건수 (각 소스로 바로 가기)</caption>
-      <thead><tr><th scope="col">구분</th><th scope="col" class="c-n">건수</th><th scope="col" class="rm">비고</th></tr></thead>
-      <tbody>__STATUS__</tbody>
-      <tfoot><tr><th scope="row">계</th><td class="n">__TOTAL__</td><td class="rm"></td></tr></tfoot>
-    </table>
-    __KEYS__
-  </section>
-
-  <div class="filter"><span class="filter-l" id="filter-l">골라 보기</span>
-    <div class="chips" role="group" aria-labelledby="filter-l">__CHIPS__</div></div>
-
-  __SECTIONS__
-
-  <p id="noResults" class="empty no-results hidden" role="status"><span class="ref" aria-hidden="true">※</span> 찾는 항목이 없습니다. 다른 낱말로 찾아 보거나 <button type="button" class="linkish" id="clearSearch">검색 지우기</button></p>
-  <p class="end">끝.</p>
-</article>
-<footer class="colophon">
-  <span>마지막 갱신 __DATE__ · 출처 GitHub, Hacker News, Reddit, YouTube, X · 요약 __SUMMARY__</span>
-  <a href="__REPO__" target="_blank" rel="noopener noreferrer">소스 코드__I_EXT__</a>
-</footer>
-</main>
+<div class="shell">
+  <nav class="side" aria-label="소스별로 보기">
+    <ul class="src-list">__NAV__</ul>
+    <p class="side-note">매일 아침 자동으로 모으고, 제목을 한국어로 옮겨 한 줄 요약을 붙입니다.</p>
+  </nav>
+  <main id="main" class="feed" data-summary="__SUMSTATE__">
+    <header class="day">
+      <h1>__DAYTITLE__ AI 소식</h1>
+      <p class="day-meta"><span>__I_CLOCK____UPDATED__</span><span>__COUNTS__</span><span>한국어 요약 __SUMMARY__</span></p>
+    </header>
+    __BRIEF__
+    __SECTIONS__
+    <div id="noResults" class="empty no-results hidden" role="status"><p class="empty-t" id="noResTerm">찾는 항목이 없습니다</p>
+      <p>다른 낱말로 찾아 보거나 <button type="button" class="linkish" id="clearSearch">검색 지우기</button></p></div>
+    <footer class="foot">
+      <p>GitHub Actions가 매일 아침 GitHub Trending, Hacker News, Reddit, AI 유튜브 채널, HN에 공유된 X 글에서 AI 관련 항목만 모읍니다. 제목은 한국어로 옮기고 원문 제목을 그 아래 작게 적었습니다. 사람이 고르거나 고치지 않습니다.</p>
+      <p>마지막 갱신 __DATE__, 한국어 요약 __SUMMARY__</p>
+      <p class="foot-links"><a href="data/data.json">원본 데이터(JSON)</a><a href="__REPO__" target="_blank" rel="noopener noreferrer">소스 코드__I_EXT__</a></p>
+    </footer>
+  </main>
+</div>
 <button id="toTop" class="to-top" type="button" aria-label="맨 위로 이동">__I_UP__</button>
 <script>__JS__</script>
 </body>
