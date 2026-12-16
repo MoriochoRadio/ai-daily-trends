@@ -46,14 +46,14 @@ GitHub Trending · Hacker News · Reddit · AI 유튜브 · 화제의 SNS를 자
 
 ## 🎨 디자인 시스템
 
-화면은 봇이 매일 써서 올리는 **"AI 동향 일일 보고서"** 양식입니다. 문서번호·시행 시각·결재란(수집·요약·발행 도장)·개조식(□ ○ -)·표·※ 참고·"끝."으로 이루어지고, 읽는 칸은 조용하게 두었습니다. 규칙은 [`design-system/ai-daily-trends/MASTER.md`](design-system/ai-daily-trends/MASTER.md)에 있습니다.
+화면은 **피드 리더 구조**입니다. 넓은 화면에서는 왼쪽에 소스 목록과 건수(누르면 그 소스만 보기), 오른쪽에 그날의 피드가 오고, 휴대폰에서는 소스 목록이 위쪽 탭이 됩니다. Hacker News·GeekNews·GitHub Trending·Techmeme·hckrnws 같은 뉴스 모음 서비스의 "제목 먼저, 출처는 조용히" 방식을 따랐습니다. 규칙은 [`design-system/ai-daily-trends/MASTER.md`](design-system/ai-daily-trends/MASTER.md)에 있습니다.
 
 | 항목 | 선택 |
 |------|------|
-| **구조** | 문서 머리 → Ⅰ 수집 현황 표(목차 겸용)·주요 사항 → Ⅱ~Ⅵ 소스별 항목 → 끝. |
-| **컬러** | 흰 용지 + 회색 책상, 먹색 글자, 남색 `#1E3E7B` 하나, 도장 주홍 `#C62D21`(결재란에만) · 다크 테마 지원 |
-| **타이포** | `Nanum Myeongjo` (문서·절 제목) + `Noto Sans KR` (본문) |
-| **상태** | 이월 영상 "· 이전 수집분" 표시, 0건 소스는 "※ 금일 수집 건 없음", 요약이 없으면 결재란 '생략' |
+| **구조** | 날짜 제목 → 먼저 볼 만한 것 3건 → GitHub(순위 + 오늘 받은 별 막대) · HN · Reddit · 유튜브(썸네일) · X |
+| **컬러** | 무채색 바탕 + 코발트 `#2F5BD3` 하나(선택 상태·1위 막대·링크 hover) · 라이트/다크 |
+| **타이포** | `Pretendard Variable` 하나, 숫자는 `tabular-nums` |
+| **상태** | 이월 영상 "이전 수집분" 표시, 0건 소스는 이유를 적은 빈 상태, 요약이 없으면 "요약 없음(원문 표시)", 검색 결과 없음 |
 
 ## 🏗️ 동작 구조
 
@@ -140,7 +140,7 @@ python3 -m unittest discover -s tests   # 테스트 (네트워크 불필요)
 - **요약 LLM:** [Groq](https://console.groq.com) 무료 티어 — 실행마다 모델 자동 선택(`GROQ_API_KEY`)
 - **CI/CD:** GitHub Actions
 - **호스팅:** GitHub Pages
-- **디자인:** 개조식 일일 보고서 양식 (`design-system/` 참고, 2026-12 개편 · 이전 판은 태그 `pre-redesign-2026-12-16`)
+- **디자인:** 피드 리더 구조 (`design-system/` 참고, 2026-12 개편 · 이전 판은 태그 `pre-redesign-2026-12-16`, `pre-redesign2-2026-12-16`)
 
 > **참고:** 2026-06 첫 판의 디자인은 [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 스킬이 생성한 사양(다크 슬레이트 + 그린, Bento Grid)이었고, 태그 `pre-redesign-2026-12-16`에 남아 있습니다.
 
