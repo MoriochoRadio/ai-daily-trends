@@ -23,7 +23,7 @@ It automatically collects from GitHub Trending, Hacker News, Reddit, AI YouTube 
 - **Fully automated** — collects and summarizes data, then builds and deploys the site every day with no human involvement.
 - **🇰🇷 Korean titles + key summaries** — each item's title is shown translated into Korean in large type (with the original alongside in smaller type), plus a one-sentence Korean summary of "what it is and why it matters". (Free LLM — Groq, model auto-selected)
 - **AI-focused curation** — keyword filters keep only AI/LLM/agent-related content.
-- **🔍 Search, source filters, theme toggle** — instantly search all items by keyword (press `/` to focus), filter by source (GitHub, HN, Reddit, YouTube, social), and switch between dark/light themes (saved in the browser). The collection status table at the top doubles as contents, key points call out today's most-starred repository, top HN story and newest video, and HN items link to the article and the discussion separately. These features are **progressive enhancement with lightweight vanilla JS** — with JS disabled, all content still displays.
+- **🔍 Search, source filters, theme toggle** — instantly search all items by keyword (press `/` to focus), filter by source (GitHub, HN, Reddit, YouTube, social), and switch between dark/light themes (saved in the browser). The search term and chosen source stay in the URL (`?q=…&src=…`), so they survive a refresh or a shared link. The three picks at the top call out today's most-starred repository, the top-scoring HN story and the newest video, and on HN items the comment count is the link to the discussion. These features are **progressive enhancement with lightweight vanilla JS** — with JS disabled, all content still displays.
 - **5 sources in one place** — GitHub, Hacker News, Reddit, YouTube, and X (Twitter) on a single screen. No more visiting each site separately.
 - **Static site** — the build output is a single dependency-free `index.html`. Fast, and hosted for free.
 - **Responsive + accessible** — works from mobile to desktop; respects `prefers-reduced-motion`, keyboard focus, and more.
@@ -50,10 +50,10 @@ The page is laid out like a **feed reader**. On wide screens the source list wit
 
 | Item | Choice |
 |------|------|
-| **Structure** | Date heading → three picks worth reading first → GitHub (rank + today's-stars bar) · HN · Reddit · YouTube (thumbnails) · X |
+| **Structure** | Date heading → three picks worth reading first (side by side) → sources that have items: GitHub (rank + today's-stars bar) · HN (points · comments) · YouTube (thumbnails) etc. → sources that are empty today |
 | **Colors** | Neutral surfaces + one cobalt `#2F5BD3` (selection, the #1 repo's star bar, link hover) · light and dark |
 | **Typography** | `Pretendard Variable` only, `tabular-nums` for figures |
-| **States** | carried-over videos marked "이전 수집분", empty sources explain why, a skipped summary step shows "요약 없음(원문 표시)", no-results search state |
+| **States** | update time shown as today/yesterday with a notice when collection has stalled for two days, carried-over videos marked "이전 수집분", empty sources folded into one line each at the bottom with the reason, a skipped summary step shows "요약 없음(원문 표시)", no-results search state, visited titles dimmed |
 
 ## 🏗️ How It Works
 
