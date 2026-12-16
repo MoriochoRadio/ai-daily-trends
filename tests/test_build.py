@@ -76,6 +76,47 @@ class RenderTest(unittest.TestCase):
         self.assertIsNotNone(icon)
         self.assertNotIn("<", icon.group(1))                       # data URI 가 속성을 끊지 않는다
 
+    def test_empty_sources_are_folded_after_the_feed(self):
+        out = build.render(base())
+        # 항목이 있는 소스가 먼저, 빈 소스는 맨 아래 묶음에(매일 비는 소스가 화면 가운데를 차지하지 않게)
+        self.assertLess(out.index('id="youtube"'), out.index('id="off"'))
+        self.assertLess(out.index('id="off"'), out.index('id="reddit"'))
+        self.assertIn("오늘 비어 있는 소스", out)
+        self.assertIn('<a href="#reddit">Reddit</a>', out)          # 소스 목록 아래 조용한 안내
+        self.assertNotIn('class="src is-zero"', out)                # 0건 소스는 목록 줄로 두지 않는다
+
+    def test_all_empty_day_has_one_clear_message(self):
+        out = build.render(base(github_trending=[], hackernews=[], youtube=[], summary_model=None))
+        self.assertIn("오늘은 수집된 항목이 없습니다", out)
+        self.assertIn("소스별 상태", out)
+        self.assertNotIn('data-src="all"', out)                     # 고를 소스가 없으면 탭도 없다
+        self.assertNotIn('id="brief"', out)
+
+    def test_lead_picks_say_why_and_skip_carried_and_nsfw(self):
+        gh = base()["github_trending"] + [{"repo": "x/Hentai-Park", "url": "https://github.com/x/Hentai-Park",
+                                           "stars_today": 9999, "lang": "TypeScript"}]
+        out = build.render(base(github_trending=gh))
+        lead = out[out.index('id="brief"'):out.index("</section>", out.index('id="brief"'))]
+        for why in ("오늘 별 1위", "최고 점수", "가장 새 영상"):
+            self.assertIn(why, lead)
+        self.assertIn("acme/<wbr>agent-kit", lead)                  # 걸러진 저장소 대신 실제 1위
+        self.assertIn("새 영상", lead)
+        self.assertNotIn("옛 영상", lead)                           # 이월분은 '가장 새 영상'이 될 수 없다
+
+    def test_hn_comment_count_links_to_discussion(self):
+        out = build.render(base())
+        self.assertRegex(out, r'<a class="m m-link" href="https://news\.ycombinator\.com/item\?id=1"[^>]*>.*?댓글 40')
+        # 글 주소가 곧 토론 주소(Ask HN 등)면 같은 곳으로 가는 링크를 두 번 만들지 않는다
+        same = [{"title": "Ask HN: x", "url": "https://news.ycombinator.com/item?id=2",
+                 "hn_url": "https://news.ycombinator.com/item?id=2", "points": 5, "comments": 3}]
+        out = build.render(base(hackernews=same))
+        self.assertEqual(out.count('href="https://news.ycombinator.com/item?id=2"'), 2)   # 제목 + 먼저 볼 만한 것
+
+    def test_stamp_carries_machine_time_for_stale_notice(self):
+        out = build.render(base())
+        self.assertIn('<time id="stamp" datetime="2026-12-16T06:05+09:00" data-hm="06:05">', out)
+        self.assertIn('id="stale" class="stale hidden"', out)        # JS 가 이틀 넘게 멈췄을 때만 보여 준다
+
     def test_issued_time_is_kst(self):
         out = build.render(base())
         self.assertIn('datetime="2026-12-16T06:05+09:00"', out)
