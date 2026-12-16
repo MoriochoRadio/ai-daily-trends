@@ -23,7 +23,7 @@ GitHub Trending · Hacker News · Reddit · AI 유튜브 · 화제의 SNS를 자
 - **완전 자동화** — 사람 손 없이 매일 데이터를 수집·요약하고 사이트를 빌드·배포합니다.
 - **🇰🇷 한국어 제목 + 핵심 요약** — 각 글의 제목을 한국어로 크게 번역해 보여주고(원문은 작게 병기), "무엇이고 왜 중요한지"를 1문장 한국어로 요약합니다. (무료 LLM — Groq, 모델 자동 선택)
 - **AI 특화 큐레이션** — 키워드 필터로 AI/LLM/에이전트 관련 콘텐츠만 골라냅니다.
-- **🔍 검색 · 소스 필터 · 테마 전환** — 키워드로 전 항목을 즉시 검색(`/` 키로 포커스)하고, 소스별(GitHub·HN·Reddit·YouTube·SNS)로 필터링하며, 다크/라이트 테마를 전환(브라우저에 저장)할 수 있습니다. 상단 하이라이트로 오늘의 최다 ★ 저장소를 강조하고, HN 항목은 기사와 토론 링크를 분리 제공합니다. 이 기능들은 **경량 바닐라 JS의 점진적 향상**으로, JS가 꺼져 있어도 모든 콘텐츠는 그대로 보입니다.
+- **🔍 검색 · 소스 필터 · 테마 전환** — 키워드로 전 항목을 즉시 검색(`/` 키로 포커스)하고, 소스별(GitHub·HN·Reddit·YouTube·SNS)로 필터링하며, 다크/라이트 테마를 전환(브라우저에 저장)할 수 있습니다. 첫머리의 수집 현황 표가 목차 역할을 하고 주요 사항에서 오늘의 최다 ★ 저장소·HN 최고 화제·최신 영상을 짚으며, HN 항목은 기사와 토론 링크를 분리 제공합니다. 이 기능들은 **경량 바닐라 JS의 점진적 향상**으로, JS가 꺼져 있어도 모든 콘텐츠는 그대로 보입니다.
 - **5개 소스 통합** — GitHub·Hacker News·Reddit·YouTube·X(트위터)를 한 화면에서. 더는 사이트마다 따로 들어가 찾아볼 필요가 없습니다.
 - **정적 사이트** — 빌드 결과물은 의존성 없는 단일 `index.html`. 빠르고, 무료로 호스팅됩니다.
 - **반응형 + 접근성** — 모바일~데스크톱 대응, `prefers-reduced-motion`·키보드 포커스 등 준수.
@@ -46,14 +46,14 @@ GitHub Trending · Hacker News · Reddit · AI 유튜브 · 화제의 SNS를 자
 
 ## 🎨 디자인 시스템
 
-디자인은 [**UI UX Pro Max**](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 스킬이 이 제품(AI 트렌드 대시보드)에 맞춰 추론·생성한 디자인 시스템을 적용했습니다. 생성된 사양의 원본은 [`design-system/ai-daily-trends/MASTER.md`](design-system/ai-daily-trends/MASTER.md)에 있습니다.
+화면은 봇이 매일 써서 올리는 **"AI 동향 일일 보고서"** 양식입니다. 문서번호·시행 시각·결재란(수집·요약·발행 도장)·개조식(□ ○ -)·표·※ 참고·"끝."으로 이루어지고, 읽는 칸은 조용하게 두었습니다. 규칙은 [`design-system/ai-daily-trends/MASTER.md`](design-system/ai-daily-trends/MASTER.md)에 있습니다.
 
 | 항목 | 선택 |
 |------|------|
-| **패턴** | Bento Grid Showcase (대시보드형 모듈 카드 — 스킬이 "Best for Dashboards / WCAG AA"로 권장) |
-| **스타일** | 다크 테크 (Exaggerated Minimalism) |
-| **컬러** | 슬레이트 다크 배경 `#0F172A` + 상태 그린 액센트 `#22C55E` |
-| **타이포** | `Space Grotesk` (제목) + `DM Sans` (본문) |
+| **구조** | 문서 머리 → Ⅰ 수집 현황 표(목차 겸용)·주요 사항 → Ⅱ~Ⅵ 소스별 항목 → 끝. |
+| **컬러** | 흰 용지 + 회색 책상, 먹색 글자, 남색 `#1E3E7B` 하나, 도장 주홍 `#C62D21`(결재란에만) · 다크 테마 지원 |
+| **타이포** | `Nanum Myeongjo` (문서·절 제목) + `Noto Sans KR` (본문) |
+| **상태** | 이월 영상 "· 이전 수집분" 표시, 0건 소스는 "※ 금일 수집 건 없음", 요약이 없으면 결재란 '생략' |
 
 ## 🏗️ 동작 구조
 
@@ -101,7 +101,7 @@ A. Reddit이 비인증 JSON 엔드포인트와 CI 공유 IP를 차단(403/429)�
 │   └── build.py                     # data.json → index.html 렌더링
 ├── tests/                           # 네트워크 없는 단위 테스트 (unittest)
 ├── design-system/
-│   └── ai-daily-trends/MASTER.md    # 적용된 디자인 시스템 (스킬 생성물 · Source of Truth)
+│   └── ai-daily-trends/MASTER.md    # 적용된 디자인 시스템 (Source of Truth)
 └── .github/workflows/daily.yml      # 매일 자동 수집 · 빌드 · 배포
 ```
 
@@ -140,9 +140,9 @@ python3 -m unittest discover -s tests   # 테스트 (네트워크 불필요)
 - **요약 LLM:** [Groq](https://console.groq.com) 무료 티어 — 실행마다 모델 자동 선택(`GROQ_API_KEY`)
 - **CI/CD:** GitHub Actions
 - **호스팅:** GitHub Pages
-- **디자인:** [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 스킬
+- **디자인:** 개조식 일일 보고서 양식 (`design-system/` 참고, 2026-12 개편 · 이전 판은 태그 `pre-redesign-2026-12-16`)
 
-> **참고:** UI UX Pro Max 스킬(`.claude/`)은 제3자 도구이므로 저장소에는 포함하지 않습니다(.gitignore). 디자인 시스템을 다시 생성하려면 `npm i -g uipro-cli && uipro init --ai claude` 후 스킬을 실행하세요. 적용된 결과 자체는 `design-system/`에 보존되어 있습니다.
+> **참고:** 2026-06 첫 판의 디자인은 [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 스킬이 생성한 사양(다크 슬레이트 + 그린, Bento Grid)이었고, 태그 `pre-redesign-2026-12-16`에 남아 있습니다.
 
 ## 📄 라이선스
 

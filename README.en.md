@@ -23,7 +23,7 @@ It automatically collects from GitHub Trending, Hacker News, Reddit, AI YouTube 
 - **Fully automated** — collects and summarizes data, then builds and deploys the site every day with no human involvement.
 - **🇰🇷 Korean titles + key summaries** — each item's title is shown translated into Korean in large type (with the original alongside in smaller type), plus a one-sentence Korean summary of "what it is and why it matters". (Free LLM — Groq, model auto-selected)
 - **AI-focused curation** — keyword filters keep only AI/LLM/agent-related content.
-- **🔍 Search, source filters, theme toggle** — instantly search all items by keyword (press `/` to focus), filter by source (GitHub, HN, Reddit, YouTube, social), and switch between dark/light themes (saved in the browser). A highlight at the top features today's most-starred repository, and HN items link to the article and the discussion separately. These features are **progressive enhancement with lightweight vanilla JS** — with JS disabled, all content still displays.
+- **🔍 Search, source filters, theme toggle** — instantly search all items by keyword (press `/` to focus), filter by source (GitHub, HN, Reddit, YouTube, social), and switch between dark/light themes (saved in the browser). The collection status table at the top doubles as contents, key points call out today's most-starred repository, top HN story and newest video, and HN items link to the article and the discussion separately. These features are **progressive enhancement with lightweight vanilla JS** — with JS disabled, all content still displays.
 - **5 sources in one place** — GitHub, Hacker News, Reddit, YouTube, and X (Twitter) on a single screen. No more visiting each site separately.
 - **Static site** — the build output is a single dependency-free `index.html`. Fast, and hosted for free.
 - **Responsive + accessible** — works from mobile to desktop; respects `prefers-reduced-motion`, keyboard focus, and more.
@@ -46,14 +46,14 @@ It automatically collects from GitHub Trending, Hacker News, Reddit, AI YouTube 
 
 ## 🎨 Design System
 
-The design applies a design system that the [**UI UX Pro Max**](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill inferred and generated for this product (an AI trends dashboard). The original generated spec lives at [`design-system/ai-daily-trends/MASTER.md`](design-system/ai-daily-trends/MASTER.md).
+The page is set as a **daily AI briefing report** that the bot files every day, in the Korean office report format: document number, issue time, an approval box stamped by each pipeline stage (collect, summarize, publish), bulleted outline (□ ○ -), tables, ※ notes and a closing "끝." (end). The reading column stays calm. Rules live in [`design-system/ai-daily-trends/MASTER.md`](design-system/ai-daily-trends/MASTER.md).
 
 | Item | Choice |
 |------|------|
-| **Pattern** | Bento Grid Showcase (dashboard-style modular cards — recommended by the skill as "Best for Dashboards / WCAG AA") |
-| **Style** | Dark tech (Exaggerated Minimalism) |
-| **Colors** | Slate dark background `#0F172A` + status green accent `#22C55E` |
-| **Typography** | `Space Grotesk` (headings) + `DM Sans` (body) |
+| **Structure** | Document header → Ⅰ collection status table (doubles as contents) and key points → Ⅱ–Ⅵ items per source → end |
+| **Colors** | White sheet on a gray desk, ink text, one navy `#1E3E7B`, seal vermilion `#C62D21` (approval stamps only) · dark theme supported |
+| **Typography** | `Nanum Myeongjo` (document and section titles) + `Noto Sans KR` (body) |
+| **States** | carried-over videos marked "이전 수집분", empty sources say so explicitly, a skipped summary step shows as "생략" in the approval box |
 
 ## 🏗️ How It Works
 
@@ -101,7 +101,7 @@ A. Because Reddit blocks unauthenticated JSON endpoints and shared CI IPs (403/4
 │   └── build.py                     # Renders data.json → index.html
 ├── tests/                           # Network-free unit tests (unittest)
 ├── design-system/
-│   └── ai-daily-trends/MASTER.md    # Applied design system (skill output · source of truth)
+│   └── ai-daily-trends/MASTER.md    # Applied design system (source of truth)
 └── .github/workflows/daily.yml      # Daily automated collection · build · deploy
 ```
 
@@ -140,9 +140,9 @@ To run your own fork:
 - **Summarization LLM:** [Groq](https://console.groq.com) free tier — model auto-selected on each run (`GROQ_API_KEY`)
 - **CI/CD:** GitHub Actions
 - **Hosting:** GitHub Pages
-- **Design:** [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill
+- **Design:** Korean office daily-report format (see `design-system/`, redesigned 2026-12 · previous version at tag `pre-redesign-2026-12-16`)
 
-> **Note:** The UI UX Pro Max skill (`.claude/`) is a third-party tool and is not included in the repository (.gitignore). To regenerate the design system, run `npm i -g uipro-cli && uipro init --ai claude` and then run the skill. The applied result itself is preserved in `design-system/`.
+> **Note:** The first version (2026-06) used a spec generated by the [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill (slate dark + green, Bento Grid); it is preserved at tag `pre-redesign-2026-12-16`.
 
 ## 📄 License
 

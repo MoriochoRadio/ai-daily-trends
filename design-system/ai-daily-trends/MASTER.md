@@ -1,206 +1,77 @@
-# Design System Master File
+# Design System — AI 데일리 트렌드
 
-> **LOGIC:** When building a specific page, first check `design-system/pages/[page-name].md`.
-> If that file exists, its rules **override** this Master file.
-> If not, strictly follow the rules below.
+> `scripts/build.py` 가 이 규칙대로 `index.html` 을 만든다. 화면을 고칠 땐 이 파일과 `build.py` 의 `CSS` 를 함께 고친다.
+> 2026-12-16 개편: 이전 판(다크 슬레이트 + 그린, Bento Grid, Space Grotesk/DM Sans)은 태그 `pre-redesign-2026-12-16` 에 남아 있다.
 
----
+## 한 줄 방향
 
-**Project:** AI Daily Trends
-**Generated:** 2026-06-13 15:34:18
-**Category:** Developer Tool / IDE
+**봇이 매일 써서 올리는 "AI 동향 일일 보고서".** 한국 직장인·개발자가 익숙한 개조식 보고서 양식
+(문서번호 · 시행일 · 결재란 · □ ○ - · 표 · ※ 참고 · "끝.")을 틀로 쓰고, 읽는 칸은 조용하게 둔다.
+수집 → 요약 → 발행이라는 실제 파이프라인 단계가 결재란 도장으로 보인다.
 
----
+## 색 (Restrained: 무채색 + 남색 하나 + 도장 주홍)
 
-## Global Rules
+| 역할 | 라이트 | 다크 | 변수 |
+|------|--------|------|------|
+| 책상(바깥 바탕) | `#E3E6EA` | `#0C0E11` | `--desk` |
+| 용지 | `#FFFFFF` | `#171A1F` | `--paper` |
+| 글자 | `#16181C` | `#E8EAED` | `--ink` |
+| 보조 글자 | `#4B525C` | `#A9B0BA` | `--ink-2` (용지·표 머리 위 4.5:1 이상) |
+| 굵은 괘선 | `#16181C` | `#C9CED5` | `--rule` |
+| 가는 괘선 | `#D3D8DE` | `#2D333B` | `--hair` |
+| 표 머리 채움 | `#F0F2F5` | `#1F2329` | `--fill` |
+| 남색(절 번호·링크·선택) | `#1E3E7B` | `#9DB9F2` | `--navy` |
+| 도장 | `#C62D21` | `#FF7B6E` | `--seal` — 결재란 도장에만 |
 
-### Color Palette
+- 주홍은 도장에만 쓴다. 경고·강조용으로 번지지 않게 한다.
+- 다크는 `prefers-color-scheme` 를 따르고, 버튼으로 고르면 `localStorage['aidt-theme']`(`light`/`dark`)에 저장한다.
 
-| Role | Hex | CSS Variable |
-|------|-----|--------------|
-| Primary | `#1E293B` | `--color-primary` |
-| Secondary | `#334155` | `--color-secondary` |
-| CTA/Accent | `#22C55E` | `--color-cta` |
-| Background | `#0F172A` | `--color-background` |
-| Text | `#F8FAFC` | `--color-text` |
+## 글꼴
 
-**Color Notes:** Dark tech + status green
+- 문서 제목 · 절 제목 · 절 번호 · 도장: **Nanum Myeongjo 800** (보고서 제목의 명조 느낌)
+- 본문 · 표 · 버튼: **Noto Sans KR 400/500/700**, 시스템 대체 `Apple SD Gothic Neo`, `Malgun Gothic`
+- 숫자는 `tabular-nums`. 한국어 줄바꿈은 `word-break: keep-all`.
+- 고정 크기: 본문 16px, 항목 제목 17px, 요약 15px, 메타 13px, 절 제목 1.6rem(모바일 1.35rem).
 
-### Typography
+## 구조
 
-- **Heading Font:** Space Grotesk
-- **Body Font:** DM Sans
-- **Mood:** tech, startup, modern, innovative, bold, futuristic
-- **Google Fonts:** [Space Grotesk + DM Sans](https://fonts.google.com/share?selection.family=DM+Sans:wght@400;500;700|Space+Grotesk:wght@400;500;600;700)
+1. 상단 막대(고정): 로고 · 검색(`/`) · 화면 밝기 버튼 — 버튼·입력 높이 44px
+2. 용지: 문서번호 · 시행 시각(KST, `generated_at` 실제 값) → 제목 상자(위 3px 실선, 아래 3px 이중선) + 결재란(수집·요약·발행)
+3. 수신 · 내용 · 주기 칸(dl)
+4. Ⅰ. 수집 현황 표 — 소스별 건수와 비고, 각 줄이 해당 절로 가는 목차. 아래 □ 주요 사항(최다 ★ 저장소, HN 최고 화제, 최신 영상)
+5. 골라 보기(소스 칩, 건수 있는 소스만) → Ⅱ GitHub(표) · Ⅲ HN · Ⅳ Reddit · Ⅴ 유튜브(넓은 화면 2단) · Ⅵ SNS
+6. "끝." → 바깥 꼬리말(갱신일 · 출처 · 요약 모델 · 소스 코드)
 
-**CSS Import:**
-```css
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-```
+## 항목 표기 (개조식)
 
-### Spacing Variables
+- ○ 한국어 제목(링크) / 원문 제목(작게, `lang="en"`) / - 한 줄 요약 / 메타 줄(점수·댓글·도메인·HN 토론 보기)
+- GitHub 는 표: 순위 · 저장소·요약 · 언어 · ★/일. 640px 이하에서는 표 머리를 숨기고 줄마다 2단 격자로 바뀐다.
+- 요약이 `owner/repo: …` 로 이름을 되풀이하면 이름 부분은 떼고 보여 준다.
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--space-xs` | `4px` / `0.25rem` | Tight gaps |
-| `--space-sm` | `8px` / `0.5rem` | Icon gaps, inline spacing |
-| `--space-md` | `16px` / `1rem` | Standard padding |
-| `--space-lg` | `24px` / `1.5rem` | Section padding |
-| `--space-xl` | `32px` / `2rem` | Large gaps |
-| `--space-2xl` | `48px` / `3rem` | Section margins |
-| `--space-3xl` | `64px` / `4rem` | Hero padding |
+## 상태
 
-### Shadow Depths
+| 상태 | 표시 |
+|------|------|
+| 이월된 유튜브 영상(`carried: true`) | 메타 줄 끝 `· 이전 수집분`(점선 밑줄, 설명 툴팁), 제목은 보조 색. 절 머리 아래 ※ 안내 한 줄, 수집 현황 비고에 "이전 수집분 n건 포함" |
+| 소스 0건 | 절은 그대로 두고 점선 상자에 "※ 금일 수집 건 없음 …" 이유 한 줄. 칩은 만들지 않음 |
+| 요약 단계 없음(`summary_model` 없음) | 결재란 '요약' 칸 도장 대신 점선 원 "생략", 꼬리말 "요약 없음(원문 표시)" |
+| 검색 결과 없음 | "※ 찾는 항목이 없습니다" + 검색 지우기 버튼 |
+| 성인물로 보이는 저장소·글 | 화면에서 뺀다(`NSFW_RE`, 데이터는 그대로) |
 
-| Level | Value | Usage |
-|-------|-------|-------|
-| `--shadow-sm` | `0 1px 2px rgba(0,0,0,0.05)` | Subtle lift |
-| `--shadow-md` | `0 4px 6px rgba(0,0,0,0.1)` | Cards, buttons |
-| `--shadow-lg` | `0 10px 15px rgba(0,0,0,0.1)` | Modals, dropdowns |
-| `--shadow-xl` | `0 20px 25px rgba(0,0,0,0.15)` | Hero images, featured cards |
+## 움직임
 
----
+- 페이지에 하나: 결재란 도장이 찍히듯 나타남(0.5s, ease-out, 차례로 0.12s). `prefers-reduced-motion` 이면 없음.
+- 그 밖에는 색·테두리 0.15s 전환만.
 
-## Component Specs
+## 금지
 
-### Buttons
+- 그라데이션 글자, 네온 광, 유리 효과, 카드 나열(bento), 큰 숫자 통계 칸, 이모지 아이콘.
+- 장식용 고정폭 글꼴. 주홍을 도장 밖에서 쓰는 것.
 
-```css
-/* Primary Button */
-.btn-primary {
-  background: #22C55E;
-  color: white;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
-  transition: all 200ms ease;
-  cursor: pointer;
-}
+## 점검표
 
-.btn-primary:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-
-/* Secondary Button */
-.btn-secondary {
-  background: transparent;
-  color: #1E293B;
-  border: 2px solid #1E293B;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
-  transition: all 200ms ease;
-  cursor: pointer;
-}
-```
-
-### Cards
-
-```css
-.card {
-  background: #0F172A;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: var(--shadow-md);
-  transition: all 200ms ease;
-  cursor: pointer;
-}
-
-.card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
-}
-```
-
-### Inputs
-
-```css
-.input {
-  padding: 12px 16px;
-  border: 1px solid #E2E8F0;
-  border-radius: 8px;
-  font-size: 16px;
-  transition: border-color 200ms ease;
-}
-
-.input:focus {
-  border-color: #1E293B;
-  outline: none;
-  box-shadow: 0 0 0 3px #1E293B20;
-}
-```
-
-### Modals
-
-```css
-.modal-overlay {
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-}
-
-.modal {
-  background: white;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: var(--shadow-xl);
-  max-width: 500px;
-  width: 90%;
-}
-```
-
----
-
-## Style Guidelines
-
-**Style:** Vibrant & Block-based
-
-**Keywords:** Bold, energetic, playful, block layout, geometric shapes, high color contrast, duotone, modern, energetic
-
-**Best For:** Startups, creative agencies, gaming, social media, youth-focused, entertainment, consumer
-
-**Key Effects:** Large sections (48px+ gaps), animated patterns, bold hover (color shift), scroll-snap, large type (32px+), 200-300ms
-
-### Page Pattern
-
-**Pattern Name:** Horizontal Scroll Journey
-
-- **Conversion Strategy:** Immersive product discovery. High engagement. Keep navigation visible.
-28,Bento Grid Showcase,bento,  grid,  features,  modular,  apple-style,  showcase", 1. Hero, 2. Bento Grid (Key Features), 3. Detail Cards, 4. Tech Specs, 5. CTA, Floating Action Button or Bottom of Grid, Card backgrounds: #F5F5F7 or Glass. Icons: Vibrant brand colors. Text: Dark., Hover card scale (1.02), video inside cards, tilt effect, staggered reveal, Scannable value props. High information density without clutter. Mobile stack.
-29,Interactive 3D Configurator,3d,  configurator,  customizer,  interactive,  product", 1. Hero (Configurator), 2. Feature Highlight (synced), 3. Price/Specs, 4. Purchase, Inside Configurator UI + Sticky Bottom Bar, Neutral studio background. Product: Realistic materials. UI: Minimal overlay., Real-time rendering, material swap animation, camera rotate/zoom, light reflection, Increases ownership feeling. 360 view reduces return rates. Direct add-to-cart.
-30,AI-Driven Dynamic Landing,ai,  dynamic,  personalized,  adaptive,  generative", 1. Prompt/Input Hero, 2. Generated Result Preview, 3. How it Works, 4. Value Prop, Input Field (Hero) + 'Try it' Buttons, Adaptive to user input. Dark mode for compute feel. Neon accents., Typing text effects, shimmering generation loaders, morphing layouts, Immediate value demonstration. 'Show, don't tell'. Low friction start.
-- **CTA Placement:** Floating Sticky CTA or End of Horizontal Track
-- **Section Order:** 1. Intro (Vertical), 2. The Journey (Horizontal Track), 3. Detail Reveal, 4. Vertical Footer
-
----
-
-## Anti-Patterns (Do NOT Use)
-
-- ❌ Flat design without depth
-- ❌ Text-heavy pages
-
-### Additional Forbidden Patterns
-
-- ❌ **Emojis as icons** — Use SVG icons (Heroicons, Lucide, Simple Icons)
-- ❌ **Missing cursor:pointer** — All clickable elements must have cursor:pointer
-- ❌ **Layout-shifting hovers** — Avoid scale transforms that shift layout
-- ❌ **Low contrast text** — Maintain 4.5:1 minimum contrast ratio
-- ❌ **Instant state changes** — Always use transitions (150-300ms)
-- ❌ **Invisible focus states** — Focus states must be visible for a11y
-
----
-
-## Pre-Delivery Checklist
-
-Before delivering any UI code, verify:
-
-- [ ] No emojis used as icons (use SVG instead)
-- [ ] All icons from consistent icon set (Heroicons/Lucide)
-- [ ] `cursor-pointer` on all clickable elements
-- [ ] Hover states with smooth transitions (150-300ms)
-- [ ] Light mode: text contrast 4.5:1 minimum
-- [ ] Focus states visible for keyboard navigation
-- [ ] `prefers-reduced-motion` respected
-- [ ] Responsive: 375px, 768px, 1024px, 1440px
-- [ ] No content hidden behind fixed navbars
-- [ ] No horizontal scroll on mobile
+- [ ] 360px 에서 가로 스크롤 없음
+- [ ] 라이트·다크 모두 본문 4.5:1 이상
+- [ ] 키보드 초점 링(남색 2px) 보임, 건너뛰기 링크 동작
+- [ ] JS 꺼도 모든 항목 보임
+- [ ] `python -m unittest discover -s tests` 통과
