@@ -1,142 +1,160 @@
 {
-  "generated_at": "2026-12-16T16:38:22.754445+00:00",
+  "generated_at": "2026-12-17T01:28:50.885494+00:00",
   "date_label": "2026년 12월 17일 (목)",
   "github_trending": [
     {
       "repo": "shanraisshan/claude-code-best-practice",
       "url": "https://github.com/shanraisshan/claude-code-best-practice",
       "desc": "",
-      "stars_today": 899,
+      "stars_today": 753,
       "lang": "HTML",
-      "summary_ko": "Claude 코드 베스트 프랙티스 레포, 효율적인 프롬프트와 구조 제시"
+      "summary_ko": "Claude 모델을 활용한 코드 작성 시 권장되는 베스트 프랙티스를 정리한 가이드입니다."
     },
     {
       "repo": "openai/plugins",
       "url": "https://github.com/openai/plugins",
       "desc": "",
-      "stars_today": 621,
+      "stars_today": 620,
       "lang": "JavaScript",
-      "summary_ko": "OpenAI 플러그인 모음, AI와 앱 연동 예시 제공"
+      "summary_ko": "OpenAI 플러그인 생태계를 소개하고, 개발·통합 방법을 제공하는 공식 레포입니다."
     },
     {
       "repo": "commaai/openpilot",
       "url": "https://github.com/commaai/openpilot",
       "desc": "",
-      "stars_today": 314,
+      "stars_today": 359,
       "lang": "Python",
-      "summary_ko": "Comma.ai 오픈파일럿, 자율주행 스택 오픈소스 구현"
+      "summary_ko": "자율주행 오픈소스 프로젝트 OpenPilot의 코드와 문서를 제공해 차량 제어 연구에 활용됩니다."
     },
     {
       "repo": "wshobson/agents",
       "url": "https://github.com/wshobson/agents",
       "desc": "",
-      "stars_today": 203,
+      "stars_today": 221,
       "lang": "Python",
-      "summary_ko": "Agents 프레임워크, 다양한 에이전트 샘플과 실행 가이드"
+      "summary_ko": "다양한 AI 에이전트 구현 예시를 모아, 프롬프트 설계와 실행 흐름을 학습할 수 있습니다."
     },
     {
       "repo": "anthropics/knowledge-work-plugins",
       "url": "https://github.com/anthropics/knowledge-work-plugins",
       "desc": "",
-      "stars_today": 181,
+      "stars_today": 196,
       "lang": "Python",
-      "summary_ko": "Anthropic 지식 작업 플러그인, 업무 자동화 도구 모음"
+      "summary_ko": "Anthropic이 제공하는 지식 작업용 플러그인 컬렉션으로, 생산성 도구와 연동이 용이합니다."
     },
     {
       "repo": "jamwithai/production-agentic-rag-course",
       "url": "https://github.com/jamwithai/production-agentic-rag-course",
       "desc": "",
-      "stars_today": 170,
+      "stars_today": 173,
       "lang": "Python",
-      "summary_ko": "Production Agentic RAG 강좌, 실전 RAG 파이프라인 구축법"
+      "summary_ko": "실전 RAG와 에이전트 구축 과정을 단계별로 교육하는 온라인 코스 자료를 포함합니다."
+    },
+    {
+      "repo": "microsoft/AI-For-Beginners",
+      "url": "https://github.com/microsoft/AI-For-Beginners",
+      "desc": "",
+      "stars_today": 63,
+      "lang": "Jupyter Notebook",
+      "summary_ko": "AI 입문자를 위한 기본 개념·실습을 정리한 마이크로소프트 공식 학습 리소스입니다."
     },
     {
       "repo": "openai/openai-cookbook",
       "url": "https://github.com/openai/openai-cookbook",
       "desc": "",
-      "stars_today": 56,
+      "stars_today": 57,
       "lang": "Jupyter Notebook",
-      "summary_ko": "OpenAI Cookbook, 실용적인 API 활용 예제와 팁 제공"
+      "summary_ko": "OpenAI API 활용 예시와 팁을 풍부하게 제공해 개발자가 빠르게 적용할 수 있게 돕습니다."
     },
     {
       "repo": "beenuar/AiSOC",
       "url": "https://github.com/beenuar/AiSOC",
       "desc": "",
-      "stars_today": 51,
+      "stars_today": 54,
       "lang": "Python",
-      "summary_ko": "AiSOC 프로젝트, AI 보안 운영 체계 설계와 구현"
+      "summary_ko": "AI 가속을 위한 SoC 설계 예시와 구현 코드를 공유해 하드웨어·소프트웨어 통합 연구에 유용합니다."
     },
     {
       "repo": "Lordog/dive-into-llms",
       "url": "https://github.com/Lordog/dive-into-llms",
       "desc": "",
-      "stars_today": 37,
+      "stars_today": 29,
       "lang": "Jupyter Notebook",
-      "summary_ko": "LLM 탐구 시리즈, 모델 이해와 활용 방법 단계별 정리"
-    },
-    {
-      "repo": "patchy631/ai-engineering-hub",
-      "url": "https://github.com/patchy631/ai-engineering-hub",
-      "desc": "",
-      "stars_today": 33,
-      "lang": "Jupyter Notebook",
-      "summary_ko": "AI Engineering Hub, 엔지니어링 도구와 워크플로우 모음"
+      "summary_ko": "LLM 구조와 활용법을 단계별로 파헤치는 튜토리얼로, 모델 이해와 실습에 적합합니다."
     }
   ],
   "hackernews": [
     {
-      "title": "Gemini Decision 2",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-      "points": 548,
-      "comments": 162,
-      "hn_url": "https://news.ycombinator.com/item?id=50911482",
-      "title_ko": "Gemini Decision 2",
-      "summary_ko": "Gemini Decision 2는 최신 AI 모델 평가 프레임워크로, 성능 비교에 유용해 주목받고 있습니다."
-    },
-    {
-      "title": "AI attack tools are making margin calls on tech debt",
-      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-      "points": 396,
-      "comments": 244,
-      "hn_url": "https://news.ycombinator.com/item?id=50914441",
-      "title_ko": "AI 공격 도구가 기술 부채에 압박을 가한다",
-      "summary_ko": "AI 기반 공격 도구가 늘어나면서 기업의 기술 부채 관리와 보안 비용이 급증하고 있습니다."
+      "title": "I don't want your goddamn Claude output",
+      "url": "https://news.ycombinator.com/item?id=50927814",
+      "points": 737,
+      "comments": 326,
+      "hn_url": "https://news.ycombinator.com/item?id=50927814",
+      "title_ko": "Claude 출력에 대한 거부감",
+      "summary_ko": "Hacker News에 올라온 글로, Claude AI 결과물을 거부하는 사용자들의 반응을 다룹니다."
     },
     {
       "title": "Gemini Titanium",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "points": 108,
-      "comments": 39,
+      "points": 633,
+      "comments": 301,
       "hn_url": "https://news.ycombinator.com/item?id=50921547",
       "title_ko": "Gemini Titanium",
-      "summary_ko": "Gemini Titanium은 고성능 AI 연산을 위한 차세대 하드웨어 플랫폼으로 기대를 모으고 있습니다."
+      "summary_ko": "Hacker News에 소개된 최신 AI 모델 Gemini의 고성능 버전 ‘Titanium’에 관한 기사입니다."
     },
     {
-      "title": "Opensky – The best open-source alternative to OpenAI Skydive",
+      "title": "Opensky – Open-source alternative to OpenAI Skydive",
       "url": "https://github.com/saadkamal/opensky",
-      "points": 93,
-      "comments": 30,
+      "points": 428,
+      "comments": 110,
       "hn_url": "https://news.ycombinator.com/item?id=50920909",
-      "title_ko": "Opensky – OpenAI Skydive의 최고의 오픈소스 대안",
-      "summary_ko": "Opensky는 OpenAI Skydive와 유사한 기능을 제공하는 무료 오픈소스 프로젝트로 주목받고 있습니다."
+      "title_ko": "Opensky – OpenAI Skydive 대안 오픈소스",
+      "summary_ko": "OpenAI Skydive와 유사한 기능을 제공하는 오픈소스 프로젝트 Opensky에 대한 소개 글입니다."
     },
     {
-      "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
-      "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
-      "points": 81,
-      "comments": 14,
-      "hn_url": "https://news.ycombinator.com/item?id=50921426",
-      "title_ko": "구글, FTC 합의에 따라 학교에 AI 모드 선택권 제공·1조 달러 지급",
-      "summary_ko": "구글은 FTC와의 합의로 학교가 AI 모드를 끌 수 있게 하고 1조 달러를 지급해 교육 현장의 우려를 해소합니다."
+      "title": "Allstate has been attacked almost continuously by AI tools",
+      "url": "https://www.allstate.com/serviceupdate",
+      "points": 417,
+      "comments": 321,
+      "hn_url": "https://news.ycombinator.com/item?id=50921788",
+      "title_ko": "AI 도구에 지속적으로 공격받는 Allstate",
+      "summary_ko": "보험사 Allstate가 AI 기반 공격에 거의 연속적으로 노출된 사례를 다룬 Hacker News 기사입니다."
     },
     {
-      "title": "OpenAI: Dynamic Weird Machine Programming",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming/",
-      "points": 35,
-      "comments": 18,
-      "hn_url": "https://news.ycombinator.com/item?id=50919046",
-      "title_ko": "OpenAI: 동적 이상 기계 프로그래밍",
-      "summary_ko": "OpenAI는 동적 Weird Machine Programming 기법을 소개하며, 새로운 AI 코드 생성 방식을 제시합니다."
+      "title": "AI undermines decades of research on effective problem solving",
+      "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+      "points": 366,
+      "comments": 161,
+      "hn_url": "https://news.ycombinator.com/item?id=50921804",
+      "title_ko": "AI가 문제 해결 연구를 뒤흔들다",
+      "summary_ko": "AI 기술이 수십 년간 축적된 효과적 문제 해결 연구에 미치는 부정적 영향을 분석한 글입니다."
+    },
+    {
+      "title": "Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "points": 223,
+      "comments": 91,
+      "hn_url": "https://news.ycombinator.com/item?id=50925298",
+      "title_ko": "Gemini Live 1 및 Gemini Live Duplex 1",
+      "summary_ko": "실시간 대화와 듀플렉스 기능을 갖춘 Gemini AI 모델 두 버전을 소개하는 Hacker News 포스트입니다."
+    },
+    {
+      "title": "Neither snow nor rain nor heat nor gloom of night: becoming a mail carrier",
+      "url": "https://a.wholelottanothing.org/neither-snow-nor-rain-nor-heat-nor-gloom-of-night-becoming-a-mail-carrier/",
+      "points": 129,
+      "comments": 36,
+      "hn_url": "https://news.ycombinator.com/item?id=50897442",
+      "title_ko": "우편 배달원의 사명: 눈·비·열기·밤을 초월하여",
+      "summary_ko": "우편 배달원의 업무와 헌신을 조명한 기사로, 다양한 환경에서도 지속되는 서비스 정신을 다룹니다."
+    },
+    {
+      "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+      "points": 127,
+      "comments": 85,
+      "hn_url": "https://news.ycombinator.com/item?id=50924467",
+      "title_ko": "Alpöge–Anon–Claude가 놓친 41개 정리 정리",
+      "summary_ko": "Alpöge–Anon–Claude가 제시한 41개 정리 이후 추가로 발견된 정리들을 논의하는 Hacker News 글입니다."
     }
   ],
   "reddit": [],
@@ -149,8 +167,19 @@
       "published": "2026-12-16",
       "desc": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 DeepSeek V4.1 Flash 1214: https://api-docs.deepseek.com/news/news261214/ Sources: https://x.com/stevibe/status/2132463675219091664 https://x.com/Dav338876/status/2132498350578581585 https://x.co",
       "fetched": "2026-12-17",
-      "title_ko": "DeepSeek 최신 AI, 놀라운 성능 공개",
-      "summary_ko": "DeepSeek V4.1 Flash가 혁신적인 AI 성능을 선보이며 업계 관심을 끌고 있습니다."
+      "title_ko": "DeepSeek 최신 AI: 놀라운 진화",
+      "summary_ko": "DeepSeek V4.1 플래시가 공개돼 AI 성능 급상승을 보여주며 주목받고 있습니다."
+    },
+    {
+      "title": "Jensen's worst month just got even worse...",
+      "channel": "Fireship",
+      "channel_id": "UCsBjURrPoezykLs9EqgamOA",
+      "url": "https://www.youtube.com/watch?v=gDui2Yjezmo",
+      "published": "2026-12-16",
+      "desc": "Switch Rooms puts Claude Code, Codex, Cursor, and your human coworkers in one Slack, Teams, or Discord channel with shared context. Try it free: https://www.switchagents.ai/rooms DeepSeek just quietly shipped V4.1 Flash, the first model it admits was trained on Huawei's Ascend ch",
+      "fetched": "2026-12-17",
+      "title_ko": "Jensen의 최악의 달이 더욱 악화",
+      "summary_ko": "Switch Rooms가 Claude Code 등 여러 도구를 한 채널에 통합해 협업 효율을 높입니다."
     },
     {
       "title": "The Wells Fargo Banking Scandal",
@@ -161,7 +190,7 @@
       "desc": "Try Mammouth now at http://mammouth.ai The Wells Fargo scandal is one of the biggest frauds in history. Creating millions of fake customer accounts to charge clients fictitious fees. This year, the Fed closed their case against the bank but did the punishment work? In this episod",
       "fetched": "2026-12-17",
       "title_ko": "웰스 파고 은행 스캔들",
-      "summary_ko": "수백만 가짜 계좌를 만든 웰스 파고 사기의 규모와 파장이 큰 이슈가 되고 있습니다."
+      "summary_ko": "수백만 가짜 계좌를 만든 대규모 사기로 금융 사기 역사상 최악 사례 중 하나입니다."
     },
     {
       "title": "컴퓨터 화면 그대로 보는 충격... OpenAI Skydive가 맥, 윈도우 OS 패권에 정면 도전",
@@ -171,8 +200,8 @@
       "published": "2026-12-16",
       "desc": "OpenAI가 맥용 ChatGPT 앱에 화면을 실시간으로 보고 마우스와 키보드를 대신 조작하는 Skydive를 공개했습니다. 출시 직후 Skydive가 Claude Code를 지휘해 50분 만에 애플 메모 앱을 똑같이 만들었다는 게시물이 하루 만에 조회수 100만을 넘기며 큰 화제가 됐습니다. 기존 컴퓨터 제어 AI가 화면을 사진으로 찍어 주고받는 느린 방식이었다면, Skydive는 데스크톱 화면과 음성을 영상 통화처럼 실시간으로 받아 반응 속도를 10배 이상 끌어올렸습니다. 덕분에 AI 전용 A",
       "fetched": "2026-12-17",
-      "title_ko": "OpenAI Skydive, 맥·윈도우 OS 제패 도전",
-      "summary_ko": "Skydive가 화면을 실시간으로 제어해 AI 기반 컴퓨터 조작의 새로운 가능성을 보여줍니다."
+      "title_ko": "OpenAI Skydive, 맥·윈도우 OS 도전",
+      "summary_ko": "Skydive가 화면을 실시간으로 인식·조작해 AI 기반 컴퓨터 제어의 새로운 가능성을 제시합니다."
     },
     {
       "title": "🎁 챗GPT Plus(29,000원) 한 달 구독권 공짜로 받아 가세요!!",
@@ -183,7 +212,7 @@
       "desc": "오픈AI의 초청으로 성수동에 마련된 국내 첫 챗GPT 팝업스토어 ‘닷생본부’에 미리 다녀왔습니다. 오픈AI의 최고전략책임자(CSO) Jason Kwon님도 만나 뵐 수 있었네요!! 챗GPT 무료 이용자라면 현장에서 Plus 1개월 무료 이용권을 받을 수 있는데요. AI 에이전트 ‘닷츠’와 함께 새해 계획도 세워보고, 기존 유료 구독자를 위한 닷츠 키링 등 다양한 기념품도 마련되어 있습니다! 📍 성수동 쎈느 (서울 성동구 연무장5길 20) 📅 12월 17일(목)~20일(일), 단 4일간 🔍 네이버 ",
       "fetched": "2026-12-17",
       "title_ko": "챗GPT Plus 1개월 구독권 무료 제공",
-      "summary_ko": "오픈AI 팝업스토어 방문 시 챗GPT Plus 한 달 구독권을 무료로 받을 수 있습니다."
+      "summary_ko": "오픈AI 팝업스토어에서 챗GPT Plus 구독권을 현장 방문자에게 무료로 배포합니다."
     },
     {
       "title": "GPT 6.3 Astra just mogged everyone",
@@ -193,19 +222,8 @@
       "published": "2026-12-15",
       "desc": "OpenAI GPT 6.3 Astra full review. Thanks to our sponsor Higgsfield. Try it today https://higgsfield.ai/ab/didunl Also see Gemini 4 Neon review https://youtu.be/3FE-hBh1rsY Claude Fable 5.2 review https://youtu.be/S7lpCyZSdJQ GPT 6.2 Astra review https://youtu.be/rYsIpPP6QY4 Deeps",
       "fetched": "2026-12-17",
-      "title_ko": "GPT 6.3 Astra, 최신 AI 성능 선보여",
-      "summary_ko": "GPT‑6.3 Astra가 뛰어난 성능으로 기존 모델들을 압도한다는 평가를 받고 있습니다."
-    },
-    {
-      "title": "OpenAI just crashed Anthropic's trillion-dollar party...",
-      "channel": "Fireship",
-      "channel_id": "UCsBjURrPoezykLs9EqgamOA",
-      "url": "https://www.youtube.com/watch?v=kQf7sUyjQ_o",
-      "published": "2026-12-14",
-      "desc": "Every agent needs proper tools. Apify MCP gives yours thousands of them, ready to run. Use code FIRESHIPMCP for $25 in free credits: https://apify.it/fireship-mcp OpenAI just dropped GPT-6.3 Astra 24 days after its last flop... let's find out if it can really beat Claude and buil",
-      "fetched": "2026-12-17",
-      "title_ko": "OpenAI, Anthropic 트릴리언 달러 파티를 뒤흔들다",
-      "summary_ko": "OpenAI의 최신 모델 발표가 Anthropic의 대규모 투자 분위기에 큰 영향을 미쳤습니다."
+      "title_ko": "GPT 6.3 Astra, 경쟁 모델 압도",
+      "summary_ko": "GPT 6.3 Astra가 최신 성능을 선보이며 AI 모델 시장에서 주목받고 있습니다."
     },
     {
       "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
@@ -215,8 +233,8 @@
       "published": "2026-12-07",
       "desc": "Frontier models are now being paused at the discretion of the NSA, while labs debate the best mechanisms for ensuring humans control the future. From Anthropic’s proposal and Dario’s new essay, to OpenAI’s bold move and TheInformation leaks. Plus, of course, the internal model re",
       "fetched": "2026-12-17",
-      "title_ko": "NSA, AI 위험 인식해 모델 중단 검토",
-      "summary_ko": "미국 정부와 NSA가 최첨단 AI 모델의 위험성을 인식하고 규제 방안을 논의하고 있습니다."
+      "title_ko": "NSA, 미국 정부 AI 위험 인식 강화",
+      "summary_ko": "NSA가 최첨단 AI 모델 중단을 검토하며 정부 차원의 AI 통제 논의가 활발해지고 있습니다."
     },
     {
       "title": "블러드본 실시간 레이 트레이싱 + DLSS 5 뉴럴 렌더링 (Mac Studio M5 Max)",
@@ -226,8 +244,8 @@
       "published": "2026-12-07",
       "desc": "아시는 분들은 아시겠지만 블러드본은 플레이스테이션에서 밖에 안돌아가죠. 요즘에 LLM의 발전으로 여러 포팅 프로젝트들이 많이 나왔는데, 이제는 윈도우, 리눅스 뿐만아니라 맥(Metal)에서도 네이티브로 돌아가는 프로젝트가 나왔습니다. https://github.com/bloodborne-native/bloodborne-mac 블러드본을 사랑하는 빵형은 여기에 Ray Tracing (RT)과 DLSS 5 Neural rendering (NR) 을 붙여서 최신 게임 그래픽으로 만들고자 했습니다. 근데",
       "fetched": "2026-12-17",
-      "title_ko": "블러드본, 맥에서 레이 트레이싱·DLSS5 지원",
-      "summary_ko": "맥 스튜디오에서도 블러드본이 실시간 레이 트레이싱과 DLSS 5로 고품질 그래픽을 구현합니다."
+      "title_ko": "블러드본 실시간 레이 트레이싱·DLSS 5 (Mac Studio)",
+      "summary_ko": "맥에서도 네이티브로 구동되는 블러드본 포팅이 레이 트레이싱과 DLSS 5를 지원합니다."
     },
     {
       "title": "Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506",
@@ -238,7 +256,7 @@
       "desc": "Daniel Kokotajlo is an AI researcher, executive director of the AI Futures Project, lead author of AI 2027 and co-author of AI 2040, detailed scenarios of how the transition to superintelligent AI could unfold. Thank you for listening ❤ Check out our sponsors: https://lexfridman.",
       "fetched": "2026-12-17",
       "title_ko": "초지능 AI 위협과 인류 미래 – Lex Fridman 팟캐스트",
-      "summary_ko": "초지능 AI가 인류 문명에 미칠 영향과 대비 방안을 전문가가 심도 있게 논의합니다."
+      "summary_ko": "AI 연구자 다니엘 코코타이로가 초지능 AI가 인류 문명에 미칠 영향을 논의합니다."
     }
   ],
   "social": [],
