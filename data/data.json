@@ -1,148 +1,163 @@
 {
-  "generated_at": "2026-12-19T23:13:55.117286+00:00",
-  "date_label": "2026년 12월 20일 (일)",
+  "generated_at": "2026-12-20T23:43:45.027332+00:00",
+  "date_label": "2026년 12월 21일 (월)",
   "github_trending": [
-    {
-      "repo": "google-gemini/gemini-skills",
-      "url": "https://github.com/google-gemini/gemini-skills",
-      "desc": "",
-      "stars_today": 464,
-      "lang": "Python",
-      "summary_ko": "Google Gemini의 스킬 저장소로, LLM 활용 기능을 손쉽게 추가·확장할 수 있어 주목됩니다."
-    },
-    {
-      "repo": "commaai/openpilot",
-      "url": "https://github.com/commaai/openpilot",
-      "desc": "",
-      "stars_today": 383,
-      "lang": "Python",
-      "summary_ko": "오픈소스 자율주행 스택으로, 실제 차량에 적용 가능한 고성능 운전 자동화 기술을 제공합니다."
-    },
     {
       "repo": "0x4m4/hexstrike-ai",
       "url": "https://github.com/0x4m4/hexstrike-ai",
       "desc": "",
-      "stars_today": 334,
+      "stars_today": 632,
       "lang": "Python",
-      "summary_ko": "Hexstrike AI는 사이버 보안·해킹 자동화를 위한 AI 도구 모음으로, 보안 분야 혁신을 이끕니다."
-    },
-    {
-      "repo": "ahujasid/mcp-for-blender",
-      "url": "https://github.com/ahujasid/mcp-for-blender",
-      "desc": "",
-      "stars_today": 197,
-      "lang": "Python",
-      "summary_ko": "Blender용 MCP 플러그인으로, 3D 모델링 작업 흐름을 AI 기반으로 자동화해 생산성을 높입니다."
-    },
-    {
-      "repo": "Shubhamsaboo/awesome-llm-apps",
-      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
-      "desc": "",
-      "stars_today": 126,
-      "lang": "Python",
-      "summary_ko": "LLM 기반 애플리케이션 모음집으로, 최신 AI 활용 사례와 구현 아이디어를 한눈에 볼 수 있습니다."
-    },
-    {
-      "repo": "rohitg00/ai-engineering-from-scratch",
-      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
-      "desc": "",
-      "stars_today": 110,
-      "lang": "Python",
-      "summary_ko": "AI 엔지니어링 입문서로, 실전 프로젝트와 코드 예제로 AI 개발 전 과정을 체계적으로 학습할 수 있습니다."
+      "summary_ko": "0x4m4/hexstrike-ai: AI 기반 보안 도구로 악성코드 탐지와 대응을 자동화합니다."
     },
     {
       "repo": "sickn33/agentic-awesome-skills",
       "url": "https://github.com/sickn33/agentic-awesome-skills",
       "desc": "",
-      "stars_today": 83,
+      "stars_today": 613,
       "lang": "Python",
-      "summary_ko": "Agentic Awesome Skills는 에이전트 기반 AI 스킬 모음으로, 복합 작업 자동화에 유용합니다."
+      "summary_ko": "sickn33/agentic-awesome-skills: 에이전트용 고급 스킬 세트를 제공해 작업 효율을 높입니다."
     },
     {
-      "repo": "google-gemini/cookbook",
-      "url": "https://github.com/google-gemini/cookbook",
+      "repo": "google-gemini/gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
       "desc": "",
-      "stars_today": 23,
+      "stars_today": 564,
+      "lang": "Python",
+      "summary_ko": "google-gemini/gemini-skills: Gemini 모델에 맞춘 다양한 기능 플러그인 모음입니다."
+    },
+    {
+      "repo": "openhackai/OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "desc": "",
+      "stars_today": 512,
+      "lang": "TypeScript",
+      "summary_ko": "openhackai/OpenHack: AI 해커톤 플랫폼으로 협업과 실험을 지원하는 오픈소스 프로젝트입니다."
+    },
+    {
+      "repo": "HiveForensics-AI/knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "desc": "",
+      "stars_today": 326,
+      "lang": "JavaScript",
+      "summary_ko": "HiveForensics-AI/knolo-core: 포렌식 분석에 AI를 적용해 증거 수집을 자동화하는 핵심 엔진입니다."
+    },
+    {
+      "repo": "SnailSploit/Claude-Red",
+      "url": "https://github.com/SnailSploit/Claude-Red",
+      "desc": "",
+      "stars_today": 191,
+      "lang": "Python",
+      "summary_ko": "SnailSploit/Claude-Red: Claude 모델을 활용한 레드팀 시뮬레이션 도구로 침투 테스트를 돕습니다."
+    },
+    {
+      "repo": "livekit/agents",
+      "url": "https://github.com/livekit/agents",
+      "desc": "",
+      "stars_today": 85,
+      "lang": "Python",
+      "summary_ko": "livekit/agents: 실시간 커뮤니케이션에 AI 에이전트를 통합해 인터랙션을 강화합니다."
+    },
+    {
+      "repo": "rasbt/LLMs-from-scratch",
+      "url": "https://github.com/rasbt/LLMs-from-scratch",
+      "desc": "",
+      "stars_today": 64,
       "lang": "Jupyter Notebook",
-      "summary_ko": "Google Gemini Cookbook은 프롬프트·스킬 예시를 제공해 Gemini 활용법을 빠르게 익히게 합니다."
+      "summary_ko": "rasbt/LLMs-from-scratch: LLM을 처음부터 구현하는 튜토리얼과 코드 예제를 제공합니다."
     }
   ],
   "hackernews": [
     {
-      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-      "url": "https://twitter.com/mark_k/status/2134189805395120497",
-      "points": 1807,
-      "comments": 661,
-      "hn_url": "https://news.ycombinator.com/item?id=50965083",
-      "title_ko": "Anthropic, 과학 자유에 대한 가장 큰 위협 중 하나가 되다",
-      "summary_ko": "Anthropic의 급성장과 독점이 학술 연구와 데이터 접근을 제한해 과학 자유를 위협한다."
+      "title": "Block Anthropic traffic from your websites",
+      "url": "https://github.com/LEXUGE/robotic",
+      "points": 1345,
+      "comments": 572,
+      "hn_url": "https://news.ycombinator.com/item?id=50976255",
+      "title_ko": "웹사이트에서 Anthropic 트래픽 차단",
+      "summary_ko": "Anthropic AI 서비스에 대한 접근을 차단해 보안·프라이버시를 강화하는 방법을 소개합니다."
     },
     {
-      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
-      "url": "https://github.com/the-shop/mitnc",
-      "points": 1526,
-      "comments": 389,
-      "hn_url": "https://news.ycombinator.com/item?id=50966598",
-      "title_ko": "MIT + NO CLAUDE 라이선스 (MITNC-1.0)",
-      "summary_ko": "Claude 모델을 제외한 MIT 라이선스로 소프트웨어를 배포해 사용 제한을 명확히 하는 새로운 오픈소스 라이선스이다."
+      "title": "I got a live feed of everyone's Gemini chat titles",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "points": 290,
+      "comments": 90,
+      "hn_url": "https://news.ycombinator.com/item?id=50980867",
+      "title_ko": "모두의 Gemini 채팅 제목 실시간 피드 확보",
+      "summary_ko": "Gemini 사용자들의 채팅 제목을 실시간으로 수집한 데이터가 공개돼 AI 대화 트렌드 분석에 활용됩니다."
     },
     {
-      "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
-      "url": "https://news.ycombinator.com/item?id=50962809",
-      "points": 1030,
-      "comments": 306,
-      "hn_url": "https://news.ycombinator.com/item?id=50962809",
-      "title_ko": "Wix, 도메인 이전 환불·계정 잠금 후 소유권 주장",
-      "summary_ko": "Wix가 사용자의 .com 도메인 이전을 환불하고 계정을 차단한 뒤, 해당 도메인에 대한 소유권을 주장해 논란이 되고 있다."
+      "title": "Eating blueberries increases blood flow to brain regions linked to cognition",
+      "url": "https://www.kumc.edu/about/news/news-archive/blueberries-brain-health.html",
+      "points": 187,
+      "comments": 67,
+      "hn_url": "https://news.ycombinator.com/item?id=50978800",
+      "title_ko": "블루베리 섭취가 인지 영역 혈류 증가",
+      "summary_ko": "블루베리를 먹으면 뇌의 인지 관련 부위 혈류가 늘어나 기억·집중력 향상에 도움이 됩니다."
     },
     {
-      "title": "License plate cameras appear to violate Pennsylvania law against surveillance",
-      "url": "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance/",
-      "points": 102,
-      "comments": 23,
-      "hn_url": "https://news.ycombinator.com/item?id=50969015",
-      "title_ko": "번호판 카메라, 펜실베니아 감시 금지법 위반 가능성",
-      "summary_ko": "주 차원의 번호판 자동인식 카메라가 개인 프라이버시 보호법을 위반해 법적 논쟁을 일으키고 있다."
+      "title": "The reconstructed Simula 1986 standard is now available",
+      "url": "https://news.ycombinator.com/item?id=50929628",
+      "points": 159,
+      "comments": 20,
+      "hn_url": "https://news.ycombinator.com/item?id=50929628",
+      "title_ko": "재구성된 Simula 1986 표준 공개",
+      "summary_ko": "역사적인 객체지향 언어 Simula의 1986년 표준이 복원되어 프로그래밍 언어 연구에 새로운 자료가 됩니다."
     },
     {
-      "title": "City Wikis could make the internet kinda fun again",
-      "url": "https://weirdgloop.org/blog/i-think-city-wikis-could-make-the-internet-kinda-fun-again",
-      "points": 95,
-      "comments": 28,
-      "hn_url": "https://news.ycombinator.com/item?id=50955613",
-      "title_ko": "시티 위키, 인터넷을 다시 즐겁게 만들 수 있다",
-      "summary_ko": "지역 기반 위키 프로젝트가 사용자 참여와 협업을 촉진해 웹을 보다 활기찬 커뮤니티 공간으로 바꾼다."
+      "title": "The free-energy principle: a unified brain theory? (2010) [pdf]",
+      "url": "https://www.uab.edu/medicine/cinl/images/KFriston_FreeEnergy_BrainTheory.pdf",
+      "points": 77,
+      "comments": 47,
+      "hn_url": "https://news.ycombinator.com/item?id=50977830",
+      "title_ko": "자유 에너지 원리: 통합 뇌 이론? (2010) [pdf]",
+      "summary_ko": "뇌를 하나의 예측 기계로 보는 자유 에너지 원리를 정리한 논문이 PDF로 제공됩니다."
     },
     {
-      "title": "Don't Pay Claude API Rates",
-      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
-      "points": 78,
-      "comments": 8,
-      "hn_url": "https://news.ycombinator.com/item?id=50971112",
-      "title_ko": "Claude API 요금 절감 방법",
-      "summary_ko": "Claude API 사용 시 과다 청구를 피하고 비용을 최소화하는 실용적인 전략을 제시한다."
-    },
-    {
-      "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
-      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
-      "points": 59,
-      "comments": 4,
-      "hn_url": "https://news.ycombinator.com/item?id=50967788",
-      "title_ko": "Manifold, AI 공격 방어를 위한 Chicane 오픈소스 공개",
-      "summary_ko": "Manifold이 AI 기반 보안 위협에 대응하기 위해 Chicane 도구를 오픈소스로 제공한다."
-    },
-    {
-      "title": "Mateo Flórez, 90-year-old inventor creating paintings with X-ray and a scalpel",
-      "url": "https://en.ara.cat/sunday/mateo-florez-the-ninety-year-old-inventor-who-has-gone-viral-with-an-x-ray-and-scalpel_130_5935510.html",
-      "points": 44,
-      "comments": 0,
-      "hn_url": "https://news.ycombinator.com/item?id=50969462",
-      "title_ko": "90세 발명가 Mateo Flórez, X‑ray와 메스칼로 그림 제작",
-      "summary_ko": "90세 발명가가 X‑ray와 메스칼을 이용해 독특한 회화 작품을 만들며 예술과 과학을 융합한다."
+      "title": "What models do when humanity disappears",
+      "url": "https://octopus-os.si/experiments/silent-earth/",
+      "points": 68,
+      "comments": 39,
+      "hn_url": "https://news.ycombinator.com/item?id=50979732",
+      "title_ko": "인류가 사라지면 모델들은 어떻게 행동할까",
+      "summary_ko": "인류가 없어진 상황에서 인공지능 모델이 수행할 수 있는 작업과 그 의미를 탐구합니다."
     }
   ],
   "reddit": [],
   "youtube": [
+    {
+      "title": "Anthropic, Claude, Claude Code, AI Agents & the Future of Programming | Lex Fridman Podcast #507",
+      "channel": "Lex Fridman",
+      "channel_id": "UCSHZKyawb77ixDdsGog4iWA",
+      "url": "https://www.youtube.com/watch?v=Ghu6Od2nCuA",
+      "published": "2026-12-20",
+      "desc": "Boris Cherny is the creator & lead of Claude Code at Anthropic. Katelyn Lesse leads Claude platform engineering at Anthropic. Thank you for listening ❤ Check out our sponsors: https://lexfridman.com/sponsors/ep507-sb See below for timestamps, transcript, and to give feedback, sub",
+      "fetched": "2026-12-21",
+      "title_ko": "Anthropic Claude와 Claude Code, AI 에이전트와 프로그래밍 미래 | Lex Fridman 팟캐스트 #507",
+      "summary_ko": "Anthropic의 Claude Code 개발자와 엔지니어가 AI 에이전트와 프로그래밍 혁신을 논의합니다."
+    },
+    {
+      "title": "Skydive, realtime waifus, Gemini Helium, Kling 4.5, Seedance 2.6, Lyria 4, new math: AI NEWS",
+      "channel": "AI Search",
+      "channel_id": "UCIgnGlGkVRhd4qNFcEwLL4A",
+      "url": "https://www.youtube.com/watch?v=_mWaFIeaLiU",
+      "published": "2026-12-20",
+      "desc": "HUGE AI NEWS: OpenAI Skydive, Gemini Titanium, Kling 4.5, Muse Video, extended Riemann hypothesis, Humanoit, MOSS Live. Thanks to our sponsor ChatLLM by Abacus AI. Try it today http://chatllm.abacus.ai/?token=aisearch 00:00 AI news intro 01:17 Humanoit 02:09 WearAct 03:24 DeForme",
+      "fetched": "2026-12-21",
+      "title_ko": "Skydive, 실시간 와이푸, Gemini Helium, Kling 4.5, Seedance 2.6, Lyria 4, 새로운 수학: AI 뉴스",
+      "summary_ko": "OpenAI Skydive, Gemini Titanium 등 최신 AI 모델·기술 소식을 한눈에 정리합니다."
+    },
+    {
+      "title": "IT뉴스 - Skydive, GPT-Live-1.2, Gemini Helium, Gemini Live, Meta Video, Kling 4.5, DeepSeek 1214 등",
+      "channel": "조코딩",
+      "channel_id": "UCQNE2JmbasNYbjGAcuBiRRg",
+      "url": "https://www.youtube.com/watch?v=5DG2uvxfKYM",
+      "published": "2026-12-20",
+      "desc": "IT뉴스 - Skydive, GPT-Live-1.2, Gemini Helium, Gemini Live, Meta Video, Kling 4.5, DeepSeek 1214 등",
+      "fetched": "2026-12-21",
+      "title_ko": "IT뉴스 - Skydive, GPT‑Live‑1.2, Gemini Helium, Gemini Live, Meta Video, Kling 4.5, DeepSeek 1214 등",
+      "summary_ko": "다양한 최신 AI 모델과 서비스 업데이트를 빠르게 전달하는 IT 뉴스 요약입니다."
+    },
     {
       "title": "Anthropic Massively Broadens Claude's AI Research Blocks",
       "channel": "sentdex",
@@ -150,20 +165,9 @@
       "url": "https://www.youtube.com/watch?v=l_d4oNpXy7I",
       "published": "2026-12-19",
       "desc": "Anthropic news post: https://www.anthropic.com/news/expanding-safeguards-ai-research Neural Networks from Scratch book: https://nnfs.io Channel membership: https://www.youtube.com/channel/UCfzlCWGWYyIQ0aLC5w48gBQ/join Twitter: https://twitter.com/sentdex https://hkinsley.com",
-      "fetched": "2026-12-20",
-      "title_ko": "Anthropic, Claude AI 연구 범위 대폭 확대",
-      "summary_ko": "Anthropic이 Claude 모델의 연구 제한을 넓혀 AI 안전성 검증을 강화합니다."
-    },
-    {
-      "title": "결과물로 증명하는 AI Engineer, 디노티시아에서 찾습니다.",
-      "channel": "조코딩",
-      "channel_id": "UCQNE2JmbasNYbjGAcuBiRRg",
-      "url": "https://www.youtube.com/shorts/hj6eXC2csnw",
-      "published": "2026-12-19",
-      "desc": "디노티시아가 AX인재전쟁에서 AI Engineer (FDE, Forward Deployed Engineer)를 찾아요. 디노티시아의 제품과 서비스를 고객 현장의 최전선에서 구축하고 프로젝트를 이끌어내는 사람이에요. 디노티시아가 찾는 사람 ① AI·인프라 기술의 원리를 이해하고 고객 현장 문제에 응용할 수 있는 사람 ② 주어진 과제에 머물지 않고 스스로 문제를 정의해 돌파하는 사람 ③ 자신의 기술적 판단을 논리적이고, 당당하게 말할 수 있는 사람 📌 AX인재전쟁 온라인 × 디노티시아 ✅ 디노티시아가",
-      "fetched": "2026-12-20",
-      "title_ko": "디노티시아, AI Engineer 채용 중",
-      "summary_ko": "디노티시아가 현장 AI·인프라 구축 역량을 갖춘 Forward Deployed Engineer를 찾습니다."
+      "fetched": "2026-12-21",
+      "title_ko": "Anthropic, Claude 연구 블록 대폭 확대",
+      "summary_ko": "Anthropic이 AI 연구 안전성을 강화하기 위해 Claude의 연구 범위를 크게 확장했습니다."
     },
     {
       "title": "Computers have 11 years left to learn how to count...",
@@ -172,20 +176,9 @@
       "url": "https://www.youtube.com/watch?v=I0wufgGa6VI",
       "published": "2026-12-18",
       "desc": "Freebuff is a 100% free and unlimited coding agent built on open models. Try it: https://freebuff.com/b/fireship On January 19th, 2038, a few hundred million 32-bit computers will run out of seconds and reset to 1901, so here's how a decision made at Bell Labs in the early 70s cr",
-      "fetched": "2026-12-20",
-      "title_ko": "컴퓨터가 11년 뒤까지는 셈하기 어려움",
-      "summary_ko": "2038년 32비트 시스템이 초를 초과해 카운팅 오류가 발생할 위험을 설명합니다."
-    },
-    {
-      "title": "Deepseek did it again!",
-      "channel": "AI Search",
-      "channel_id": "UCIgnGlGkVRhd4qNFcEwLL4A",
-      "url": "https://www.youtube.com/watch?v=1XM6xhu2R2I",
-      "published": "2026-12-18",
-      "desc": "Deepseek V4.1 1214 full review. Best open AI model. Thanks to our sponsor CodeRabbit. Try it for free today: https://coderabbit.link/ai-search-001 Deepseek 1214 https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 0:00 Deepseek 1214 intro 0:40 Graphic design 1:44 Reverse e",
-      "fetched": "2026-12-20",
-      "title_ko": "DeepSeek, V4.1 1214 모델 재평가",
-      "summary_ko": "DeepSeek V4.1 1214가 최고의 오픈 AI 모델로 평가받으며 새로운 성능을 선보입니다."
+      "fetched": "2026-12-21",
+      "title_ko": "컴퓨터는 11년 뒤에야 숫자를 셀 수 있게 된다...",
+      "summary_ko": "2038년 1월 19일, 32비트 시스템이 초를 초과해 시간 계산에 한계에 직면합니다."
     },
     {
       "title": "Astra-6.3, Model 7, and Hyper-Acceleration",
@@ -194,9 +187,9 @@
       "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg",
       "published": "2026-12-17",
       "desc": "Anthropic’s internal Model 7, 6.3 Astra and the amazing things you can now do with it, the privacy bonfire, the AECI explosion, BounceBench, two beefy reports read in full, plus a dozen other essays, system cards, articles and interviews digested for your viewing pleasure. 2027 i",
-      "fetched": "2026-12-20",
-      "title_ko": "Astra‑6.3·Model 7·Hyper‑Acceleration 소개",
-      "summary_ko": "Anthropic 내부 Model 7과 6.3 Astra의 최신 기능 및 성능 향상을 다룹니다."
+      "fetched": "2026-12-21",
+      "title_ko": "Astra‑6.3, Model 7, 그리고 하이퍼 가속",
+      "summary_ko": "Anthropic 내부 모델 7·6.3 Astra의 성능 향상과 새로운 활용 사례를 소개합니다."
     },
     {
       "title": "GPU 1황이 만든, 무려 윈도우 기반 AI 데스크톱, 24시간 AI를 돌려도 토큰값이 공짜? 젠슨 황이 말한 ‘미터기 없는 AI’의 현실 | RTX Spark 리뷰",
@@ -205,9 +198,9 @@
       "url": "https://www.youtube.com/watch?v=ryznuN7qLc4",
       "published": "2026-12-17",
       "desc": "AI 에이전트를 24시간 돌리면서 토큰 사용료를 걱정하지 않아도 된다면 어떨까요? 애플의 맥 미니가 AI 에이전트 열풍에 품귀 현상까지 겪는 가운데, 엔비디아도 작은 윈도우 데스크톱을 내놨습니다. 젠슨 황이 직접 ‘미터기 없는 에이전트’를 이야기하며 소개한 RTX Spark입니다. 이번에는 엔비디아로부터 ASUS ProArt GR1X를 대여해 직접 사용해 봤습니다. AI 에이전트에게 윈도우 애플리케이션을 조작하도록 시켜 보고, 1,200억 파라미터의 Nemotron 3.5 Super 모델도 구동해",
-      "fetched": "2026-12-20",
-      "title_ko": "젠슨 황, 윈도우 기반 AI 데스크톱 RTX Spark 리뷰",
-      "summary_ko": "엔비디아 RTX Spark가 24시간 AI 에이전트를 토큰 비용 없이 구동할 수 있음을 시연합니다."
+      "fetched": "2026-12-21",
+      "title_ko": "GPU 1황이 만든 윈도우 기반 AI 데스크톱, 24시간 토큰 무료? RTX Spark 리뷰",
+      "summary_ko": "엔비디아 RTX Spark와 ASUS ProArt GR1X를 통해 토큰 비용 없이 AI 에이전트를 구동합니다."
     },
     {
       "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
@@ -216,9 +209,9 @@
       "url": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
       "published": "2026-12-16",
       "desc": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 DeepSeek V4.1 Flash 1214: https://api-docs.deepseek.com/news/news261214/ Sources: https://x.com/stevibe/status/2132463675219091664 https://x.com/Dav338876/status/2132498350578581585 https://x.co",
-      "fetched": "2026-12-20",
-      "title_ko": "DeepSeek 최신 AI, V4.1 Flash 1214 공개",
-      "summary_ko": "DeepSeek V4.1 Flash 1214가 놀라운 성능을 보여주며 AI 연구에 새로운 가능성을 제시합니다."
+      "fetched": "2026-12-21",
+      "title_ko": "DeepSeek 새 AI: 이제 미친 수준",
+      "summary_ko": "DeepSeek V4.1 Flash 1214가 공개돼 기존 모델을 뛰어넘는 성능을 보여줍니다."
     },
     {
       "title": "The Wells Fargo Banking Scandal",
@@ -227,31 +220,11 @@
       "url": "https://www.youtube.com/watch?v=x30_deipx-w",
       "published": "2026-12-16",
       "desc": "Try Mammouth now at http://mammouth.ai The Wells Fargo scandal is one of the biggest frauds in history. Creating millions of fake customer accounts to charge clients fictitious fees. This year, the Fed closed their case against the bank but did the punishment work? In this episod",
-      "fetched": "2026-12-20",
-      "title_ko": "웰스 파고 은행 스캔들 개요",
-      "summary_ko": "수백만 가짜 계좌를 만든 웰스 파고 사기의 규모와 파장이 조명됩니다."
-    },
-    {
-      "title": "블러드본 실시간 레이 트레이싱 + DLSS 5 뉴럴 렌더링 (Mac Studio M5 Max)",
-      "channel": "빵형의 개발도상국",
-      "channel_id": "UC9PB9nKYqKEx_N3KM-JVTpg",
-      "url": "https://www.youtube.com/watch?v=sspk2KfWaSQ",
-      "published": "2026-12-07",
-      "desc": "아시는 분들은 아시겠지만 블러드본은 플레이스테이션에서 밖에 안돌아가죠. 요즘에 LLM의 발전으로 여러 포팅 프로젝트들이 많이 나왔는데, 이제는 윈도우, 리눅스 뿐만아니라 맥(Metal)에서도 네이티브로 돌아가는 프로젝트가 나왔습니다. https://github.com/bloodborne-native/bloodborne-mac 블러드본을 사랑하는 빵형은 여기에 Ray Tracing (RT)과 DLSS 5 Neural rendering (NR) 을 붙여서 최신 게임 그래픽으로 만들고자 했습니다. 근데",
-      "fetched": "2026-12-20",
-      "title_ko": "블러드본, 맥 스튜디오에서 레이 트레이싱·DLSS5 구현",
-      "summary_ko": "Bloodborne이 Metal 기반 맥에서도 실시간 레이 트레이싱과 DLSS 5를 지원합니다."
+      "fetched": "2026-12-21",
+      "title_ko": "웰스 파고 은행 스캔들",
+      "summary_ko": "수백만 가짜 계좌를 만든 웰스 파고 사기의 전말과 최근 진행 상황을 조명합니다."
     }
   ],
-  "social": [
-    {
-      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-      "handle": "@mark_k",
-      "url": "https://twitter.com/mark_k/status/2134189805395120497",
-      "note": "HN 1807pts · 661 댓글",
-      "title_ko": "Anthropic, 과학 자유에 대한 가장 큰 위협 중 하나가 되고 있다",
-      "summary_ko": "Anthropic이 과학 연구의 자유를 위협한다는 @mark_k의 트위터 글이 주목받고 있다."
-    }
-  ],
+  "social": [],
   "summary_model": "openai/gpt-oss-120b"
 }
