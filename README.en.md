@@ -1,155 +1,143 @@
+<img src="docs/readme/banner_en.png" width="100%" alt="ai-daily-trends — a daily AI news feed, gathered and put into Korean. Solo automation project, Jun – Dec 2026, built with an AI coding tool (Claude). Site updated on 189 of 194 days, days without summaries went from 44 to 0 over the 82 editions since the fix, 32 automated tests. The right side shows the 2026-12-23 edition">
+
 <div align="center">
 
-# 🤖 AI Daily Trends
+[![Daily AI Trends](https://github.com/MoriochoRadio/ai-daily-trends/actions/workflows/daily.yml/badge.svg)](https://github.com/MoriochoRadio/ai-daily-trends/actions/workflows/daily.yml) ![Python](https://img.shields.io/badge/Python-standard_library-3776AB?logo=python&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-once_a_day-2088FF?logo=githubactions&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-static_site-222222?logo=githubpages&logoColor=white) ![Groq](https://img.shields.io/badge/Groq-Korean_summaries-F55036)
 
-🇰🇷 [한국어](README.md) · 🇬🇧 English
+**Live site → [moriochoradio.github.io/ai-daily-trends](https://moriochoradio.github.io/ai-daily-trends/)**
 
-**An automated dashboard that gathers the hottest topics in AI worldwide onto a single screen every morning, with Korean summaries**
-
-It automatically collects from GitHub Trending, Hacker News, Reddit, AI YouTube channels, and trending social posts, adds a **one-line Korean summary** to each item, and refreshes daily at 06:00 KST (Korea Standard Time).
-
-[![Daily AI Trends](https://github.com/MoriochoRadio/ai-daily-trends/actions/workflows/daily.yml/badge.svg)](https://github.com/MoriochoRadio/ai-daily-trends/actions/workflows/daily.yml)
-[![Live Site](https://img.shields.io/badge/Live-moriochoradio.github.io-22C55E?logo=githubpages&logoColor=white)](https://moriochoradio.github.io/ai-daily-trends/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-334155.svg)](LICENSE)
-
-### 👉 **[See it live — moriochoradio.github.io/ai-daily-trends](https://moriochoradio.github.io/ai-daily-trends/)**
+[한국어](README.md) | **English**
 
 </div>
 
----
+> [!IMPORTANT]
+> A personal automation project built with an AI coding tool (Claude). Collecting, translating, summarizing and publishing are all automatic and no person picks or edits the items, so the Korean titles and summaries can be wrong and the original should be checked through the link on each item. What I did and what AI did are listed [below](#work-split-with-ai).
 
-## ✨ Features
+## At a glance
 
-- **Fully automated** — collects and summarizes data, then builds and deploys the site every day with no human involvement.
-- **🇰🇷 Korean titles + key summaries** — each item's title is shown translated into Korean in large type (with the original alongside in smaller type), plus a one-sentence Korean summary of "what it is and why it matters". (Free LLM — Groq, model auto-selected)
-- **AI-focused curation** — keyword filters keep only AI/LLM/agent-related content.
-- **🔍 Search, source filters, theme toggle** — instantly search all items by keyword (press `/` to focus), filter by source (GitHub, HN, Reddit, YouTube, social), and switch between dark/light themes (saved in the browser). The search term and chosen source stay in the URL (`?q=…&src=…`), so they survive a refresh or a shared link. The three picks at the top call out today's most-starred repository, the top-scoring HN story and the newest video, and on HN items the comment count is the link to the discussion. These features are **progressive enhancement with lightweight vanilla JS** — with JS disabled, all content still displays.
-- **5 sources in one place** — GitHub, Hacker News, Reddit, YouTube, and X (Twitter) on a single screen. No more visiting each site separately.
-- **Static site** — the build output is a single dependency-free `index.html`. Fast, and hosted for free.
-- **Responsive + accessible** — works from mobile to desktop; respects `prefers-reduced-motion`, keyboard focus, and more.
+<table>
+<tr><th width="130" align="left">Intent</th><td>Skim the day's AI news, scattered across several sites, on one screen with Korean titles and one-line summaries</td></tr>
+<tr><th align="left">Period · Team</th><td>Jun – Dec 2026 · solo · personal automation project (first commit 2026-06-13, published automatically once a day since)</td></tr>
+<tr><th align="left">Stack</th><td>Python 3 (standard library only) · GitHub Actions · GitHub Pages · Groq API (LLM service that writes the Korean titles · summaries) · HTML/CSS · JavaScript (no framework)</td></tr>
+<tr><th align="left">My role</th><td><b>Set the topic and requirements, ran and checked the code made by the AI coding tool (Claude) before committing it, registered the key for the summary service (Groq) and set up GitHub Pages deployment</b></td></tr>
+<tr><th align="left">Key results</th><td>Site updated on <b>189</b> of 194 days (2026-06-13 to 12-23)<br>After fixing 44 days with no Korean summaries, <b>all 82 editions</b> have every item summarized (2026-10-01 to 12-23)<br><b>32</b> automated tests pass · all 109 workflow runs since the last failure succeeded (2026-09-11 to 12-23)</td></tr>
+</table>
 
-## 📊 Data Sources
+<p align="center">
+<a href="#1-why-i-built-it">Why I built it</a> ·
+<a href="#2-what-it-does">What it does</a> ·
+<a href="#3-how-i-built-it">How I built it</a> ·
+<a href="#4-results-and-limits">Results and limits</a> ·
+<a href="#5-review">Review</a> ·
+<a href="#code-and-running-it">Code and running it</a>
+</p>
 
-| Source | Collection method | Content |
-|------|-----------|------|
-| **GitHub Trending** | HTML scraping (daily / python / jupyter) | Today's most-starred AI repositories |
-| **Hacker News** | [Algolia HN Search API](https://hn.algolia.com/api) | Key AI discussions from the front page |
-| **Reddit** | Public RSS feeds (`r/LocalLLaMA`, `r/MachineLearning`) | Trending community posts |
-| **YouTube** | Channel RSS feeds (curated AI/tech channels) | Latest videos from international channels (Two Minute Papers, Lex Fridman, Karpathy, Fireship, etc.) plus Korean channels (Andeul Engineering, Jocoding, TeddyNote, Bbanghyung's Developing Country) |
-| **Trending Social** | X/Twitter links extracted from HN | Trending threads from influencers and researchers |
+## 1. Why I built it
 
-> **Korean summaries:** Every collected item gets a one-sentence Korean summary from the [Groq](https://console.groq.com) free tier (`GROQ_API_KEY` secret). Free models are retired every few months, so the model name is not hard-coded: each run picks a live model from Groq's model list. If summarization fails, the site still builds with the original text (graceful), and a final `health` job fails — so GitHub emails the owner — **only when a human needs to act** (rejected key, no usable model, three days in a row without summaries, or three days in a row with every YouTube channel failing).
->
-> **Reddit note:** Reddit blocks unauthenticated JSON endpoints and shared CI IPs (403/429), so collection was stabilized with browser headers + public RSS + retries/backoff. If one subreddit is blocked, round-robin merging lets the other sources fill the gap.
->
-> **YouTube note:** channel RSS feeds often return 404/5xx even for healthy channels (the same feed flips between 200 and 404), so only the failed channels are retried in rounds (about 95 s of waiting at most), and a channel that still fails keeps its previously fetched video, shown with its real publish date and marked as carried over. A bad day no longer empties the section; an alert fires only when every channel fails three days in a row (feed URL/format change suspected). Channels live in `YT_CHANNELS` in `collect.py` as `(channel_id, display name, @handle)`; verify the ID via the canonical URL of the `youtube.com/@handle` page.
+AI news is posted across GitHub Trending, Hacker News, Reddit, YouTube and X, and most titles are in English. This repository gathers the day's items once a day, adds a Korean title and a one-line summary, and publishes them as a single page.
 
-## 🎨 Design System
+| Problem | Today | This project |
+|---|---|---|
+| **Scattered&nbsp;sources** | Five places have to be opened separately to see the day's items | Groups them by source on one screen, with 3 picks to read first on top |
+| **English&nbsp;titles** | Titles and bodies are mostly in English | Adds a Korean title and a one-line summary, keeping the original title and link |
+| **Daily&nbsp;repetition** | A person repeats the same check every day | GitHub Actions runs on a schedule, and publishes the originals as they are on days when summarizing fails |
 
-The page is laid out like a **feed reader**. On wide screens the source list with item counts sits on the left (click a source to show only it) and the day's feed on the right; on phones the source list becomes a tab row at the top. It follows the "headline first, source quietly" approach of news aggregators such as Hacker News, GeekNews, GitHub Trending, Techmeme and hckrnws. Rules live in [`design-system/ai-daily-trends/MASTER.md`](design-system/ai-daily-trends/MASTER.md).
+## 2. What it does
 
-| Item | Choice |
-|------|------|
-| **Structure** | Date heading → three picks worth reading first (side by side) → sources that have items: GitHub (rank + today's-stars bar) · HN (points · comments) · YouTube (thumbnails) etc. → sources that are empty today |
-| **Colors** | Neutral surfaces + one cobalt `#2F5BD3` (selection, the #1 repo's star bar, link hover) · light and dark |
-| **Typography** | `Pretendard Variable` only, `tabular-nums` for figures |
-| **States** | update time shown as today/yesterday with a notice when collection has stalled for two days, carried-over videos marked "이전 수집분", empty sources folded into one line each at the bottom with the reason, a skipped summary step shows "요약 없음(원문 표시)", no-results search state, visited titles dimmed |
+Once a day GitHub Actions collects AI-related items from five places (GitHub Trending · Hacker News · 2 subreddits · 13 AI YouTube channels · X posts shared on Hacker News). It puts the titles into Korean, adds a one-line summary, builds a single `index.html` and publishes it to GitHub Pages.
 
-## 🏗️ How It Works
+<img src="docs/readme/screens_en.png" width="100%" alt="Four real screens of the 2026-12-23 edition (captured 2026-12-24, the site is in Korean). 1 Wide screen: source list on the left (all 29 · GitHub Trending 12 · Hacker News 8 · AI YouTube 9) with today's empty sources (Reddit · X), and on the right the date heading, 3 picks to read first and the GitHub Trending list. 2 Phone: the same screen with the source list turned into tabs on top. 3 One item: Korean title, original title, one-line summary, points and comment count. 4 Empty sources: the box at the bottom giving the reason Reddit and X have 0 items. The summary of the top repository in 1 and 2, openhackai/OpenHack (&quot;an AI hackathon platform&quot;), was made from the name alone and differs from the description on GitHub (a penetration-testing tool)">
 
-```
-            ┌────────────────────── GitHub Actions (daily at 06:00 KST) ──────────────────────┐
-            │                                                                                  │
-  collect.py ──► summarize.py ──► data/data.json ──► build.py ──► index.html ──► Pages deploy
- (5-source collection) (Korean summaries) (collected/summarized data) (rendering) (static site) (auto publish)
-```
+| User | What they can do |
+|---|---|
+| **Someone skimming the day's news** | Read the 3 picks and the per-source lists with Korean titles · summaries, and jump to the original |
+| **Someone looking for a topic** | Search titles · summaries with the `/` key, show one source only (the state stays in the address) |
+| **Someone running the repository** | See which sources have 0 items and why, with a health check set to fail the workflow only when a person has to step in |
 
-1. **`collect.py`** — collects AI-related content from the 5 sources and saves it to `data/data.json`
-2. **`summarize.py`** — adds a Korean key summary (`summary_ko`) to each item via Groq (model auto-selected)
-3. **`build.py`** — renders `data.json` into an `index.html` styled with the design system
-4. **GitHub Actions** — runs the steps above daily, commits the results, and deploys to Pages
+## 3. How I built it
 
-## 🧭 Why It's Built This Way — Technical Choices Q&A
+GitHub Actions runs three scripts in order once a day (collect · summarize · build the page), commits the result and publishes it to GitHub Pages. It uses only the Python standard library with no third-party packages, and has no server or database.
 
-**Q. Why a serverless static site?**
-A. For a dashboard whose data changes once a day, per-request rendering is waste. Producing a single finished `index.html` at build time means zero server/DB cost, instant loading, and effectively a single point of failure: GitHub Pages.
-
-**Q. Why GitHub Actions?**
-A. Cron scheduling, the execution environment, and deployment (Pages) are all handled in one place for free, and results are committed, so the data history is tracked too. Concurrency serializes runs in case a delayed scheduled run overlaps a manual one, and transient Pages outages are absorbed by deploy retries.
-
-**Q. Why Groq, and why isn't the model pinned?**
-A. It started on GitHub Models (gpt-4o-mini, callable with just `GITHUB_TOKEN`), which shut down on 2026-07-30; the Groq replacement `llama-3.3-70b-versatile` was then retired on 2026-08-16, and summaries silently stayed empty for 44 days. Because free models disappear like this, the model is not hard-coded: every run picks from Groq's model list in preference order and falls through to the next candidate on model errors. The free tier is plenty for one-sentence summaries, and the site still builds with the original text if it fails.
-
-**Q. Why only the Python standard library?**
-A. RSS/JSON parsing and HTML rendering are perfectly doable with `urllib`, `re`, and `json`. Removing dependencies eliminates the install step in CI, and locally you only need Python. For a pipeline that runs every day, fewer breakable parts is the right trade.
-
-**Q. Why no frontend framework?**
-A. The content is already complete at build time, so a runtime framework has nothing to do. Extras like search, filters, and themes are layered on as progressive enhancement with lightweight vanilla JS, so all content still displays with JS disabled.
-
-**Q. Why RSS for Reddit instead of the API?**
-A. Because Reddit blocks unauthenticated JSON endpoints and shared CI IPs (403/429). Collection was stabilized with public RSS + browser headers + retries/backoff, and if one subreddit is blocked, round-robin merging lets the other sources fill the gap.
-
-## 📁 Project Structure
-
-```
-.
-├── index.html                       # Built website (auto-generated)
-├── data/data.json                   # Collected data
-├── scripts/
-│   ├── collect.py                   # Data collection (GitHub · HN · Reddit · YouTube · social)
-│   ├── summarize.py                 # Adds Korean key summaries (Groq, model auto-selected)
-│   └── build.py                     # Renders data.json → index.html
-├── tests/                           # Network-free unit tests (unittest)
-├── design-system/
-│   └── ai-daily-trends/MASTER.md    # Applied design system (source of truth)
-└── .github/workflows/daily.yml      # Daily automated collection · build · deploy
+```mermaid
+flowchart LR
+    R[Topic · requirements<br/>5 sources · Korean summaries] --> C
+    K[Key · deployment setup<br/>Groq · GitHub Pages] --> S
+    A[Scheduled run<br/>GitHub Actions] --> C[Collect<br/>collect.py]
+    C --> S[Korean titles · summaries<br/>summarize.py · Groq]
+    S --> B[Build the page<br/>build.py]
+    B --> P[Commit · deploy<br/>GitHub Pages]
+    K --> P
+    P --> H[Health check<br/>health job]
+    classDef mine fill:#FFFFFF,stroke:#C8322B,stroke-width:3px,color:#C8322B
+    classDef plain fill:#FFFFFF,stroke:#9AA0A8,stroke-width:1px,color:#2B3038
+    class R,K mine
+    class A,C,S,B,P,H plain
 ```
 
-## 💻 Running Locally
+<p align="center"><sub>Thick red border = parts I decided or set up myself · gray = automated steps built with the AI coding tool</sub></p>
 
-> All you need is Python 3.x. There are no external library dependencies.
+### Work split with AI
+
+| | Work |
+|---|---|
+| **AI&nbsp;coding&nbsp;tools** | Code for collecting · summarizing · building the page, the workflow, tests, the screen rules document, diagnosing and fixing breakages (26 of the 27 non-bot commits carry `Co-Authored-By: Claude`; the other one is a merge commit) |
+| **Me** | Set the topic and requirements, ran and checked the AI-made code before committing it, issued the Groq key and registered it as a repository secret (a hidden setting value), set up GitHub Pages deployment |
+
+<img src="docs/readme/history_en.png" width="100%" alt="The 194 days of publishing (2026-06-13 to 12-23) drawn as one cell per date. In the scheduled run row only 4 of 192 runs are red (07-04 to 06, 09-10). The Korean summaries row is empty for the 14 days of 07-31 to 08-13 and the 44 days of 08-18 to the morning of 09-30 (42 editions), and full after that. The YouTube videos row has 0 to 5 per day for the 21 days of 10-27 to 11-16 and 9 every day for the 35 days from 11-17. The Reddit posts row is at 0 from 11-18. Below, the fix dates are marked: 08-14 (moved to Groq), 09-30 (automatic model choice · health check), 11-16 (channel IDs fixed · retry · carry-over)">
+
+<p align="center"><sub>Even on days when the top row (run result) is a success, the rows below (what was actually filled in) can be empty · counted through the 2026-12-23 edition and run</sub></p>
+
+<table>
+<tr><th width="90" align="left">Situation</th><td>When the free summary model in use was retired, there were no Korean summaries for 44 days, from 2026-08-18 to the morning of 09-30. Because the page is published with the originals even when summarizing fails, 43 of the 44 scheduled runs in that period ended as a success.</td></tr>
+<tr><th align="left">Action</th><td>It was fixed with the AI coding tool as follows. The model name is no longer fixed and each run looks up the models available and picks one, the number of days summaries have been empty is written to <code>data/health.json</code>, and a health-check step (the <code>health</code> job) was added that fails on 3 days in a row without summaries · a rejected key · no usable model (on 2026-11-16, all YouTube channels failing 3 days in a row was added as a condition).</td></tr>
+<tr><th align="left">Result</th><td><b>All 82 editions</b> from 2026-10-01 to 12-23 have a summary on every item. The <code>health</code> job has not yet actually failed and sent a notice, so whether the notice arrives is unconfirmed.</td></tr>
+</table>
+
+## 4. Results and limits
+
+| Item | Result |
+|---|---|
+| Site updates | **189** of 194 days (2026-06-13 to 12-23). The 5 missing days: 2 deploy failures · 1 commit failure · 2 scheduled runs that started late and rolled over to the next date |
+| Workflow runs | 188 of 192 scheduled runs succeeded · all 18 manual runs succeeded (through the 2026-12-23 run). All 109 runs since the last failure (2026-09-10) succeeded |
+| Korean summaries | Days with none: 07-03 alone · the 14 days of 07-31 to 08-13 · the 44 days of 08-18 to the morning of 09-30 (calendar days; all 42 editions in between had none) → since the fix, **all 82 editions** have every item summarized |
+| YouTube videos | 8 of the 13 channels had been entered with another channel's ID; after correcting them, retrying only the channels that failed and reusing a video fetched within the last 7 days for channels that still fail (carry-over), all 35 editions have 9 videos (0 to 5 per day in the 21 days before) |
+| Automated tests | **32** pass (page 12 · collection retries · carry-over · health record 20), run without network access |
+
+> [!WARNING]
+> **Limits** — No person checks the collected items or the Korean summaries. For GitHub repositories the description text has never been collected (the reading rule no longer matches GitHub's page), so summaries are made from the name alone (the top item in the banner and the screens above, openhackai/OpenHack, is summarized as "an AI hackathon platform", while its description on GitHub, as read on 2026-12-24, is a penetration-testing tool). Whether an item is about AI is decided only by whether one of 20 words appears in the text, which also lets through things like the 'ai' in 'paint'; Reddit has had 0 items in all 34 editions from 2026-11-18 to 12-23 with no check that reports it; and the schedule is 05:23 (Korea time) while the median actual start of the last 30 runs through 2026-12-23 is 11:40. 'Run succeeded' in the table above means the workflow ran to the end, not that every source and summary was filled in.
+
+## 5. Review
+
+The design that kept publishing even when summarizing failed hid that same failure for 44 days, and since then **whether the run succeeded and whether the content was filled in are recorded separately**. As of 2026-12-23 the same kind of gap remains in the repository descriptions (never collected) and Reddit (0 items in 34 editions).
+
+**If I did it again**, I would put a check that inspects per-source counts and empty descriptions · summaries before publishing on every source from the start.
+
+## Code and running it
+
+| Location | Contents |
+|---|---|
+| [`scripts/collect.py`](scripts/collect.py) | Collects from the five places → `data/data.json` |
+| [`scripts/summarize.py`](scripts/summarize.py) | Korean titles · summaries (Groq, skipped when there is no key) |
+| [`scripts/build.py`](scripts/build.py) | `data/data.json` → a single `index.html` (CSS · JS included) |
+| [`tests/`](tests/) | 32 tests for the page · collection retries · carry-over · health record |
+| [`.github/workflows/daily.yml`](.github/workflows/daily.yml) | Scheduled run · commit · deploy · health check |
+| [`data/`](data/) · [`index.html`](index.html) | Collected data · health record · the published page, rewritten by the workflow every day |
 
 ```bash
-python3 scripts/collect.py     # Collect the latest data (requires internet)
-python3 scripts/summarize.py   # Add Korean summaries (optional — needs GROQ_API_KEY, see below)
-python3 scripts/build.py       # Generate index.html
-# Open the generated index.html in a browser
-python3 -m unittest discover -s tests   # Tests (no network needed)
+python3 scripts/collect.py              # collect (needs internet)
+python3 scripts/summarize.py            # Korean titles · summaries (skipped without GROQ_API_KEY)
+python3 scripts/build.py                # build index.html
+python3 -m unittest discover -s tests   # tests (no network needed)
 ```
 
-- **The summarization step is optional.** Without a key it's skipped automatically and the build uses the original text. To see summaries locally, set the `GROQ_API_KEY` environment variable (and `GROQ_MODEL` to pin a specific model).
-- In a network-restricted environment, skip collection and just run `python3 scripts/build.py` against the existing `data/data.json`.
+Only Python 3 is needed and there are no packages to install (on Windows use `py -3` instead of `python3`). A Groq key (`GROQ_API_KEY`) is needed only for the Korean titles · summaries.
 
-## 🚀 Deployment (Already Automated)
+## More
 
-This repository is already deployed via **GitHub Actions + GitHub Pages**.
+| Document | Contents |
+|---|---|
+| [Full&nbsp;project&nbsp;notes](docs/프로젝트_기록.md) | The entire previous README (how each source is collected · technical choices Q&A · how to run a fork, in Korean) |
+| [Screen&nbsp;rules](design-system/ai-daily-trends/MASTER.md) | Rules for color · type · structure · states, with a checklist (in Korean) |
+| [Three&nbsp;earlier&nbsp;screens](https://github.com/MoriochoRadio/ai-daily-trends/tags) | 3 tags that keep the state before each screen rework on 2026-12-16 to 17 |
 
-- Data refreshes and the site redeploys automatically every day at **06:00 KST**.
-- To refresh immediately: **Actions tab → Daily AI Trends → Run workflow**
-
-To run your own fork:
-
-1. Fork/clone the repository and push it to your GitHub
-2. Set **Settings → Pages → Source** to **GitHub Actions**
-3. Done — it refreshes automatically every day from then on
-
-## 🛠️ Tech Stack
-
-- **Language:** Python 3 (standard library only — `urllib`, `re`, `json`)
-- **Frontend:** Pure HTML/CSS + lightweight vanilla JS (generated at build time · no external runtime dependencies · search/filters/theme as progressive enhancement)
-- **Summarization LLM:** [Groq](https://console.groq.com) free tier — model auto-selected on each run (`GROQ_API_KEY`)
-- **CI/CD:** GitHub Actions
-- **Hosting:** GitHub Pages
-- **Design:** feed-reader layout (see `design-system/`, redesigned 2026-12 · previous versions at tags `pre-redesign-2026-12-16`, `pre-redesign2-2026-12-16`)
-
-> **Note:** The first version (2026-06) used a spec generated by the [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill (slate dark + green, Bento Grid); it is preserved at tag `pre-redesign-2026-12-16`.
-
-## 📄 License
-
-[MIT](LICENSE) — free to use, modify, and distribute.
-
----
-
-<div align="center">
-<sub>Auto-refreshed daily · Data sources: GitHub Trending, Hacker News, Reddit, X</sub>
-</div>
+<sub>Data sources: GitHub Trending · Hacker News (Algolia API) · Reddit RSS · YouTube channel RSS · X posts shared on Hacker News · Korean titles and summaries are made by an LLM and can be wrong · MIT License</sub>
