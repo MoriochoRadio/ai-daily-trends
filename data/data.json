@@ -1,187 +1,224 @@
 {
-  "generated_at": "2026-12-25T00:25:52.586020+00:00",
-  "date_label": "2026년 12월 25일 (금)",
+  "generated_at": "2026-12-26T00:19:59.328483+00:00",
+  "date_label": "2026년 12월 26일 (토)",
   "github_trending": [
-    {
-      "repo": "stablyai/orca",
-      "url": "https://github.com/stablyai/orca",
-      "desc": "",
-      "stars_today": 3035,
-      "lang": "TypeScript",
-      "summary_ko": "stablyai/orca: 오픈소스 LLM 튜닝 프레임워크로, 손쉬운 모델 파인튜닝과 배포를 지원해 개발 생산성을 높입니다."
-    },
     {
       "repo": "google-gemini/demolab",
       "url": "https://github.com/google-gemini/demolab",
       "desc": "",
-      "stars_today": 560,
+      "stars_today": 870,
       "lang": "JavaScript",
-      "summary_ko": "google-gemini/demolab: 구글 Gemini API 샘플 코드 모음으로, 최신 멀티모달 모델 활용 방법을 빠르게 학습할 수 있습니다."
+      "summary_ko": "Google Gemini 데모랩은 최신 멀티모달 모델을 체험하고 API 활용법을 배울 수 있어 개발자에게 유용합니다."
     },
     {
-      "repo": "anthropics/sandbox-runtime",
-      "url": "https://github.com/anthropics/sandbox-runtime",
+      "repo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
       "desc": "",
-      "stars_today": 435,
-      "lang": "TypeScript",
-      "summary_ko": "anthropics/sandbox-runtime: Anthropic Claude 모델을 안전하게 테스트할 수 있는 샌드박스 실행 환경을 제공해 실험을 간편하게 합니다."
-    },
-    {
-      "repo": "anthropics/skills",
-      "url": "https://github.com/anthropics/skills",
-      "desc": "",
-      "stars_today": 414,
+      "stars_today": 283,
       "lang": "Python",
-      "summary_ko": "anthropics/skills: Claude용 플러그인·스킬 컬렉션으로, 다양한 업무 자동화와 데이터 처리 기능을 손쉽게 확장할 수 있습니다."
-    },
-    {
-      "repo": "Shubhamsaboo/awesome-llm-apps",
-      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
-      "desc": "",
-      "stars_today": 138,
-      "lang": "Python",
-      "summary_ko": "Shubhamsaboo/awesome-llm-apps: 최신 LLM 기반 애플리케이션 사례를 정리한 리스트로, 아이디어 발굴과 구현 참고에 유용합니다."
+      "summary_ko": "NousResearch Hermes Agent는 고성능 LLM 기반 에이전트 프레임워크로 자동화 작업에 적합합니다."
     },
     {
       "repo": "BerriAI/litellm",
       "url": "https://github.com/BerriAI/litellm",
       "desc": "",
-      "stars_today": 75,
+      "stars_today": 271,
       "lang": "Python",
-      "summary_ko": "BerriAI/litellm: 경량 LLM 라퍼로, 여러 모델 API를 통합해 일관된 인터페이스로 호출하고 비용을 최적화합니다."
+      "summary_ko": "BerriAI Litellm은 경량 LLM 추론 엔진으로 저비용 배포와 빠른 응답을 제공합니다."
+    },
+    {
+      "repo": "apple-aiml-research/ml-sharp",
+      "url": "https://github.com/apple-aiml-research/ml-sharp",
+      "desc": "",
+      "stars_today": 220,
+      "lang": "Python",
+      "summary_ko": "Apple AIML Research ML‑Sharp은 애플 생태계에 최적화된 머신러닝 라이브러리로 iOS 개발자를 돕습니다."
+    },
+    {
+      "repo": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "desc": "",
+      "stars_today": 142,
+      "lang": "Python",
+      "summary_ko": "0x0funky Agent‑Sprite‑Forge는 게임 캐릭터 AI를 손쉽게 만들 수 있는 툴킷입니다."
     },
     {
       "repo": "microsoft/generative-ai-for-beginners",
       "url": "https://github.com/microsoft/generative-ai-for-beginners",
       "desc": "",
-      "stars_today": 64,
+      "stars_today": 60,
       "lang": "Jupyter Notebook",
-      "summary_ko": "microsoft/generative-ai-for-beginners: 생성 AI 입문자를 위한 단계별 튜토리얼과 실습 자료로, 기본 개념부터 구현까지 포괄합니다."
+      "summary_ko": "Microsoft Generative AI for Beginners는 생성 AI 입문자를 위한 실습 중심 가이드입니다."
     },
     {
-      "repo": "microsoft/ai-agents-for-beginners",
-      "url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "repo": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
       "desc": "",
-      "stars_today": 63,
-      "lang": "Jupyter Notebook",
-      "summary_ko": "microsoft/ai-agents-for-beginners: AI 에이전트 개발 가이드와 샘플 코드가 포함돼, 멀티스텝 작업 자동화 학습에 적합합니다."
-    },
-    {
-      "repo": "anthropics/claude-cookbooks",
-      "url": "https://github.com/anthropics/claude-cookbooks",
-      "desc": "",
-      "stars_today": 56,
-      "lang": "Jupyter Notebook",
-      "summary_ko": "anthropics/claude-cookbooks: Claude 활용 레시피 모음으로, 프롬프트 설계·응답 최적화 팁을 제공해 생산성을 높입니다."
+      "stars_today": 58,
+      "lang": "Python",
+      "summary_ko": "vllm‑project vllm은 대규모 모델을 효율적으로 서빙하는 고성능 추론 서버입니다."
     },
     {
       "repo": "Lordog/dive-into-llms",
       "url": "https://github.com/Lordog/dive-into-llms",
       "desc": "",
-      "stars_today": 48,
+      "stars_today": 58,
       "lang": "Jupyter Notebook",
-      "summary_ko": "Lordog/dive-into-llms: LLM 이론·실습을 체계적으로 정리한 교육 자료로, 초·중급 개발자에게 학습 로드맵을 제시합니다."
+      "summary_ko": "Lordog Dive‑into‑LLMs는 LLM 구조와 활용을 단계별로 설명하는 교육 자료입니다."
     },
     {
-      "repo": "wanshuiyin/Auto-claude-code-research-in-sleep",
-      "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+      "repo": "anthropics/courses",
+      "url": "https://github.com/anthropics/courses",
       "desc": "",
-      "stars_today": 40,
-      "lang": "Python",
-      "summary_ko": "wanshuiyin/Auto-claude-code-research-in-sleep: Claude 코드를 자동으로 탐색·수집하는 스크립트로, 연구 효율을 크게 향상시킵니다."
-    },
-    {
-      "repo": "sngyai/Sequoia-X",
-      "url": "https://github.com/sngyai/Sequoia-X",
-      "desc": "",
-      "stars_today": 36,
-      "lang": "Python",
-      "summary_ko": "sngyai/Sequoia-X: 대규모 멀티모달 데이터셋과 학습 파이프라인을 제공해, 최첨단 모델 개발에 필요한 리소스를 통합합니다."
-    },
-    {
-      "repo": "datawhalechina/happy-llm",
-      "url": "https://github.com/datawhalechina/happy-llm",
-      "desc": "",
-      "stars_today": 25,
+      "stars_today": 55,
       "lang": "Jupyter Notebook",
-      "summary_ko": "datawhalechina/happy-llm: 한국어 LLM 튜토리얼과 예제 코드를 모아, 한국 개발자들의 모델 활용 진입 장벽을 낮춥니다."
+      "summary_ko": "Anthropics Courses는 AI 윤리·안전 교육을 제공해 책임 있는 개발을 지원합니다."
     },
     {
-      "repo": "confident-ai/deepeval",
-      "url": "https://github.com/confident-ai/deepeval",
+      "repo": "rasbt/LLMs-from-scratch",
+      "url": "https://github.com/rasbt/LLMs-from-scratch",
       "desc": "",
-      "stars_today": 20,
-      "lang": "Python",
-      "summary_ko": "confident-ai/deepeval: LLM 출력 품질을 자동 평가하는 벤치마크 프레임워크로, 모델 성능 비교와 개선에 필수적입니다"
+      "stars_today": 43,
+      "lang": "Jupyter Notebook",
+      "summary_ko": "rasbt LLMs‑from‑scratch는 기본부터 직접 LLM을 구현하는 튜토리얼을 제공합니다."
+    },
+    {
+      "repo": "NirDiamant/RAG_Techniques",
+      "url": "https://github.com/NirDiamant/RAG_Techniques",
+      "desc": "",
+      "stars_today": 23,
+      "lang": "Jupyter Notebook",
+      "summary_ko": "NirDiamant RAG_Techniques는 검색‑증강 생성 기법을 정리한 실용 레포입니다."
+    },
+    {
+      "repo": "gepa-ai/gepa",
+      "url": "https://github.com/gepa-ai/gepa",
+      "desc": "",
+      "stars_today": 22,
+      "lang": "Jupyter Notebook",
+      "summary_ko": "gepa‑ai gepa는 프롬프트 엔지니어링을 자동화해 효율적인 모델 튜닝을 돕습니다."
     }
   ],
   "hackernews": [
     {
-      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-      "points": 1063,
-      "comments": 643,
-      "hn_url": "https://news.ycombinator.com/item?id=51036170",
-      "title_ko": "젠슨 황, 엔비디아가 이제 최전선 AI 모델 기업이 될 것이라고 선언",
-      "summary_ko": "엔비디아가 AI 모델 개발에 집중해 시장 주도권을 강화한다는 전략을 발표해 주목받는다."
+      "title": "The Grug Brained Developer (2022)",
+      "url": "https://grugbrain.dev/",
+      "points": 560,
+      "comments": 183,
+      "hn_url": "https://news.ycombinator.com/item?id=51049398",
+      "title_ko": "그루그 두뇌 개발자 (2022)",
+      "summary_ko": "2022년 해커뉴스 프론트 페이지에 올라온 ‘그루그 두뇌 개발자’ 이야기가 화제다."
     },
     {
-      "title": "Open-source AI backers are organizing for a Washington fight",
-      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
-      "points": 889,
-      "comments": 323,
-      "hn_url": "https://news.ycombinator.com/item?id=51027595",
-      "title_ko": "오픈소스 AI 지지자들, 워싱턴에서의 대결을 준비 중",
-      "summary_ko": "오픈소스 AI 기업들이 규제 대응을 위해 미국 정책 입안자들과 협력하려는 움직임이 화제다."
+      "title": "Inference Cooperative",
+      "url": "https://docs.inference.coop/",
+      "points": 269,
+      "comments": 103,
+      "hn_url": "https://news.ycombinator.com/item?id=51050669",
+      "title_ko": "Inference Cooperative",
+      "summary_ko": "협업형 추론 서비스 플랫폼 ‘Inference Cooperative’가 해커뉴스에 소개돼 주목받는다."
     },
     {
-      "title": "Getting Started with Open Models",
-      "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
-      "points": 598,
-      "comments": 82,
-      "hn_url": "https://news.ycombinator.com/item?id=50991550",
-      "title_ko": "오픈 모델 시작 가이드",
-      "summary_ko": "오픈 소스 AI 모델을 직접 활용하고 실험할 수 있는 입문 단계별 방법을 소개한다."
+      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+      "url": "https://news.ycombinator.com/item?id=51050528",
+      "points": 242,
+      "comments": 162,
+      "hn_url": "https://news.ycombinator.com/item?id=51050528",
+      "title_ko": "Ask HN: Anthropic가 옵트아웃된 Claude 로그를 RL 환경 구축에 활용하나요?",
+      "summary_ko": "Anthropic가 사용자의 옵트아웃 데이터를 강화학습 환경에 쓰는지에 대한 논의가 활발하다."
     },
     {
-      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
-      "url": "https://github.com/openai/codex/issues/70477",
-      "points": 434,
-      "comments": 187,
-      "hn_url": "https://news.ycombinator.com/item?id=51042083",
-      "title_ko": "OpenAI Codex, MIDI·악보·코드로 원본 음악 생성 거부",
-      "summary_ko": "OpenAI Codex가 저작권 문제를 이유로 새로운 음악을 직접 작곡하는 기능을 차단했다."
+      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+      "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+      "points": 159,
+      "comments": 100,
+      "hn_url": "https://news.ycombinator.com/item?id=51053188",
+      "title_ko": "Anthropic 직원, Opus 5.6의 규칙·가드레일 과잉 의심 확인",
+      "summary_ko": "Anthropic 내부자가 Opus 5.6이 규칙과 가드레일을 과도하게 의심한다는 사실을 밝혀 관심을 끈다."
     },
     {
-      "title": "The IBM mainframe: How it runs and why it survives (2023)",
-      "url": "https://arstechnica.com/information-technology/2023/07/the-ibm-mainframe-how-it-runs-and-why-it-survives/",
-      "points": 110,
-      "comments": 41,
-      "hn_url": "https://news.ycombinator.com/item?id=51032936",
-      "title_ko": "IBM 메인프레임: 작동 원리와 지속 이유 (2023)",
-      "summary_ko": "IBM 메인프레임이 어떻게 동작하고, 왜 여전히 기업 핵심 인프라로 살아남는지 분석한다."
+      "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
+      "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
+      "points": 96,
+      "comments": 1,
+      "hn_url": "https://news.ycombinator.com/item?id=51052363",
+      "title_ko": "우주비행사, 크리스마스 이브에 ISS 수리 위해 우주유영",
+      "summary_ko": "크리스마스 전날, 우주비행사들이 국제우주정거장 수리를 위해 긴급 우주유영을 수행했다."
     },
     {
-      "title": "Amazon Makes Its Pregnant Workers Hoist, Haul, and Strain in Violation",
-      "url": "https://rewirenewsgroup.com/2026/12/23/amazon-pregnant-workers-lawsuit/",
-      "points": 95,
-      "comments": 15,
-      "hn_url": "https://news.ycombinator.com/item?id=51043296",
-      "title_ko": "아마존, 임산부 직원에게 무거운 물건을 들어올리게 해 위법 행위",
-      "summary_ko": "아마존이 임산부 근로자에게 부적절한 물리적 작업을 강요해 노동법 위반 논란이 일고 있다."
+      "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+      "url": "https://github.com/daedlock/hyperbox",
+      "points": 89,
+      "comments": 35,
+      "hn_url": "https://news.ycombinator.com/item?id=51053511",
+      "title_ko": "Daedlock/hyperbox: 초고속 이메일 클라이언트",
+      "summary_ko": "Linux·macOS·Windows용 초고속 이메일 클라이언트 ‘hyperbox’가 해커뉴스에 소개됐다."
     },
     {
-      "title": "A full 0-click AirDrop chain from a TLS bug",
-      "url": "https://calif.io/research/airdrop",
-      "points": 86,
-      "comments": 19,
-      "hn_url": "https://news.ycombinator.com/item?id=51043148",
-      "title_ko": "TLS 버그를 이용한 0‑클릭 AirDrop 체인 공격 전격 공개",
-      "summary_ko": "TLS 취약점을 악용해 사용자 개입 없이 AirDrop을 전파하는 완전 자동 공격 방법이 밝혀졌다."
+      "title": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+      "url": "https://github.com/italianconcerto/roguelm",
+      "points": 59,
+      "comments": 7,
+      "hn_url": "https://news.ycombinator.com/item?id=51051890",
+      "title_ko": "Show HN: Rogue – 거부 벡터 없이 가중 언어 모델 편집",
+      "summary_ko": "거부 벡터 없이 오픈웨이트 언어 모델을 편집할 수 있는 ‘Rogue’가 주목받는다."
+    },
+    {
+      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+      "points": 35,
+      "comments": 1,
+      "hn_url": "https://news.ycombinator.com/item?id=51051727",
+      "title_ko": "Google, ADK·MCP로 데이터센터 공급망 AI 플랫폼 구축",
+      "summary_ko": "Google이 ADK와 MCP를 활용해 데이터센터 공급망 AI 플랫폼을 만드는 과정을 공개했다."
     }
   ],
   "reddit": [],
   "youtube": [
+    {
+      "title": "The insane progress of AI",
+      "channel": "AI Search",
+      "channel_id": "UCIgnGlGkVRhd4qNFcEwLL4A",
+      "url": "https://www.youtube.com/watch?v=gnu19oapAd4",
+      "published": "2026-12-25",
+      "desc": "The improvement of AI in 2026. Math and science breakthroughs, benchmarks destroyed, cyber hacks, & more. Thanks to our sponsor Higgsfield. Try it for free. Get up to 70% off + 20% bonus credits with code CHRISTMAS70: https://higgsfield.ai/ab/qzffao 00:00 AI progress intro 00:36 ",
+      "fetched": "2026-12-26",
+      "title_ko": "AI의 기하급수적 발전",
+      "summary_ko": "2026년 AI가 수학·과학 돌파와 벤치마크 파괴 등 눈부신 성과를 보여주며 주목받고 있습니다."
+    },
+    {
+      "title": "구글의 차세대 TPU 성능은?",
+      "channel": "안될공학",
+      "channel_id": "UCeN2YeJcBCRJoXgzF_OU3qw",
+      "url": "https://www.youtube.com/shorts/7HePUBdKuBI",
+      "published": "2026-12-25",
+      "desc": "",
+      "fetched": "2026-12-26",
+      "title_ko": "구글 차세대 TPU 성능은?",
+      "summary_ko": "구글이 발표한 최신 TPU의 성능과 활용 가능성을 짚어보는 영상입니다."
+    },
+    {
+      "title": "여러분의 그래픽카드는 이제 온수기입니다",
+      "channel": "조코딩",
+      "channel_id": "UCQNE2JmbasNYbjGAcuBiRRg",
+      "url": "https://www.youtube.com/shorts/lukEvHmbDdw",
+      "published": "2026-12-25",
+      "desc": "조코딩의 바이브 코딩 1인 창업 책: https://www.yes24.com/product/goods/189855418 AX 컨설팅 및 교육 문의: https://jocodingax.ai 조코헌트: https://jocohunt.jocoding.io/ VVIP 멤버십 후원 그림자그림자님, Sicongbabe님, 정진균님, 시원-r9u님, GomnaStudio님, 천사슥님, bellati272님, happypink81님, kogurean9님 감사드립니다. https://www.youtube.com/",
+      "fetched": "2026-12-26",
+      "title_ko": "그래픽카드가 이제 온수기다",
+      "summary_ko": "조코딩이 그래픽카드 성능 저하 현상을 풍자하며 창업·교육 정보를 공유합니다."
+    },
+    {
+      "title": "732만 번 추락 끝에 하늘을 난 테슬라 AI",
+      "channel": "빵형의 개발도상국",
+      "channel_id": "UC9PB9nKYqKEx_N3KM-JVTpg",
+      "url": "https://www.youtube.com/watch?v=Pz_BUPuCO60",
+      "published": "2026-12-25",
+      "desc": "테슬라의 로드스터를 강화학습으로 재현해보았습니다! 다음엔 뭘 해볼까요? 댓글로 알려주세요🍞 ⭐️빵형의 바이브코딩으로 만드는 나만의 게임 강의 ▶️신청링크 : https://vibecodingcamp7.com/game 🔥1월 18일까지 얼리버드 (오프라인 모임은 보너스!) 💻소스코드: https://github.com/kairess/rl-flying-car Chapters: 0:00 실력 없는 자동차 0:19 테슬라의 하늘을 나는 로드스터 1:01 AI는 무엇을 보고 배우나 1:27 과제 1. 호버",
+      "fetched": "2026-12-26",
+      "title_ko": "732만 번 추락 후 하늘을 난 테슬라 AI",
+      "summary_ko": "강화학습으로 재현한 테슬라 로드스터 비행 시뮬레이션을 소개하는 실험 영상입니다."
+    },
     {
       "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
       "channel": "Two Minute Papers",
@@ -189,31 +226,9 @@
       "url": "https://www.youtube.com/shorts/0m_ksWy_J9c",
       "published": "2026-12-24",
       "desc": "",
-      "fetched": "2026-12-25",
-      "title_ko": "DeepSeek의 새로운 AI, 놀라운 진화",
-      "summary_ko": "Two Minute Papers 영상에서 DeepSeek 최신 AI의 혁신적 기능과 향후 전망을 소개합니다."
-    },
-    {
-      "title": "엔비디아 매출 22%가 싱가포르? 중국에 얼만큼 넘어갔을까?",
-      "channel": "안될공학",
-      "channel_id": "UCeN2YeJcBCRJoXgzF_OU3qw",
-      "url": "https://www.youtube.com/shorts/aAsXna8j-Gs",
-      "published": "2026-12-24",
-      "desc": "",
-      "fetched": "2026-12-25",
-      "title_ko": "엔비디아 매출 22%가 싱가포르? 중국 시장 진출 현황",
-      "summary_ko": "안될공학 영상으로 엔비디아 매출 구조와 중국·싱가포르 시장 비중을 분석합니다."
-    },
-    {
-      "title": "수노 따라잡아버린 구글 Lyria 4",
-      "channel": "조코딩",
-      "channel_id": "UCQNE2JmbasNYbjGAcuBiRRg",
-      "url": "https://www.youtube.com/shorts/IvQGrwKXgCQ",
-      "published": "2026-12-24",
-      "desc": "조코딩의 바이브 코딩 1인 창업 책: https://www.yes24.com/product/goods/189855418 AX 컨설팅 및 교육 문의: https://jocodingax.ai 조코헌트: https://jocohunt.jocoding.io/ VVIP 멤버십 후원 그림자그림자님, Sicongbabe님, 정진균님, 시원-r9u님, GomnaStudio님, 천사슥님, bellati272님, happypink81님, kogurean9님 감사드립니다. https://www.youtube.com/",
-      "fetched": "2026-12-25",
-      "title_ko": "구글 Lyria 4, 수노를 앞서다",
-      "summary_ko": "조코딩이 Lyria 4의 성능을 수노와 비교하며 최신 AI 모델의 가능성을 설명합니다."
+      "fetched": "2026-12-26",
+      "title_ko": "DeepSeek 새 AI, 이제 미친 수준",
+      "summary_ko": "DeepSeek이 발표한 최신 AI 모델의 놀라운 성능과 특징을 짧게 정리합니다."
     },
     {
       "title": "Inside the $6.3 Billion Heist That Shook Crypto",
@@ -221,21 +236,10 @@
       "channel_id": "UC4QZ_LsYcvcq7qOsOhpAX4A",
       "url": "https://www.youtube.com/watch?v=31-bhwAcNe0",
       "published": "2026-12-23",
-      "desc": "Try Wispr Flow for free: https://ref.wisprflow.ai/coldfusion-yt-v05 and get 1 month of Wispr Flow Pro with unlimited words! ColdFusion Music: https://www.youtube.com/@coldfusionmusic http://burnwater.bandcamp.com ColdFusion Socials: https://discord.gg/coldfusion https://facebook.",
-      "fetched": "2026-12-25",
-      "title_ko": "6.3조 달러 규모 암호화폐 해킹 사건 전말",
-      "summary_ko": "ColdFusion이 대규모 암호화폐 절도 사건의 경위와 파급 효과를 상세히 파헤칩니다."
-    },
-    {
-      "title": "[쌩초보] 바이브코딩으로 게임 만들 용사 모집 중",
-      "channel": "빵형의 개발도상국",
-      "channel_id": "UC9PB9nKYqKEx_N3KM-JVTpg",
-      "url": "https://www.youtube.com/watch?v=1tXQ9oYR8lk",
-      "published": "2026-12-23",
-      "desc": "던전 빌드캠프 - 클로드 코드로 내 게임 만들기 🕹️신청하기: https://vibecodingcamp7.com/game 빵형과 함께 AI로 게임 만드실 용사를 모집합니다! 코딩 1도 모르는 쌩초보도 할 수 있게 맛있게 준비했어요. 1월 18일 (월)까지 얼리버드 모집 중이며, 보너스로 1월 23일 (토) 서울역 부근에서 오프라인 모임도 함께 합니다! (장소 추후공지) 요즘 핫한 클로드로 다함께 내가 원하는 게임 만들어서 스팀에 내보자고요~! 📮사업 및 개발문의 kairess87@gmail.com",
-      "fetched": "2026-12-25",
-      "title_ko": "[쌩초보] 바이브코딩 게임 제작 용사 모집",
-      "summary_ko": "빵형이 AI와 함께 게임 만들기를 원하는 초보자를 위한 바이브코딩 캠프를 안내합니다."
+      "desc": "Try Wispr Flow for free: https://ref.wisprflow.ai/coldfusion-yt-v05 and get 1 month of Wispr Flow Pro with unlimited words! ColdFusion Music: https://www.youtube.com/@ColdFusionmusic http://burnwater.bandcamp.com ColdFusion Socials: https://discord.gg/coldfusion https://facebook.",
+      "fetched": "2026-12-26",
+      "title_ko": "63억 달러 암호화폐 강탈 사건 전말",
+      "summary_ko": "암호화폐 시장을 뒤흔든 63억 달러 규모 해킹 사건의 전말을 탐구합니다."
     },
     {
       "title": "Native Position Reindexing for Sparse Attention [Paper Review]",
@@ -244,9 +248,9 @@
       "url": "https://www.youtube.com/watch?v=VkgAyJrsYdA",
       "published": "2026-12-22",
       "desc": "https://arxiv.org/abs/2611.37952 Abstract: Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence di",
-      "fetched": "2026-12-25",
+      "fetched": "2026-12-26",
       "title_ko": "Sparse Attention을 위한 Native Position Reindexing 논문 리뷰",
-      "summary_ko": "Yannic Kilcher가 희소 어텐션의 위치 인코딩 개선 방법을 논문을 통해 설명합니다."
+      "summary_ko": "Sparse Attention에 맞춘 새로운 위치 인코딩 기법을 제안한 논문을 분석합니다."
     },
     {
       "title": "Anthropic's best model now comes with a very long naughty list...",
@@ -255,9 +259,9 @@
       "url": "https://www.youtube.com/watch?v=aPqG5OIbiJo",
       "published": "2026-12-22",
       "desc": "Try CodeRabbit Verify for free while it's in open beta: https://coderabbit.link/fireship-019 Anthropic just dropped Opus and Sonnet 5.6, so let's look at what the new models can do, the growing list of things they refuse to do, and if it can build a horse. Want more Fireship? 🗞️ ",
-      "fetched": "2026-12-25",
-      "title_ko": "Anthropic 최신 모델 Opus·Sonnet 5.6 출시와 제한 사항",
-      "summary_ko": "Fireship 영상에서 Anthropic의 새 모델 기능과 늘어나는 사용 제한을 짚어봅니다."
+      "fetched": "2026-12-26",
+      "title_ko": "Anthropic 최신 모델, 긴 금지 리스트와 함께",
+      "summary_ko": "Anthropic이 출시한 Opus와 Sonnet 5.6 모델의 기능과 제한 사항을 살펴봅니다."
     },
     {
       "title": "“엄마 이번 주에 넘어진 적 있어?” 홈캠과 카톡에서 답을 찾는 AI | AutoRAG Open-source Conference 2026 | 정경훈 발표📁",
@@ -266,22 +270,20 @@
       "url": "https://www.youtube.com/watch?v=-0oTeWkqFhQ",
       "published": "2026-12-22",
       "desc": "RAG와 AI 에이전트의 실전 활용부터 오픈소스 개발 경험까지, AutoRAG Agent Open-source Conference 2026의 발표 현장을 전합니다. 🔗 AutoRAG GitHub 바로가기 https://github.com/Marker-Inc-Korea/AutoRAG #AutoRAG #RAG #AI에이전트 #오픈소스 #개발자 #AI컨퍼런스 --- 📍 \"테디노트의 RAG 비법노트\" 랭체인 강의: https://fastcampus.co.kr/data_online_teddy 📘 랭체인 한",
-      "fetched": "2026-12-25",
-      "title_ko": "홈캠·카톡 AI 답변 시연 – AutoRAG 2026 발표",
-      "summary_ko": "테디노트가 AutoRAG 오픈소스 컨퍼런스에서 RAG·AI 에이전트 실용 사례를 소개합니다."
-    },
-    {
-      "title": "Anthropic & the Future of AI: Claude, Claude Code, Programming & Agents | Lex Fridman Podcast #507",
-      "channel": "Lex Fridman",
-      "channel_id": "UCSHZKyawb77ixDdsGog4iWA",
-      "url": "https://www.youtube.com/watch?v=Ghu6Od2nCuA",
-      "published": "2026-12-20",
-      "desc": "Boris Cherny is the creator & lead of Claude Code at Anthropic. Katelyn Lesse leads Claude platform engineering at Anthropic. Thank you for listening ❤ Check out our sponsors: https://lexfridman.com/sponsors/ep507-sb See below for timestamps, transcript, and to give feedback, sub",
-      "fetched": "2026-12-25",
-      "title_ko": "Anthropic와 AI 미래 – Claude·Claude Code·에이전트",
-      "summary_ko": "Lex Fridman 팟캐스트에서 Claude 시리즈와 프로그래밍 에이전트의 향후 방향을 논의합니다."
+      "fetched": "2026-12-26",
+      "title_ko": "“엄마 이번 주에 넘어진 적 있어?” AI가 홈캠·카톡을 분석",
+      "summary_ko": "AutoRAG와 AI 에이전트를 활용해 홈캠·카톡 데이터를 검색하는 최신 오픈소스 사례를 소개합니다."
     }
   ],
-  "social": [],
+  "social": [
+    {
+      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+      "handle": "@_sholtodouglas",
+      "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+      "note": "HN 159pts · 100 댓글",
+      "title_ko": "Anthropic 직원, Opus 5.6이 규칙·가드레일에 과도하게 민감함을 확인",
+      "summary_ko": "Anthropic 직원이 Opus 5.6이 규칙·가드레일에 과도하게 민감해 오류를 일으킬 수 있다고 밝혀 주목받는다."
+    }
+  ],
   "summary_model": "openai/gpt-oss-120b"
 }
